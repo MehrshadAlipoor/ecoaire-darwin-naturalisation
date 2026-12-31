@@ -1,6 +1,13 @@
 # Darwin's naturalisation hypothesis in freshwater fish: one hypothesis, three studies
 
-**Live app: https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/**
+**Live app: https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/** · [![checks](https://github.com/MehrshadAlipoor/ecoaire-darwin-naturalisation/actions/workflows/check.yml/badge.svg)](https://github.com/MehrshadAlipoor/ecoaire-darwin-naturalisation/actions/workflows/check.yml)
+
+[![The app's start view](docs/screenshots/1-overview.png)](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/)
+
+Three places to start:
+- [Why "similar" means two things in study B](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#compare/d2)
+- [How study A measures invasion success](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#compare/A-O)
+- [Where the evidence points, study by study](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#evidence)
 
 An interactive comparison of how three freshwater fish studies interpret, operationalise and test **Darwin's naturalisation hypothesis (DNH)** from the [Hi Knowledge](https://hi-knowledge.org/invasion-biology/) invasion biology hypothesis network. It uses the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence) and links every entry to the section, figure or table of the paper it comes from.
 
@@ -18,15 +25,14 @@ It also tests whether low-cost AI models can do the same reading. With my defini
 | **4 · Test an AI reader** | How often three low-cost models reproduce the table, with and without definitions of the labels. Click a number to see each answer. |
 | **About & sources** | Definitions, full references, licences and links to the extracted data. |
 
-Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`.
+Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`. So are single cells (`#compare/B-O`) and differences (`#compare/d2`).
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![Overview](docs/screenshots/1-overview.png) | ![Compare matrix with an expanded cell](docs/screenshots/2-compare.png) |
-| ![Differences classified as meaning, measurement or context](docs/screenshots/3-differences.png) | ![Evidence view](docs/screenshots/4-evidence.png) |
-| ![Agent test with and without definitions](docs/screenshots/5-agent.png) | |
+| ![Compare matrix with an expanded cell](docs/screenshots/2-compare.png) | ![Differences classified as meaning, measurement or context](docs/screenshots/3-differences.png) |
+| ![Evidence view](docs/screenshots/4-evidence.png) | ![Agent test with and without definitions](docs/screenshots/5-agent.png) |
 
 ## The three publications
 
@@ -99,7 +105,7 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering, filters, routing), `data/` (extracted material), `agent/` (agent test), `scripts/` (CSV export), `docs/screenshots/`.
+Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering, filters, routing), `data/` (extracted material), `agent/` (agent test), `scripts/` (CSV export, data check), `docs/screenshots/`.
 
 ## Use of AI tools
 

@@ -102,11 +102,32 @@
     if (e.target.closest('a')) return;
     const c = e.target.closest('.cell');
     if (!c) return;
-    const open = c.getAttribute('aria-expanded') === 'true';
-    c.setAttribute('aria-expanded', String(!open));
-    c.querySelector('.hint').textContent = open ? 'Show details' : 'Hide details';
+    const open = c.getAttribute('aria-expanded') !== 'true';
+    setOpen(c, open);
+    history.replaceState(null, '', open ? `#compare/${c.dataset.s}-${c.dataset.k}` : '#compare');
   });
-  $('clearHi').addEventListener('click', () => { state.hi = null; renderMatrix(); });
+  $('clearHi').addEventListener('click', () => { location.hash = '#compare'; });
+
+  function setOpen(cell, open) {
+    cell.setAttribute('aria-expanded', String(open));
+    cell.querySelector('.hint').textContent = open ? 'Hide details' : 'Show details';
+  }
+
+  // #compare/B-O opens one cell, #compare/d2 highlights the cells behind one difference.
+  function showInMatrix(target) {
+    const diff = D.differences.find(d => d.id === target);
+    const cell = /^([A-Z])-([HOCE])$/.exec(target || '');
+    const study = cell && D.studies.some(s => s.id === cell[1]);
+    state.hi = diff ? diff.id : null;
+    if (diff) { state.dims.add(diff.dimension); diff.studies.forEach(id => state.studies.add(id)); }
+    if (study) { state.dims.add(cell[2]); state.studies.add(cell[1]); }
+    renderToggles(); renderMatrix();
+    if (diff) requestAnimationFrame(() => $('hiNote').scrollIntoView({ block: 'start' }));
+    if (!study) return;
+    const el = $('matrix').querySelector(`[data-s="${cell[1]}"][data-k="${cell[2]}"]`);
+    setOpen(el, true);
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  }
 
   // ---------- Differences view ----------
   function renderDiffs() {
@@ -123,12 +144,7 @@
   $('diffs').addEventListener('click', e => {
     const b = e.target.closest('.diff');
     if (!b) return;
-    state.hi = b.dataset.d;
-    const d = D.differences.find(x => x.id === state.hi);
-    state.dims.add(d.dimension);
-    d.studies.forEach(id => state.studies.add(id));
-    renderToggles(); renderMatrix();
-    location.hash = '#compare';
+    location.hash = '#compare/' + b.dataset.d;
   });
 
   // ---------- Evidence view ----------
@@ -251,9 +267,11 @@
   // ---------- Routing ----------
   const VIEWS = ['compare', 'differences', 'evidence', 'agent', 'about'];
   function route() {
-    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'compare';
+    const [name, target] = location.hash.slice(1).split('/');
+    const v = VIEWS.includes(name) ? name : 'compare';
     VIEWS.forEach(x => { $('view-' + x).hidden = x !== v; });
     document.querySelectorAll('.tabrow a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.view === v)));
+    if (D && v === 'compare') showInMatrix(target);
   }
   addEventListener('hashchange', route);
 
@@ -267,7 +285,7 @@
     .then(data => {
       D = data;
       D.studies.forEach(s => state.studies.add(s.id));
-      renderHero(); renderToggles(); renderMatrix(); renderDiffs(); renderEvidence(); renderAbout(); route();
+      renderHero(); renderDiffs(); renderEvidence(); renderAbout(); route();
     })
     .catch(err => {
       $('definition').textContent = 'Could not load data/hoce.json. If you opened the file directly, run a local server (see README).';

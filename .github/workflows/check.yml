@@ -1,0 +1,20 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every cell has a summary and a source
+        run: python scripts/check_data.py
+      - name: The CSV matches the JSON
+        run: |
+          python scripts/json_to_csv.py
+          git diff --exit-code data/hoce.csv
+      - name: The agent scoring rejects altered quotes
+        run: python agent/test_evaluate.py
