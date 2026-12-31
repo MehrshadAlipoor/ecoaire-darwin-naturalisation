@@ -4,6 +4,8 @@
 
 An interactive comparison of how three freshwater fish studies interpret, operationalise and test **Darwin's naturalisation hypothesis (DNH)** from the [Hi Knowledge](https://hi-knowledge.org/invasion-biology/) invasion biology hypothesis network. It uses the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence) and links every entry to the section, figure or table of the paper it comes from.
 
+It also tests whether low-cost AI models can do the same reading. With my definitions of the labels they matched the hand-checked table on 188 of 189 answers; without them, on 175 ([agent test](#agent-test-can-a-cheap-model-do-this-extraction)).
+
 > **DNH:** "Low phylogenetic similarity between non-native species and the recipient community increases invasion success" ([Yannelli et al., Hi Knowledge hypothesis description](https://doi.org/10.3897/arphapreprints.e140550)). Darwin also argued the opposite (pre-adaptation: close relatives share useful tolerances), so the same variable is predicted to act in opposite directions. This is known as Darwin's naturalisation conundrum.
 
 ## What you can do in the app
