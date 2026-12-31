@@ -1,4 +1,5 @@
 """python agent/test_evaluate.py"""
+from agreement import label, pairs
 from evaluate import quote_ok, squash, value
 from run import first_object, read_events
 
@@ -22,4 +23,8 @@ assert first_object('Here: {not json} ```json\n{"a": {"b": 1}}\n```') == {"a": {
 assert first_object("nothing") is None
 events = '{"type":"tool_use","part":{"type":"tool"}}\nnoise\n{"type":"text","part":{"type":"text","text":"{}"}}'
 assert read_events(events) == ("{}", 1)
+assert label({"1": {"label": "Meaning ", "reason": "x"}}, 1) == "meaning"
+assert label({"1": {"label": "scale"}}, 1) is None
+assert label(None, 1) is None
+assert pairs([{"m": ["a", "a", "b"], "k": ["a", "a", None]}]) == {"within": [2, 6], "between": [4, 9]}
 print("all checks passed")

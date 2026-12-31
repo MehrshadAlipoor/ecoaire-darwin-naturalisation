@@ -1,0 +1,37 @@
+[
+ {
+  "n": 1,
+  "id": "d4",
+  "text": "Paper B fits its models twice. With the average distance to the residents, the effect of relatedness is clear. With the distance to the closest resident, its interval includes zero. In papers A and C both distances point the same way."
+ },
+ {
+  "n": 2,
+  "id": "d6",
+  "text": "Paper A compares 3,008 river basins across the world. Papers B and C compare single lakes in Sweden."
+ },
+ {
+  "n": 3,
+  "id": "d1",
+  "text": "Paper A records whether an established non-native population lives in a basin. Papers B and C follow known introductions and record whether each one succeeded or failed."
+ },
+ {
+  "n": 4,
+  "id": "d7",
+  "text": "In papers B and C, people chose which fish to release. In paper A, the way the fish arrived is unknown."
+ },
+ {
+  "n": 5,
+  "id": "d2",
+  "text": "Paper B looks at distance in the family tree and distance in body form side by side. Close relatives establish more often, and fish with a similar body form establish less often. Papers A and C look at the family tree only."
+ },
+ {
+  "n": 6,
+  "id": "d5",
+  "text": "Papers A and B take the distance from the newcomer to the native species. The main analysis of paper C takes it to all residents, including non-native species that settled earlier."
+ },
+ {
+  "n": 7,
+  "id": "d3",
+  "text": "Papers A and B ask whether relatedness raises or lowers success. Paper C asks whether the direction changes with the number of species in the region and with how many of them already live in the lake."
+ }
+]
