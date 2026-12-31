@@ -149,7 +149,7 @@
     $('evidence').innerHTML = rows + `
       <div class="takeaway">
         <h3>What the three together say</h3>
-        <p>None of the three supports DNH in its plain phylogenetic form. But they do not simply refute it either. Study B suggests that relatedness and niche similarity pull in opposite directions, so the competition idea behind DNH may hold when measured with traits. Study C suggests the direction flips with the size and completeness of the species pool. Most of the disagreement comes from what is meant by "success" and by "similarity", not from contradictory data.</p>
+        <p>None of the three supports DNH as a general phylogenetic rule. But they do not simply refute it either. Study B suggests that relatedness and niche similarity pull in opposite directions, so the competition idea behind DNH may hold when measured with traits. Study C suggests the direction flips with the size and completeness of the species pool. Most of the disagreement comes from what is meant by "success" and by "similarity", not from contradictory data.</p>
         <p>The evidence is correlational throughout, and B and C reuse the same Swedish dataset, so it is narrower than three papers suggest.</p>
       </div>`;
   }

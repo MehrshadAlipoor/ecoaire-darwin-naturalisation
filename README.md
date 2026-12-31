@@ -40,8 +40,8 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
 ## Method (one page)
 
 1. **Hypothesis.** I chose DNH because it has a built-in rival (pre-adaptation) that predicts the opposite sign for the same variable. That makes the difference between "measured differently" and "means something different" visible. I used the revised Hi Knowledge definition as the reference wording.
-2. **Selecting studies.** I searched for open-access freshwater studies that test DNH directly. I kept three that study the same taxon (freshwater fish) and the same core metric (phylogenetic distance) but differ in the outcome they measure, the kind of similarity and the reference community. Holding the taxon constant keeps the comparison about interpretation rather than biology. They also reach three different verdicts.
-3. **Extraction.** For each paper I read the abstract, introduction, methods, results and discussion and filled the H-O-C-E fields:
+2. **Selecting studies.** Candidate papers came from a web search for freshwater studies that test DNH directly and have a free full text. The three selected study the same taxon (freshwater fish) and use the same core metric (phylogenetic distance) but differ in the outcome they measure, the kind of similarity and the reference community. Holding the taxon constant keeps the comparison about interpretation rather than biology. They also reach three different verdicts.
+3. **Extraction.** I extracted the 12 cells from the paper PDFs and checked every quote, number and source location against the source text. The fields are:
    - **H:** how the paper states the hypothesis and its rival.
    - **O:** response variable, predictors, controls, models and design.
    - **C:** system, scale, taxa and data source.
@@ -52,11 +52,11 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
    - *Meaning:* the studies would not agree on which result falsifies the claim.
    - *Measurement:* same claim, different variables or metrics.
    - *Context:* same claim and metric, different system, scale or data.
-5. **Weighing evidence.** The verdict is the authors' own conclusion. Separately I note the causal strength of each design: all three are observational, and B and C record failed introductions, which A cannot. I also note that B and C share a dataset and authors with A, so the three are not independent.
+5. **Weighing evidence.** The verdict label summarises the authors' own conclusion. Separately I note the causal strength of each design: all three are observational, and B and C record failed introductions, which A cannot. I also note that B and C share a dataset and authors with A, so the three are not independent.
 6. **Limitations.**
    - Three studies from one taxon, and partly one research group.
    - Source locations point to sections and figures, not page numbers, because the open-access versions have no stable page numbers.
-   - I did not compare against the Hi Knowledge expert-annotated sheet for DNH, because these studies (2022-2026) appear to be newer than the literature it covers. Comparing the extraction with expert labels is the natural next step.
+   - The extraction has not been compared with a Hi Knowledge expert-annotated sheet. Comparing it with expert labels is the natural next step.
 
 ## Run locally
 
