@@ -13,9 +13,10 @@ An interactive comparison of how three freshwater fish studies interpret, operat
 | **1 · Compare H-O-C-E** | A 4 × 3 matrix (dimensions × studies). Click a cell for details: summary, variables, design, caveats and, where one is given, a short verbatim quote. Every cell names its source. Switches filter dimensions and studies. |
 | **2 · Explain the differences** | Seven differences, each classified as **meaning**, **measurement** or **context** with a stated rule. Click one to highlight the cells it refers to in the matrix. |
 | **3 · Weigh the evidence** | For each study, whether success rises or falls with distance (schematic), the verdict, its source, causal strength and caveats, plus a synthesis. |
+| **4 · Test an AI reader** | How often three low-cost models reproduce the table, with and without definitions of the labels. Click a number to see each answer. |
 | **About & sources** | Definitions, full references, licences and links to the extracted data. |
 
-Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
+Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`.
 
 ## Screenshots
 
@@ -23,6 +24,7 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
 |---|---|
 | ![Overview](docs/screenshots/1-overview.png) | ![Compare matrix with an expanded cell](docs/screenshots/2-compare.png) |
 | ![Differences classified as meaning, measurement or context](docs/screenshots/3-differences.png) | ![Evidence view](docs/screenshots/4-evidence.png) |
+| ![Agent test with and without definitions](docs/screenshots/5-agent.png) | |
 
 ## The three publications
 
@@ -62,6 +64,30 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
    - Source locations give the journal page for A and C. For B they give the section and figure only, because it was read as the PMC version, which has no journal page numbers.
    - None of the three studies has an expert label, because the Hi Knowledge sheet ends in 2014 (see below).
 
+## Agent test: can a cheap model do this extraction?
+
+EcoAIRE needs this reading at scale, so I tested it. Three low-cost models (DeepSeek v4.1 Flash, GLM 5.3 Flash, Qwen 3.8 Flash) coded each paper three times, with and without my definitions of the labels: 54 runs. Python code scores them, not another model.
+
+| | With definitions | Without definitions |
+|---|---|---|
+| **Output:** answers that match my table | 188/189 | 175/189 |
+| **Reasoning:** quotes that stand word for word in the paper | 107/108 | 106/108 |
+| **Stability:** fields with the same answer in all three runs | 62/63 | 54/63 |
+
+- **What it shows.** Without definitions, 12 of the 14 wrong answers are counts of something else (the raw database in A, native plus introduced species in B) and 2 are another verdict for B. In each case the quote explains the answer. The agents disagreed about what a label means, not about what the paper says. The three failed quotes are artefacts of the PDF text (a figure or a citation number inside the sentence).
+- **What it does not show.** Three papers, one reader's table and closed answer options make this an easy test. It says nothing about which model is best. A real quote is only a first check of reasoning: it does not prove that the quote supports the answer.
+- **Order of work.** Prompt, table and scoring were committed before the first full run. The version without definitions was added after I saw how high the first scores were.
+- **Next step.** The approach follows my master's thesis, where I assess the reasoning and the final output of an agentic system separately, against retrospective human references. For EcoAIRE I would score agents on the 57 studies that already have expert labels in the Hi Knowledge sheet, add a second human reader, and check whether each quote supports its claim.
+
+Files: [`agent/`](agent/) (prompts, table, runner, scoring, tests), [`data/agent/`](data/agent/) (every answer and score). To rerun, save the text of the three papers as `A.txt`, `B.txt` and `C.txt` in one folder (they are not included here), then:
+
+```bash
+python agent/test_evaluate.py
+python agent/run.py --texts <folder>            # needs the opencode CLI
+python agent/run.py --texts <folder> --plain    # without definitions
+python agent/evaluate.py --texts <folder>
+```
+
 ## Run locally
 
 The app is static HTML, CSS and JavaScript with no build step and no dependencies. It loads `data/hoce.json` with `fetch`, so serve the folder rather than opening the file directly:
@@ -71,7 +97,7 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering, filters, routing), `data/` (extracted material), `scripts/` (CSV export), `docs/screenshots/`.
+Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering, filters, routing), `data/` (extracted material), `agent/` (agent test), `scripts/` (CSV export), `docs/screenshots/`.
 
 ## Use of AI tools
 

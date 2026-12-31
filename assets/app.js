@@ -179,7 +179,6 @@
   const say = v => v === null || v === undefined ? 'no answer' : [].concat(v).join(' + ').replaceAll('_', ' ');
 
   function renderAgent(M) {
-    if (!M.definitions) M = { definitions: M };
     const arms = [['definitions', 'With definitions'], ['plain', 'Without definitions']].filter(([k]) => M[k]);
     const cells = [];
     const sum = (arm, key) => M[arm].summary.reduce((t, s) => t + s[key], 0);
@@ -207,6 +206,11 @@
         </table>
         <p class="pick" id="pick" aria-live="polite">Each number is how many of 9 runs got it right (3 models, 3 runs each). Click one for the answers.</p>
       </div>
+      <div class="takeaway">
+        <h3>The models read well. The labels were the problem.</h3>
+        <p>Without definitions, each wrong answer came with a quote from the paper that explains it. Some runs counted the raw database instead of the analysed data (A), or native species as well as introduced ones (B). Two runs gave B another verdict, because "mixed" was not defined.</p>
+        <p>So the agents disagreed about meaning, not reading. Define the terms first, then measure.</p>
+      </div>
       <p class="note">I checked the table against the papers by hand after an AI-assisted draft. A match means agreement with my reading, not with a panel of experts. Three papers are too few to rank models.</p>`;
     $('agent').addEventListener('click', e => {
       const b = e.target.closest('button[data-c]');
@@ -220,6 +224,7 @@
         ? `${head}<br>${c.list.map(x => `${model(x)}: ${x.ok} of ${M[c.arm].repeats} found word for word`).join('<br>')}`
         : `${head}, table says <b>${esc(say(c.list[0].expected))}</b><br>${c.list.map(x => `${model(x)}: ${x.got.map(g => esc(say(g))).join(' | ')}`).join('<br>')}`;
     });
+    $('agent').querySelector('button.some')?.click();
   }
 
   // ---------- About view ----------
