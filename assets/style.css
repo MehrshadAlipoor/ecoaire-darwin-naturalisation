@@ -174,7 +174,8 @@ main { padding-block: 32px 64px; }
 #arms { width: max-content; border: 1px solid var(--line); }
 #reasons { display: grid; gap: 16px; }
 .bignum h3 { margin-bottom: 2px; }
-.agbar { display: grid; grid-template-columns: 190px 1fr 58px; gap: 12px; align-items: center; }
+.agbar small { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.agbar { display: grid; grid-template-columns: 236px 1fr 58px; gap: 12px; align-items: center; }
 .agbar i { height: 18px; border-radius: 6px; background: var(--water); overflow: hidden; }
 .agbar i b { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .35s; }
 .hard .agbar i b { background: var(--perch); }

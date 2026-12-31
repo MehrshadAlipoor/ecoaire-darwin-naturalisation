@@ -31,10 +31,6 @@
     445,
     525
    ],
-   "same_majority": [
-    7,
-    7
-   ],
    "match": [
     71,
     105
@@ -42,6 +38,32 @@
    "match_reader_2": [
     69,
     105
+   ],
+   "valid": {
+    "within": [
+     179,
+     182
+    ],
+    "between": [
+     445,
+     455
+    ],
+    "match": [
+     71,
+     98
+    ],
+    "match_reader_2": [
+     69,
+     98
+    ]
+   },
+   "replies": [
+    14,
+    15
+   ],
+   "same_majority": [
+    7,
+    7
    ],
    "readers": [
     5,
@@ -256,10 +278,6 @@
     344,
     525
    ],
-   "same_majority": [
-    4,
-    7
-   ],
    "match": [
     77,
     105
@@ -267,6 +285,32 @@
    "match_reader_2": [
     67,
     105
+   ],
+   "valid": {
+    "within": [
+     154,
+     182
+    ],
+    "between": [
+     344,
+     455
+    ],
+    "match": [
+     77,
+     98
+    ],
+    "match_reader_2": [
+     67,
+     98
+    ]
+   },
+   "replies": [
+    14,
+    15
+   ],
+   "same_majority": [
+    4,
+    7
    ],
    "readers": [
     5,

@@ -278,12 +278,13 @@ const pct = ([n, all]) => Math.round(100 * n / all);
 // Second test: agreement on facts and on reasons
 function renderReasons() {
   const f = agree.facts[arm], r = agree.reasons[arm];
+  const v = r.valid;
   const right = ['fields_ok', 'fields_total'].map(k => M[arm].summary.reduce((t, s) => t + s[k], 0));
-  const bar = (name, v) => `<div class="agbar"><span>${name}</span><i><b style="width:${pct(v)}%"></b></i><strong>${pct(v)}%</strong></div>`;
+  const bar = (name, v) => `<div class="agbar"><span>${name} <small>${v[0]}/${v[1]}</small></span><i><b style="width:${pct(v)}%"></b></i><strong>${pct(v)}%</strong></div>`;
   $('reasons').innerHTML = `
     <div class="bignums">
       <div class="bignum"><h3>What does the paper say?</h3>${bar('Same model, again', f.within)}${bar('Two different models', f.between)}${bar('Model and me', right)}</div>
-      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', r.within)}${bar('Two different models', r.between)}${bar('Model and me', r.match)}${bar('Model and reader 2', r.match_reader_2)}${bar('Reader 2 and me', r.readers)}</div>
+      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', v.within)}${bar('Two different models', v.between)}${bar('Model and me', v.match)}${bar('Model and reader 2', v.match_reader_2)}${bar('Reader 2 and me', r.readers)}</div>
     </div>
     <p class="note legend">${TYPES.map(t => `<span><i class="mark ${t}"></i>${TYPENAME[t]}</span>`).join('')}<span><i class="mark none"></i>Broken reply</span></p>
     <div class="whys">
@@ -298,7 +299,7 @@ function renderReasons() {
           ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${v || 'none'}"></i>`).join('')}</span>`).join('')}</button>`;
       }).join('')}
     </div>
-    <p class="note">How often two answers are the same, in %. One mark is one answer. Shaded: most answers differ from mine. Click a row for the reasons.</p>`;
+    <p class="note">Click a row for the reasons. Shaded: most answers differ from mine. Bars: pairs with the same answer; guessing would give about 33% on the right. ${r.replies[0]} of ${r.replies[1]} replies were usable; the broken one is left out of the bars. Reader 2 was added after the model results were known.</p>`;
   $('arms').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arm === arm)));
 }
 
@@ -340,7 +341,7 @@ function renderAgent() {
   $('agentBody').innerHTML = `
     <div class="takeaway">
       <h3>The rule made the models agree with each other, not with me.</h3>
-      <p class="small">With the labels defined, all three gave the same main answer for all 7 differences. On 2 of them I disagree, and a second reader agrees with me on 5 of 7. So agreement between models does not replace a human check. This is a pilot: seven questions, two readers.</p>
+      <p class="small">With the labels defined, all three share the same main answer on 7 of 7 differences, but match each reader on only 5. On what counts as invasion success, both readers say meaning and every model says measurement. A pilot: seven questions, two readers.</p>
     </div>
     <div class="seg" id="arms" role="group" aria-label="Were the labels defined?"><button type="button" data-arm="definitions">Labels defined</button><button type="button" data-arm="plain">Not defined</button></div>
     <div id="reasons"></div>
@@ -382,7 +383,7 @@ function renderAbout() {
       `<li><b>${esc(s.id)}.</b> ${esc(s.short)}. ${esc(s.title)}. <i>${esc(s.journal)}</i>. <a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">doi:${esc(s.doi)}</a> · <a href="${esc(s.url)}" target="_blank" rel="noopener">full text</a> · ${esc(s.licence)}</li>`).join('')}</ol></div>
     <div class="card"><h3>Figure credits</h3><ul>${D.studies.map(s => `<li><b>${esc(s.id)}.</b> ${esc(s.figure.credit)}</li>`).join('')}</ul></div>
     <div class="card"><h3>References</h3><ul>${Object.values(D.references).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a></li>`).join('')}</ul></div>
-    <div class="card"><h3>Data</h3><p><a href="data/hoce.json">data/hoce.json</a> · <a href="data/hoce.csv">data/hoce.csv</a> · <a href="data/agent/metrics.json">data/agent/metrics.json</a></p></div>
+    <div class="card"><h3>Data</h3><p><a href="data/hoce.json">data/hoce.json</a> · <a href="data/hoce.csv">data/hoce.csv</a> · <a href="data/agent/metrics.json">data/agent/metrics.json</a> · <a href="data/agent/agreement.json">data/agent/agreement.json</a></p></div>
     <details class="card"><summary>How to read the drawings</summary>
       <p>Orange fish are newcomers, grey ones are residents. A larger orange fish means that this newcomer does better. The drawings show the direction of a result, not its size. The slider for study C follows the five species-pool quantiles in its Fig. 3B.</p></details>
     <details class="card"><summary>Background and the expert sheet</summary>

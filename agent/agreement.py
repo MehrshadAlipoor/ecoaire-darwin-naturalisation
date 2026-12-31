@@ -10,6 +10,7 @@ Test 1 (facts):  seven fields for each of three papers, from runs.json and runs_
 Test 2 (reasons): one label for each of seven differences, from why.json and why_plain.json.
 The labels in data/hoce.json are one reader's view, so for test 2 agreement is the main result
 and the match with those labels comes second. Seven questions make this a pilot, not a benchmark.
+"valid" leaves out the answers without a label, so that a broken reply is not mistaken for another opinion.
 """
 import json
 from collections import Counter
@@ -51,6 +52,13 @@ def same_majority(questions):
     return [sum(len(t) == 1 and None not in t for t in tops), len(tops)]
 
 
+def scores(rows):
+    """Agreement between answers, and the share of answers that match each reader."""
+    match = lambda who: [sum(g == r[who] for r in rows for got in r["got"].values() for g in got),
+                         sum(len(got) for r in rows for got in r["got"].values())]
+    return {**pairs([r["got"] for r in rows]), "match": match("table"), "match_reader_2": match("reader_2")}
+
+
 def by_model(runs, get):
     models = sorted({r["model"] for r in runs})
     return {m: [None if r["tool_calls"] else get(r["answer"])
@@ -75,10 +83,10 @@ def main():
             items = json.loads((ROOT / "agent" / "why_items.json").read_text(encoding="utf-8"))
             second = json.loads((ROOT / "agent" / "why_human.json").read_text(encoding="utf-8"))["reader_2"]["labels"]
             rows = [{"id": i["id"], "table": table[i["id"]], "reader_2": second[str(i["n"])], "got": by_model(runs, lambda a, n=i["n"]: label(a, n))} for i in items]
-            match = lambda who: [sum(g == r[who] for r in rows for got in r["got"].values() for g in got),
-                                 sum(len(got) for r in rows for got in r["got"].values())]
-            out["reasons"][arm] = {**pairs([r["got"] for r in rows]), "same_majority": same_majority([r["got"] for r in rows]),
-                                   "match": match("table"), "match_reader_2": match("reader_2"),
+            valid = [{**r, "got": {m: [g for g in got if g] for m, got in r["got"].items()}} for r in rows]
+            broken = sum(not any(label(r["answer"], i["n"]) for i in items) for r in runs)
+            out["reasons"][arm] = {**scores(rows), "valid": scores(valid), "replies": [len(runs) - broken, len(runs)],
+                                   "same_majority": same_majority([r["got"] for r in rows]),
                                    "readers": [sum(r["table"] == r["reader_2"] for r in rows), len(rows)],
                                    "tool_calls": sum(r["tool_calls"] for r in runs), "items": rows}
     (DATA / "agreement.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
