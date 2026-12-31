@@ -66,12 +66,7 @@ function renderHero() {
   $('defPop').innerHTML = `<p><b>${esc(h.name)}</b></p><p>“${esc(h.definition)}”</p>
     <p><b>Why:</b> ${esc(h.mechanism)}</p>
     <a href="${esc(D.references.yannelli.url)}" target="_blank" rel="noopener">Know more: Yannelli et al. ↗</a>`;
-  const fish = (y, cls) => `<g class="${cls}" transform="translate(152 ${y})"><ellipse cx="0" cy="0" rx="13" ry="6.5"/><path d="M-11 0l-9-6v12z"/></g>`;
-  $('tree').innerHTML = `<path class="branch" d="M8 76H34V108H128M34 76V42H74V23H100M74 42V60H128M128 12H100V34H128"/>
-    ${fish(12, 'resident')}${fish(34, 'resident')}${fish(60, 'newcomer')}${fish(108, 'newcomer')}
-    <text x="176" y="28">residents</text>
-    <text x="176" y="58"><tspan class="b">close newcomer</tspan><tspan x="176" dy="17">does better, says the rival</tspan></text>
-    <text x="176" y="104"><tspan class="b">distant newcomer</tspan><tspan x="176" dy="17">does better, says DNH</tspan></text>`;
+  renderScene();
 }
 
 $('defPop').addEventListener('beforetoggle', e => {
@@ -86,17 +81,20 @@ addEventListener('scroll', () => $('defPop').hidePopover(), { passive: true });
 function cellBody(s, k) {
   const x = s[k];
   let h = `<span class="sid">${esc(s.id)} · ${esc(s.short)}</span>`;
-  if (k === 'E') h += `<span class="verdict v-${esc(x.verdict)}">${esc(VERDICT[x.verdict])}</span>`;
-  return h + `<span class="short">${esc(x.short)}</span>`;
+  if (k === 'E') return h + `<span class="verdict v-${esc(x.verdict)}">${esc(VERDICT[x.verdict])}</span>${axisPic(s.id)}<span class="short">${esc(x.short)}</span>`;
+  const num = k === 'C' && /^([\d,]+) (.+)$/.exec(x.short);
+  const text = num ? `<span class="short"><span class="big">${esc(num[1])}</span>${esc(num[2])}</span>` : `<span class="short">${esc(x.short)}</span>`;
+  return h + `<span class="cellrow">${PICS[s.id + '-' + k]}${text}</span>`;
 }
 
 function cellHtml(s, k) {
   const x = s[k];
   const dim = DIMS.find(d => d.key === k);
-  let h = `<h2 tabindex="-1">${esc(s.id)} · ${esc(s.short)} · ${esc(dim.name)}</h2>`;
+  let h = `<h2 tabindex="-1">${esc(dim.name)}<small>${esc(s.id)} · ${esc(s.short)}</small></h2>`;
   if (x.quote) h += `<blockquote>“${esc(x.quote)}”</blockquote>`;
   if (x.links && x.links.length) h += `<div class="chips">${x.links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>`;
   h += `<p class="grp">${esc(x.summary)}</p>`;
+  if (x.effects && x.effects.note) h += `<p class="grp tint">${esc(x.effects.note)}</p>`;
   let more = '';
   if (x.variables) more += `<div class="grp"><h3>Variables</h3><ul>${x.variables.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`;
   if (x.design) more += `<p class="grp"><b>Design:</b> ${esc(x.design)}</p>`;
@@ -161,7 +159,7 @@ function renderDiffs() {
   $('diffs').innerHTML = TYPES.map(t => {
     const list = D.differences.filter(d => d.type === t);
     return `<div class="lane"><h3 class="lanehead">${icon[t]}<span><b>${TYPENAME[t]}</b><small>${esc(LANE[t])}</small></span></h3>${list.map(d =>
-      `<button type="button" class="diff" data-d="${esc(d.id)}"><b>${esc(d.title)}</b><p>${esc(d.brief)}</p></button>`).join('')}</div>`;
+      `<button type="button" class="diff" data-d="${esc(d.id)}">${PICS[d.id]}<b>${esc(d.title)}</b><p>${esc(d.brief)}</p></button>`).join('')}</div>`;
   }).join('');
 }
 
@@ -187,26 +185,26 @@ function effectChart(s) {
     `<text class="axiswords" x="${W - 3}" y="14" text-anchor="end">distant do better →</text>`];
   let y = 54;
   const draw = r => {
-    const c = r.lo < 0 && r.hi > 0 ? 'var(--muted)' : 'var(--accent)';
-    parts.push(
+    const c = r.lo < 0 && r.hi > 0 ? 'var(--quiet)' : 'var(--accent)';
+    const say = `${fmt(r.est)} (${fmt(r.lo)} to ${fmt(r.hi)})${s.E.effects.note && r === rows[0] ? ', not an average: see Details' : ''}`;
+    parts.push(`<g class="erow" tabindex="0" role="button" aria-label="${esc(r.label)}: ${esc(say)}" data-say="${esc(say)}"><rect x="0" y="${y - 28}" width="${W}" height="44" rx="8"/>`,
       `<text class="rl" x="${L}" y="${y - 11}">${esc(r.label)}</text>`,
       `<line x1="${px(r.lo)}" x2="${px(r.hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
       `<circle cx="${px(r.est)}" cy="${y}" r="5.5" fill="${c}"/>`,
-      `<text class="rn" x="${W - 3}" y="${y + 5}">${fmt(r.est)}</text>`);
+      `<text class="rn" x="${W - 3}" y="${y + 5}">${fmt(r.est)}</text></g>`);
     y += 46;
   };
   main.forEach(draw);
   if (ints.length) {
     parts.push(
       `<line class="div" x1="${L}" x2="${W - 3}" y1="${y - 26}" y2="${y - 26}"/>`,
-      `<text class="rl divl" x="${L}" y="${y - 8}">changes with the lake</text>`);
-    y += 28;
+      `<text class="rl divl" x="${L}" y="${y + 4}">changes with the lake</text>`);
+    y += 46;
     ints.forEach(draw);
   }
   y -= 34;
   parts.unshift(`<line class="zero" x1="${px(0)}" x2="${px(0)}" y1="24" y2="${y}"/>`);
-  const label = rows.map(r => `${r.label}: ${fmt(r.est)} (${fmt(r.lo)} to ${fmt(r.hi)})`).join('; ');
-  return `<svg class="effsvg" viewBox="0 0 ${W} ${y + 2}" role="img" aria-label="${esc(s.short)}. ${esc(label)}">${parts.join('')}</svg>`;
+  return `<svg class="effsvg" viewBox="0 0 ${W} ${y + 2}" role="group" aria-label="${esc(s.short)}: estimates">${parts.join('')}</svg>`;
 }
 
 function expertsBlock() {
@@ -231,10 +229,10 @@ function renderEvidence() {
         <div class="ecardhead"><h3>${esc(s.id)} · ${esc(s.short)}</h3><span class="verdict v-${esc(s.E.verdict)}">${esc(VERDICT[s.E.verdict])}</span></div>
         <p class="short">${esc(s.E.short)}</p>
         ${effectChart(s)}
+        <p class="readout" aria-live="polite">Tap a row for its interval</p>
         <p class="scale-note">${esc(s.E.effects.scale)}</p>
-        ${s.E.effects.note ? `<details><summary>How to read the first row</summary><p>${esc(s.E.effects.note)}</p></details>` : ''}
         <div class="ecard-actions">
-          <button type="button" data-fig="${esc(s.id)}">See the original figure</button>
+          <button type="button" data-fig="${esc(s.id)}">Original figure</button>
           <button type="button" data-edetail="${esc(s.id)}">Details</button>
         </div>
       </article>`).join('')}</div>
@@ -252,6 +250,12 @@ function openFigure(id) {
   $('figureDialog').showModal();
 }
 $('figureClose').addEventListener('click', () => $('figureDialog').close());
+
+const readRow = e => {
+  const r = e.target.closest('.erow');
+  if (r) r.closest('.ecard').querySelector('.readout').textContent = r.dataset.say;
+};
+['click', 'focusin', 'mouseover'].forEach(t => $('evidence').addEventListener(t, readRow));
 
 $('evidence').addEventListener('click', e => {
   const f = e.target.closest('[data-fig]');
@@ -286,10 +290,11 @@ function renderAgent() {
   const rows = Object.entries(AGENT_ITEMS).map(([item, name]) =>
     `<tr><th scope="row" class="rowhead">${esc(name)}</th>${arms.map(([arm]) => ['A', 'B', 'C'].map(p => cell(arm, item, p)).join('')).join('')}</tr>`).join('');
   $('agent').innerHTML = `
-    <div class="bignums">
-      <div class="bignum"><span class="n">${sum('definitions', 'fields_ok')}</span><span class="of">of ${total}</span><span class="lbl">with definitions</span></div>
-      <div class="bignum"><span class="n">${sum('plain', 'fields_ok')}</span><span class="of">of ${total}</span><span class="lbl">without definitions</span></div>
-    </div>
+    <div class="bignums">${arms.map(([arm, name]) => {
+      const ok = sum(arm, 'fields_ok');
+      return `<div class="bignum"><p><span class="n">${ok}</span> of ${total}<b>${name}</b></p>
+        <div class="waffle" role="img" aria-label="${ok} of ${total} answers right">${Array.from({ length: total }, (_, i) => `<i${i < ok ? '' : ' class="miss"'}></i>`).join('')}</div></div>`;
+    }).join('')}</div>
     <p class="note">Right answers out of 9. Click a number to see what each model said.</p>
     <div class="heatwrap" tabindex="0" role="region" aria-label="Answers table">
       <table class="heat">
@@ -329,6 +334,8 @@ function renderAbout() {
     <div class="card"><h3>Figure credits</h3><ul>${D.studies.map(s => `<li><b>${esc(s.id)}.</b> ${esc(s.figure.credit)}</li>`).join('')}</ul></div>
     <div class="card"><h3>References</h3><ul>${Object.values(D.references).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a></li>`).join('')}</ul></div>
     <div class="card"><h3>Data</h3><p><a href="data/hoce.json">data/hoce.json</a> · <a href="data/hoce.csv">data/hoce.csv</a> · <a href="data/agent/metrics.json">data/agent/metrics.json</a></p></div>
+    <details class="card"><summary>How to read the drawings</summary>
+      <p>Orange fish are newcomers, grey ones are residents. A larger orange fish means that this newcomer does better. The drawings show the direction of a result, not its size. The slider for study C follows the five species-pool quantiles in its Fig. 3B.</p></details>
     <details class="card"><summary>Background and the expert sheet</summary>
       <p><b>${esc(h.name)}.</b> ${esc(h.definition)} ${esc(h.mechanism)}</p>
       <p><b>Rival:</b> ${esc(h.rival.name)}: ${esc(h.rival.claim)}</p>
@@ -342,6 +349,7 @@ const VIEWS = ['compare', 'differences', 'evidence', 'agent', 'about'];
 function route() {
   const [name, target] = location.hash.slice(1).split('/');
   const v = VIEWS.includes(name) ? name : 'compare';
+  document.body.dataset.view = v;
   VIEWS.forEach(x => { $('view-' + x).hidden = x !== v; });
   document.querySelectorAll('.tabrow a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.view === v)));
   const tab = document.querySelector('.tabrow a[aria-selected="true"]');

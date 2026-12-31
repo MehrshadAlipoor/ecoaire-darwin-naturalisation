@@ -7,9 +7,11 @@
 <title>Darwin's naturalisation in freshwater fish</title>
 <meta name="description" content="Interactive comparison of how three freshwater fish studies interpret, measure and test Darwin's naturalisation hypothesis, with real effect estimates, an expert-sheet summary and an AI reading test.">
 <link rel="icon" href="data:,">
+<meta name="theme-color" content="#DCEDEC">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-view="compare">
 
 <header class="hero">
   <div class="wrap">
@@ -18,7 +20,12 @@
     <p class="lede">Darwin's naturalisation hypothesis (DNH): newcomers do better when they are distant relatives of the residents. <button type="button" id="defBtn" popovertarget="defPop">Definition</button></p>
     <div id="defPop" popover aria-label="Definition"></div>
     </div>
-    <svg id="tree" class="tree" viewBox="0 0 400 128" role="img" aria-label="Family tree: DNH expects the distant newcomer to do better, the rival pre-adaptation hypothesis (PAH) expects the close one"></svg>
+    <div class="stage">
+      <svg id="scene" viewBox="0 0 490 214" role="img" aria-label="Family tree with two residents, a close newcomer and a distant newcomer. The larger, orange newcomer does better."></svg>
+      <div class="whorow"><span id="whoLabel">Who does better? Ask</span><div id="who" class="seg" role="group" aria-labelledby="whoLabel"></div></div>
+      <p id="sceneText" aria-live="polite"></p>
+      <div id="poolRow" hidden><label for="pool">Species pool</label><input type="range" id="pool" min="0" max="4" step="1" value="0"><output id="poolOut" for="pool"></output></div>
+    </div>
   </div>
 </header>
 
@@ -37,7 +44,7 @@
   <section id="view-compare" class="view" aria-labelledby="h-compare">
     <div class="viewhead">
       <h2 id="h-compare">Three studies, side by side</h2>
-      <p>Click a cell for the quote, the variables and the exact source.</p>
+      <p>Click a card for the quote and the exact source.</p>
     </div>
     <p id="hiNote" class="hinote" hidden></p>
     <div class="matrix-scroll"><div id="matrix" class="matrix"></div></div>
@@ -97,6 +104,7 @@
   <div id="figureBody"></div>
 </dialog>
 
+<script src="assets/pictures.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
