@@ -115,10 +115,10 @@ main { padding-block: 32px 64px; }
 .short { font-weight: 700; line-height: 1.3; }
 .big { display: block; font: 800 1.9rem/1.05 var(--display); letter-spacing: -.02em; }
 .axis { width: 100%; height: auto; }
-.axis text { font: 14px var(--body); fill: var(--muted); text-anchor: middle; }
-.cell.hi { border-color: var(--perch); box-shadow: 0 0 0 1px var(--perch); }
+.axis text { font: 15px var(--body); fill: var(--muted); text-anchor: middle; }
+.cell.hi { border-color: var(--perch); outline: 1px solid var(--perch); }
 .cell.dim { background: none; color: var(--muted); }
-.cell.dim .pic, .cell.dim .axis { opacity: .45; }
+.cell.dim .pic, .cell.dim .axis :is(path, line, circle) { opacity: .45; }
 
 /* ---- Why they differ ---- */
 .diffs { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
@@ -158,19 +158,15 @@ main { padding-block: 32px 64px; }
 .ruler-name::first-letter { text-transform: uppercase; }
 .hstack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 2px; }
 .hstack span { display: grid; place-items: center; min-width: 2.4ch; color: #fff; font-weight: 700; }
-.s-supported { background: var(--green); } .s-undecided { background: var(--quiet); } .s-questioned { background: var(--red); }
-.hstack .s-undecided { color: var(--ink); background: #B9C8CA; } .legend .s-undecided { background: #B9C8CA; }
-.legend { display: flex; gap: 4px 16px; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; }
+.s-supported { background: var(--green); } .s-undecided { background: #B9C8CA; } .s-questioned { background: var(--red); }
+.hstack .s-undecided { color: var(--ink); }
+.legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
 
 /* ---- AI test ---- */
 .agent { display: grid; gap: 20px; }
 .bignums { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .bignum { padding: 20px; display: grid; gap: 12px; align-content: start; }
-.bignum p { color: var(--muted); }
-.bignum b { display: block; color: var(--ink); }
-.bignum b::first-letter { text-transform: uppercase; }
-.bignum .n { font: 800 2.8rem/1 var(--display); color: var(--ink); letter-spacing: -.02em; }
 #arms { width: max-content; border: 1px solid var(--line); }
 #reasons { display: grid; gap: 16px; }
 .bignum h3 { margin-bottom: 2px; }
@@ -180,9 +176,7 @@ main { padding-block: 32px 64px; }
 .agbar i b { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .35s; }
 .hard .agbar i b { background: var(--perch); }
 .agbar strong { font: 800 1.35rem/1 var(--display); text-align: right; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i.mark { margin: 0; }
 .legend i.mark.meaning, .legend i.mark.none { border-radius: 50%; }
 .mark { flex: none; display: inline-block; width: 16px; height: 16px; background: var(--red); border-radius: 50%; }
 .mark.measurement { background: #3E7CC0; border-radius: 3px; }
@@ -208,7 +202,7 @@ main { padding-block: 32px 64px; }
 .heat button { width: 100%; min-height: 40px; padding: 0; border: 0; border-radius: 8px; font-weight: 700; }
 .heat .full { background: #D5E6E6; color: var(--accent); }
 .heat .most { background: #F7C9AF; color: var(--ink); }
-.heat .some, .heat .few { background: var(--perch); color: var(--ink); }
+.heat .some { background: var(--perch); color: var(--ink); }
 .takeaway { background: var(--water); border-radius: 14px; padding: 20px; display: grid; gap: 6px; }
 .takeaway .small { font-size: 16px; }
 
@@ -282,7 +276,7 @@ blockquote { margin: 0; font: 600 1.2rem/1.35 var(--display); color: var(--accen
   .whyhead { display: none; }
   .why { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 14px 14px; gap: 10px 8px; }
   .why b { grid-column: 1 / -1; }
-  .why .tag { font-size: 14px; padding: 6px 7px; }
+  .why .tag { font-size: 15px; padding: 6px 7px; }
   .why .tag::before { content: attr(data-m) ":"; margin-right: 5px; font-weight: 400; text-transform: none; }
   .why .tag { grid-column: span 3; }
   .why .marks { grid-column: span 2; }

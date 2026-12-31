@@ -296,7 +296,7 @@ function renderReasons() {
         const differs = all.filter(v => v && v !== x.table).length * 2 > all.length;
         return `<button type="button" class="why${differs ? ' differs' : ''}" data-why="${esc(x.id)}" aria-label="${esc(d.title)}. Me: ${esc(x.table)}, reader 2: ${esc(x.reader_2)}; ${esc(say)}">
           <b>${esc(d.title)}</b><span class="tag ${esc(x.table)}" data-m="Me">${esc(x.table)}</span><span class="tag ${esc(x.reader_2)}" data-m="2nd">${esc(x.reader_2)}</span>
-          ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${v || 'none'}"></i>`).join('')}</span>`).join('')}</button>`;
+          ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${esc(v || 'none')}"></i>`).join('')}</span>`).join('')}</button>`;
       }).join('')}
     </div>
     <p class="note">Click a row for the reasons. Shaded: most answers differ from mine. Bars: pairs with the same answer; guessing would give about 33% on the right. ${r.replies[0]} of ${r.replies[1]} replies were usable; the broken one is left out of the bars. Reader 2 was added after the model results were known.</p>`;
@@ -362,7 +362,7 @@ $('agentBody').addEventListener('click', e => {
       <p>My label: <span class="tag ${esc(item.table)}">${esc(item.table)}</span> Reader 2: <span class="tag ${esc(item.reader_2)}">${esc(item.reader_2)}</span></p>
       ${Object.keys(item.got).map(m => `<h3>${esc(modelName(m))}</h3><ul class="reasons">${why[arm].filter(r => r.model === m).map(r => {
         const x = r.answer && r.answer[n.n];
-        return `<li><i class="mark ${item.got[m][r.repeat - 1] || 'none'}"></i><span><b>${esc(item.got[m][r.repeat - 1] || 'no valid label')}</b> ${esc(x && x.reason || '')}</span></li>`;
+        return `<li><i class="mark ${esc(item.got[m][r.repeat - 1] || 'none')}"></i><span><b>${esc(item.got[m][r.repeat - 1] || 'no valid label')}</b> ${esc(x && x.reason || '')}</span></li>`;
       }).join('')}</ul>`).join('')}`, w);
     return;
   }
