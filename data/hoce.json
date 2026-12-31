@@ -353,7 +353,7 @@
       },
       "C": {
         "short": "748 releases, 516 Swedish lakes",
-        "summary": "748 introductions of 22 fish species into 516 Swedish lakes, 1658-2002 (same source dataset as study B, Henriksson et al. 2016). Residents include earlier established exotics.",
+        "summary": "748 introductions of 22 fish species into 516 Swedish lakes, 1658-2002 (same source dataset as study B, Henriksson et al. 2016). They are a subset of B's 965 introductions: C kept only lakes with at least three species. Residents include earlier established exotics.",
         "scale": "Regional, single lakes",
         "system": "Lakes",
         "where": "Introduction and Fig. 2 (p. 3); Materials and Methods: Data Collection (p. 6)",
