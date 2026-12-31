@@ -182,7 +182,7 @@ main { padding-block: 32px 64px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i.mark { margin: 0; }
-.legend i.mark.meaning { border-radius: 50%; }
+.legend i.mark.meaning, .legend i.mark.none { border-radius: 50%; }
 .mark { flex: none; display: inline-block; width: 16px; height: 16px; background: var(--red); border-radius: 50%; }
 .mark.measurement { background: #3E7CC0; border-radius: 3px; }
 .mark.context { background: #D9A322; border-radius: 2px; transform: rotate(45deg) scale(.82); }
@@ -191,6 +191,7 @@ main { padding-block: 32px 64px; }
 .why { display: grid; grid-template-columns: 1fr 130px repeat(3, 124px); gap: 8px 16px; align-items: center; padding: 12px 20px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .why b { line-height: 1.25; }
 .whyhead { border-top: 0; padding-block: 10px; font-weight: 700; color: var(--muted); font-size: 16px; }
+.differs { background: #FDF1EA; }
 .marks { display: flex; gap: 6px; }
 .why:focus-visible { outline-offset: -3px; }
 .card ul.reasons, ul.reasons { list-style: none; padding: 0 !important; margin: 8px 0 0; display: grid; gap: 8px; }
@@ -241,7 +242,8 @@ blockquote { margin: 0; font: 600 1.2rem/1.35 var(--display); color: var(--accen
 #figureBody img { width: 100%; height: auto; outline: 1px solid rgba(0, 0, 0, .1); outline-offset: -1px; border-radius: 4px; }
 
 @media (hover: hover) {
-  button.why:hover { background: var(--bg); }
+  button.why:not(.differs):hover { background: var(--bg); }
+  .differs:hover { background: #FBE6DA; }
   .cell:hover, .diff:hover { border-color: var(--accent); }
   .ghost:hover, .ecard-actions button:hover, .chip:hover { background: var(--accent); color: #fff; }
   .seg button:not([aria-pressed="true"]):hover { background: var(--water); }

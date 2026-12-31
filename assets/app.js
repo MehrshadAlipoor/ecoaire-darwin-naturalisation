@@ -278,24 +278,27 @@ const pct = ([n, all]) => Math.round(100 * n / all);
 // Second test: agreement on facts and on reasons
 function renderReasons() {
   const f = agree.facts[arm], r = agree.reasons[arm];
+  const right = ['fields_ok', 'fields_total'].map(k => M[arm].summary.reduce((t, s) => t + s[k], 0));
   const bar = (name, v) => `<div class="agbar"><span>${name}</span><i><b style="width:${pct(v)}%"></b></i><strong>${pct(v)}%</strong></div>`;
   $('reasons').innerHTML = `
     <div class="bignums">
-      <div class="bignum"><h3>What does the paper say?</h3>${bar('Same model, again', f.within)}${bar('Two different models', f.between)}</div>
-      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', r.within)}${bar('Two different models', r.between)}</div>
+      <div class="bignum"><h3>What does the paper say?</h3>${bar('Same model, again', f.within)}${bar('Two different models', f.between)}${bar('Model and me', right)}</div>
+      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', r.within)}${bar('Two different models', r.between)}${bar('Model and me', r.match)}</div>
     </div>
-    <p class="note legend">${TYPES.map(t => `<span><i class="mark ${t}"></i>${TYPENAME[t]}</span>`).join('')}<span><i class="mark none"></i>No valid label</span></p>
+    <p class="note legend">${TYPES.map(t => `<span><i class="mark ${t}"></i>${TYPENAME[t]}</span>`).join('')}<span><i class="mark none"></i>Broken reply</span></p>
     <div class="whys">
       <div class="why whyhead" aria-hidden="true"><span></span><span></span>${Object.keys(r.items[0].got).map(m => `<span>${esc(modelName(m))}</span>`).join('')}</div>
       ${r.items.map(x => {
         const d = D.differences.find(y => y.id === x.id);
         const say = Object.entries(x.got).map(([m, g]) => `${modelName(m)}: ${g.map(v => v || 'none').join(', ')}`).join('; ');
-        return `<button type="button" class="why" data-why="${esc(x.id)}" aria-label="${esc(d.title)}. ${esc(say)}">
+        const all = Object.values(x.got).flat();
+        const differs = all.filter(v => v && v !== x.table).length * 2 > all.length;
+        return `<button type="button" class="why${differs ? ' differs' : ''}" data-why="${esc(x.id)}" aria-label="${esc(d.title)}. ${esc(say)}">
           <b>${esc(d.title)}</b><span class="tag ${esc(x.table)}">${esc(x.table)}</span>
           ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${v || 'none'}"></i>`).join('')}</span>`).join('')}</button>`;
       }).join('')}
     </div>
-    <p class="note">One mark is one answer. The coloured word is my label. Click a row for the models' reasons.</p>`;
+    <p class="note">How often two answers are the same, in %. One mark is one answer, the coloured word is my label. Shaded: most answers differ from mine. Click a row for the reasons.</p>`;
   $('arms').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arm === arm)));
 }
 
@@ -335,12 +338,12 @@ function firstTest() {
 function renderAgent() {
   if (!M || !D || !agree) return;
   $('agent').innerHTML = `
+    <div class="takeaway">
+      <h3>The rule made the models agree with each other, not with me.</h3>
+      <p class="small">With the labels defined, all three gave the same main answer for all 7 differences. On 2 of them I disagree. So agreement does not replace a human check. This is a pilot: seven questions, one reader.</p>
+    </div>
     <div class="seg" id="arms" role="group" aria-label="Were the labels defined?"><button type="button" data-arm="definitions">Labels defined</button><button type="button" data-arm="plain">Not defined</button></div>
     <div id="reasons"></div>
-    <div class="takeaway">
-      <h3>TAKEAWAY</h3>
-      <p class="small">Agreement is not proof: models can agree and be wrong. My labels are one reader's view, and seven questions are a pilot, not a benchmark.</p>
-    </div>
     ${firstTest()}`;
   renderReasons();
 }

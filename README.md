@@ -11,7 +11,7 @@ Three places to start:
 
 An interactive comparison of how three freshwater fish studies interpret, operationalise and test **Darwin's naturalisation hypothesis (DNH)** from the [Hi Knowledge](https://hi-knowledge.org/invasion-biology/) invasion biology hypothesis network. It uses the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence) and links every entry to the section, figure or table of the paper it comes from.
 
-It also tests whether low-cost AI models can do the same reading. With my definitions of the labels they matched the hand-checked table on 188 of 189 answers; without them, on 175 ([agent test](#agent-test-can-a-cheap-model-do-this-extraction)).
+It also tests whether low-cost AI models can do the same reading. They copy facts almost without error. Asked why the papers differ, a written rule made them agree with each other, but not with me ([agent test](#agent-test-can-a-cheap-model-do-this-reading)).
 
 > **DNH:** "Low phylogenetic similarity between non-native species and the recipient community increases invasion success" ([Yannelli et al., Hi Knowledge hypothesis description](https://doi.org/10.3897/arphapreprints.e140550)). Darwin also argued the opposite (pre-adaptation: close relatives share useful tolerances), so the same variable is predicted to act in opposite directions. This is known as Darwin's naturalisation conundrum.
 
@@ -22,7 +22,7 @@ It also tests whether low-cost AI models can do the same reading. With my defini
 | **Compare** | An interactive family tree: ask Darwin, the rival hypothesis or each study which newcomer does better. Below it, a 4 × 3 table (dimensions × studies) with one drawing and one line per card. Click a card for the quote, links to the exact section, figure or supplement, the summary, variables and caveats. |
 | **Why they differ** | Seven differences, sorted into **meaning**, **measurement** and **context** by a stated rule. Click one for the explanation, then show it in the table. |
 | **Evidence** | The reported estimates and intervals of each study (tap a row for the interval), the original figure, and the expert labels of 57 older tests by the measure they used. |
-| **AI test** | How often three low-cost models reproduce the table, with and without definitions of the labels. Click a number to see each answer. |
+| **AI test** | How often three low-cost models agree with themselves, with each other and with me, on facts and on reasons. Switch the definitions on and off, and click a row for the models' reasons. |
 | **Sources** | Full references, licences, figure credits and links to the extracted data. |
 
 Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`. So are single cells (`#compare/B-O`) and differences (`#compare/d2`).
@@ -48,7 +48,7 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
 
 ## Extracted material
 
-- [`data/hoce.json`](data/hoce.json): the full extraction. For each study and dimension: a summary, a short verbatim quote where useful, variables, design, the source location (section, figure or table), caveats and the verdict. It also holds the classified differences and the references. The app renders this file and `data/agent/metrics.json`.
+- [`data/hoce.json`](data/hoce.json): the full extraction. For each study and dimension: a summary, a short verbatim quote where useful, variables, design, the source location (section, figure or table), caveats and the verdict. It also holds the classified differences and the references. The app renders this file and the results in `data/agent/`.
 - [`data/experts.json`](data/experts.json): the expert labels for the 57 tests, shortened from the Hi Knowledge sheet.
 - [`data/hoce.csv`](data/hoce.csv): the same H-O-C-E table flattened to one row per study and dimension. Regenerate with `python scripts/json_to_csv.py`.
 
@@ -73,15 +73,37 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
    - Source locations give the journal page for A and C. For B they give the section and figure only, because it was read as the PMC version, which has no journal page numbers.
    - None of the three studies has an expert label, because the Hi Knowledge sheet ends in 2014 (see above).
 
-## Agent test: can a cheap model do this extraction?
+## Agent test: can a cheap model do this reading?
 
-EcoAIRE needs this reading at scale, so I tested it. Three low-cost models (DeepSeek v4.1 Flash, GLM 5.3 Flash, Qwen 3.8 Flash) coded each paper three times, with and without my definitions of the labels: 54 runs. Python code scores them, not another model.
+EcoAIRE needs this reading at scale, so I tested three low-cost models (DeepSeek v4.1 Flash, GLM 5.3 Flash, Qwen 3.8 Flash) in two steps. Python code scores them, not another model.
+
+### Test 2: why do the papers differ?
+
+The first test (below) was too easy, so I added a harder one. Each model labelled the seven differences between the papers as meaning, measurement or context, five times with my rule (method step 4) and five times without it: 30 runs. The models saw a neutral description of each difference, not my labels.
+
+| Share of pairs with the same answer | With the rule | Without the rule |
+|---|---|---|
+| **Same model, asked again** | 179/210 (85%) | 154/210 (73%) |
+| **Two different models** | 445/525 (85%) | 344/525 (66%) |
+| **Model and me** | 71/105 (68%) | 77/105 (73%) |
+| All three models have the same main label | 7 of 7 | 4 of 7 |
+
+- **What it shows.** The rule made the models agree with each other, but not with me. With the rule, all three call "what counts as invasion success" and "relatedness as a stand-in for niche overlap" a difference in measurement. I call both a difference in meaning. For the models a new variable is enough for "measurement"; for me it changes which result would falsify the claim. The rule allows both readings, so it needs a sharper line. Agreement between models would have hidden this.
+- **What it does not show.** Seven questions and one reader make this a pilot, not a benchmark, and repeats of the same question are not independent. My labels are a reading, not the truth.
+- **Two broken replies.** One Qwen reply in each version was not valid JSON. Both count as disagreement and were not repeated. Without them, the first two rows are 98% and 98% with the rule, 85% and 76% without it, and the third is 72% and 79%.
+- **Order of work.** Prompts, questions and scoring were committed before the first run, and each run was done once. I gave my labels before I saw any answer, but I knew the app, which shows the same labels. The count of shared main labels was added before the answers were read.
+
+### Test 1: what does the paper say?
+
+Each model coded each paper three times, with and without my definitions of the labels: 54 runs.
 
 | | With definitions | Without definitions |
 |---|---|---|
 | **Output:** answers that match my table | 188/189 | 175/189 |
 | **Reasoning:** quotes that stand word for word in the paper | 107/108 | 106/108 |
 | **Stability:** fields with the same answer in all three runs | 62/63 | 54/63 |
+| **Same model, asked again:** pairs with the same answer | 187/189 | 171/189 |
+| **Two different models:** pairs with the same answer | 561/567 | 516/567 |
 
 - **What it shows.** Without definitions, 12 of the 14 wrong answers are counts of something else (the raw database in A, native plus introduced species in B) and 2 are another verdict for B. In each case the quote explains the answer. The agents disagreed about what a label means, not about what the paper says. The three failed quotes are artefacts of the PDF text (a figure or a citation number inside the sentence).
 - **What it does not show.** Three papers, one reader's table and closed answer options make this an easy test. It says nothing about which model is best. A real quote is only a first check of reasoning: it does not prove that the quote supports the answer.
@@ -97,6 +119,9 @@ python agent/test_evaluate.py
 python agent/run.py --texts <folder>            # needs the opencode CLI
 python agent/run.py --texts <folder> --plain    # without definitions
 python agent/evaluate.py --texts <folder>
+python agent/run.py --why --repeats 5            # test 2, needs no paper texts
+python agent/run.py --why --plain --repeats 5
+python agent/agreement.py
 ```
 
 ## Run locally
