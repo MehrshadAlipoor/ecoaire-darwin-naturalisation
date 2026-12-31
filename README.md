@@ -158,7 +158,7 @@ Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering
 
 ## Use of AI tools
 
-I used AI tools, mainly Claude (Anthropic), for development and faster implementation.
+I used AI tools, mainly Claude (Anthropic), for development and faster implementation. The author reviews and takes responsibility for the content.
 
 ## Licences
 
