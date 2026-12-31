@@ -65,10 +65,10 @@
       },
       "C": {
         "short": "3,008 river basins worldwide",
-        "summary": "Global: 3,008 river basins in 121 countries, six biogeographic realms, 14,708 freshwater fish species. Separates exotic (from other countries) and translocated (within-country) species.",
+        "summary": "Global: 3,008 river basins in 121 countries, 14,708 freshwater fish species. The full database covers seven biogeographic realms; six are tested separately. Separates exotic (from other countries) and translocated (within-country) species.",
         "scale": "Global, river basin",
         "system": "Rivers / river basins",
-        "where": "Methods (p. 8): data cleaning; Fig. 1 (p. 3) and Fig. 4 (p. 6) for the realms",
+        "where": "Methods (p. 8): data cleaning; Fig. 1 (p. 3) for the seven realms, Fig. 4 (p. 6) for the six tested",
         "links": [
           {
             "label": "Data cleaning",
@@ -85,8 +85,8 @@
         "verdict": "contradicts",
         "summary": "Both exotic and translocated fishes are more likely to occur where closely related natives live (negative effect of MPD and MNTD), globally and after controlling for native diversity. By realm, 18 of 24 tests in Fig. 4 are significant; 5 of the 6 exceptions use MPD. The authors read this as support for PAH.",
         "quote": "both types of non-native fishes are more likely to occur when closely related to native fishes",
-        "where": "Abstract (p. 1); Results (p. 2); Fig. 3 (p. 5), Fig. 4 (p. 6), Fig. 5 (p. 7)",
-        "caveat": "The authors note that their focus on large spatial scales may shape the result, and that intentional introductions with high propagule pressure could influence it. Our reading: absences mix species never introduced with introductions that failed.",
+        "where": "Abstract (p. 1); Results (pp. 2-3); Fig. 3 (p. 5), Fig. 4 (p. 6), Fig. 5 (p. 7)",
+        "caveat": "The authors note that their focus on large spatial scales may shape the result, that intentional introductions with high propagule pressure could influence it, and that an absence can mean 'never introduced' or 'failed to establish'.",
         "caveat_where": "Discussion, pp. 4 and 7",
         "causal_strength": "Weak to moderate: correlational, and the denominator (which species were introduced but failed) is unknown.",
         "trends": [
@@ -115,7 +115,7 @@
           }
         ],
         "effects": {
-          "scale": "Slope on distance (logistic model)",
+          "scale": "Slope on distance (binomial mixed model)",
           "source": "Fig. 3. Intervals computed from the slope and z.",
           "rows": [
             {
@@ -175,7 +175,7 @@
       },
       "O": {
         "short": "Each release: established or failed",
-        "summary": "Outcome: establishment of each recorded introduction (present at least 20 years, or reproduction observed). Predictors: introduced to native mean phylogenetic distance (I-N MPD) and mean functional distance (I-N MFD, from 10 morphological traits), plus native diversity, lake area, elevation, latitude, temperature. The same models were also run with nearest instead of mean distances; the main text reports the means because they fitted better (WAIC 1158.1 vs 1168.8). Bayesian hierarchical models (INLA), GLMM model averaging, piecewise SEM.",
+        "summary": "Outcome: establishment of each recorded introduction (present at least 20 years, or reproduction observed). Predictors: introduced to native mean phylogenetic distance (I-N MPD) and mean functional distance (I-N MFD, from 10 morphological traits), plus native diversity, lake area, elevation and latitude; water temperature only in a separate structural equation model (SEM). The same models were also run with nearest instead of mean distances; the main text reports the means because they fitted better (WAIC 1158.1 vs 1168.8). Bayesian hierarchical models (INLA), GLMM model averaging, piecewise SEM.",
         "variables": [
           "establishment success (yes/no)",
           "I-N MPD",
@@ -185,7 +185,7 @@
           "lake area",
           "elevation",
           "latitude",
-          "water temperature"
+          "water temperature (separate SEM only)"
         ],
         "design": "Observational, but uses records of known introductions (successes and failures)",
         "where": "Methods 2.1, 2.3, 2.4 and 2.6; Supplement, section 2 (nearest distances)",
@@ -226,7 +226,7 @@
         "verdict": "mixed",
         "summary": "Phylogenetic closeness helped establishment (I-N MPD negative, relative importance 28.2%), while functional similarity hurt it (I-N MFD positive, 22.8%; each share is the predictor's part of all standardised effects, not R²). With nearest instead of mean distances, neither effect is clear: both 95% intervals include zero (MNTD −0.12 [−0.35, 0.10], MNFD −0.24 [−0.54, 0.06], standardised). Exotics that are close relatives but look different succeed most. Against DNH on the phylogenetic reading, in line with it on the functional (niche) reading.",
         "quote": "phylogenetically close but functionally distant",
-        "where": "Results (section 3); Fig. 3 (relative importance), Fig. 4 (establishment probability), Fig. 5 (SEM); Supplement, section 2, Table S1 (nearest distances)",
+        "where": "Title (quote); Results (section 3); Fig. 3 (relative importance), Fig. 4 (establishment probability), Fig. 5 (SEM); Supplement, Table S1 (average distances) and section 2, Table S1 (nearest distances)",
         "caveat": "Only morphological traits; intentional introductions mean propagule pressure may hide effects; only the establishment stage.",
         "caveat_where": "Discussion (limitations)",
         "causal_strength": "Moderate: failures are recorded, so the comparison is between introduced species that did and did not establish; still observational.",
@@ -335,7 +335,7 @@
           "observed richness (comparison)"
         ],
         "design": "Observational, historical introduction records with inferred dark diversity",
-        "where": "Materials and Methods (pp. 6-7): Data Collection, Phylogenetic Analyses, Estimation of Species Pool Size and Community Completeness, Statistical Analyses",
+        "where": "Materials and Methods (pp. 6-8): Data Collection, Phylogenetic Analyses, Estimation of Species Pool Size and Community Completeness, Statistical Analyses",
         "links": [
           {
             "label": "Distances",
@@ -356,7 +356,7 @@
         "summary": "748 introductions of 22 fish species into 516 Swedish lakes, 1658-2002 (same source dataset as study B, Henriksson et al. 2016). Residents include earlier established exotics.",
         "scale": "Regional, single lakes",
         "system": "Lakes",
-        "where": "Results (p. 3); Materials and Methods: Data Collection (p. 6)",
+        "where": "Introduction and Fig. 2 (p. 3); Materials and Methods: Data Collection (p. 6)",
         "links": [
           {
             "label": "Data",
@@ -373,7 +373,7 @@
         "verdict": "conditional",
         "summary": "Across all introductions, close relatives establish better (negative main effect of MPD and PNND). But the effect depends on the lake: close relatives establish best in lakes with small species pools and high completeness (PAH-like); distant relatives establish best in lakes with large pools and low completeness (DNH-like). Pool-based models fit far better than richness-based ones.",
         "quote": "the effect of phylogenetic relatedness on invasion outcome depends on dark diversity context",
-        "where": "Abstract (p. 1); Results, species level (p. 3, Fig. 3A-C) and community level (pp. 4-5, Fig. 4B-C); Supplement, Tables S1 and S3",
+        "where": "Abstract (p. 1); Results, species level (pp. 3-4, Fig. 3A-C) and community level (pp. 4-5, Fig. 4B-C); Supplement, Tables S1 and S3",
         "caveat": "One taxon in one region; no propagule pressure data; dark diversity is estimated statistically; no functional traits.",
         "caveat_where": "Discussion, p. 6",
         "causal_strength": "Moderate: like B it has known failures, but the key moderator (dark diversity) is itself a model estimate.",
