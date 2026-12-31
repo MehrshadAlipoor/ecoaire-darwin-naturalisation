@@ -32,6 +32,10 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
 | B | Xu M, Li S, Dick JTA, et al. (2022). Exotic fishes that are phylogenetically close but functionally distant to native fishes are more likely to establish. *Global Change Biology* 28, 5683-5694. [doi:10.1111/gcb.16360](https://doi.org/10.1111/gcb.16360) · [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9543100/) | 965 introductions, 673 Swedish lakes | Mixed: against DNH phylogenetically, in line with it functionally |
 | C | Zhang W, Xu M, Fan S, et al. (2026). Dark diversity framework reconciles Darwin's naturalization conundrum for freshwater fish invasions. *PNAS* 123, e2604929123. [doi:10.1073/pnas.2604929123](https://doi.org/10.1073/pnas.2604929123) · [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13273314/) | 748 introductions, 516 Swedish lakes | Conditional on species-pool size and completeness |
 
+## Link to the Hi Knowledge expert sheet
+
+The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 studies from 1996 to 2014: 24 supported, 4 undecided and 29 questioned. Four of them study fish in fresh water, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
+
 ## Extracted material
 
 - [`data/hoce.json`](data/hoce.json): the full extraction. For each study and dimension: a summary, a short verbatim quote where useful, variables, design, the source location (section, figure or table), caveats and the verdict. It also holds the classified differences and the references. The app renders only this file.
@@ -56,7 +60,7 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
 6. **Limitations.**
    - Three studies from one taxon, and partly one research group.
    - Source locations point to sections and figures, not page numbers, because the open-access versions have no stable page numbers.
-   - The extraction has not been compared with a Hi Knowledge expert-annotated sheet. Comparing it with expert labels is the natural next step.
+   - None of the three studies has an expert label, because the Hi Knowledge sheet ends in 2014 (see below).
 
 ## Run locally
 

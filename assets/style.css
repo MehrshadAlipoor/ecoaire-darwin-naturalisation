@@ -135,3 +135,7 @@ footer .wrap { padding-block: 18px 28px; font-size: .84rem; color: var(--muted);
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 [hidden] { display: none !important; }
 .diff .tag, .cell .verdict, .cell .hint { justify-self: start; }
+.stack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 2px; margin-block: 8px; }
+.stack span { flex-basis: 34px; display: grid; place-items: center; color: #fff; font: 700 .84rem var(--font-mono); }
+.s-supported { background: var(--support); } .s-undecided { background: var(--mixed); } .s-questioned { background: var(--contra); }
+.about .card { display: grid; gap: 8px; }

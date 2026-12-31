@@ -254,5 +254,40 @@
     "henriksson": {
       "text": "Henriksson A et al. (2016) Swedish lake fish introduction records, used by studies B and C (as cited there)."
     }
+  },
+  "expert_sheet": {
+    "name": "Hi Knowledge expert-annotated sheet for Darwin's naturalisation hypothesis",
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx",
+    "studies": 57,
+    "years": "1996-2014",
+    "labels": {
+      "Supported": 24,
+      "Undecided": 4,
+      "Questioned": 29
+    },
+    "freshwater_fish": [
+      {
+        "study": "Ricciardi & Atkinson 2004",
+        "label": "Supported"
+      },
+      {
+        "study": "Ricciardi & Mottiar 2006",
+        "label": "Questioned"
+      },
+      {
+        "study": "Allen et al. 2013",
+        "label": "Questioned"
+      },
+      {
+        "study": "Strecker & Olden 2014",
+        "label": "Undecided"
+      }
+    ],
+    "our_mapping": {
+      "A": "Questioned",
+      "B": "Undecided",
+      "C": "Undecided"
+    },
+    "note": "The sheet ends in 2014, so none of the three studies here is in it. The labels for A, B and C are our own mapping onto its categories, not expert labels."
   }
 }
