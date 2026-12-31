@@ -36,6 +36,7 @@
     <a href="#compare" role="tab" data-view="compare">1 · Compare H-O-C-E</a>
     <a href="#differences" role="tab" data-view="differences">2 · Explain the differences</a>
     <a href="#evidence" role="tab" data-view="evidence">3 · Weigh the evidence</a>
+    <a href="#agent" role="tab" data-view="agent" id="agentTab" hidden>4 · Test an AI reader</a>
     <a href="#about" role="tab" data-view="about">About &amp; sources</a>
   </div>
 </nav>
@@ -78,6 +79,14 @@
       <p>Verdicts summarise what the authors report. Causal strength is my own reading of the design.</p>
     </div>
     <div id="evidence" class="evidence"></div>
+  </section>
+
+  <section id="view-agent" class="view" aria-labelledby="h-agent" hidden>
+    <div class="viewhead">
+      <h2 id="h-agent">Can an AI agent do this reading?</h2>
+      <p>Three low-cost models coded each paper three times. Plain code scored them, not another model.</p>
+    </div>
+    <div id="agent" class="agent"></div>
   </section>
 
   <section id="view-about" class="view" aria-labelledby="h-about" hidden>

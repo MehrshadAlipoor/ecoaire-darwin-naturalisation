@@ -154,3 +154,23 @@ footer .wrap { padding-block: 18px 28px; font-size: .84rem; color: var(--muted);
 /* On one-column screens each cell names its study */
 .sid { display: none; }
 @media (max-width: 820px) { .sid { display: block; font: 700 .78rem var(--font-mono); color: var(--muted); } }
+
+/* Agent view */
+.agent { display: grid; gap: 16px; }
+.agentpanel { justify-items: stretch; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: .92rem; }
+.bar b { font-family: var(--font-mono); font-size: .85rem; }
+.bar > i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+.bar > i > i { display: block; height: 100%; border-radius: 4px; background: var(--measurement); }
+.heat { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.heat th { text-align: left; font-weight: 400; }
+.heat thead th { text-align: center; font: 700 .8rem var(--font-mono); }
+.heat .sec th { padding-top: 12px; font-weight: 700; }
+.heat td { padding: 0; width: 58px; text-align: center; }
+.heat button { width: 100%; min-height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.heat button:hover, .heat button.sel { background: var(--soft); }
+.dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--contra); }
+.dots i.on { background: var(--measurement); border-color: var(--measurement); }
+.pick { min-height: 4.6em; font-size: .92rem; color: var(--muted); }

@@ -170,6 +170,52 @@
       </div>`;
   }
 
+  // ---------- Agent view ----------
+  const ITEMS = {
+    quote: { H: 'Hypothesis', O: 'Operationalization', C: 'Context', E: 'Evidence' },
+    field: { outcome: 'What counts as success', similarity: 'Kind of similarity', community: 'Compared with whom',
+      sites: 'Number of sites', species: 'Number of species', overall_phylogenetic_effect: 'Direction of the effect', verdict: 'Verdict on DNH' }
+  };
+  const say = v => v === null || v === undefined ? 'no answer' : [].concat(v).join(' + ').replaceAll('_', ' ');
+
+  function renderAgent(M) {
+    const n = M.repeats;
+    const bar = (label, ok, total) => `<div class="bar"><span>${label}</span><b>${ok}/${total}</b>
+      <i><i style="width:${100 * ok / total}%"></i></i></div>`;
+    const find = (m, p, kind, item) => M.cells.find(c => c.model === m && c.paper === p && c.kind === kind && c.item === item);
+    const dots = c => `<span class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i < c.ok ? 'on' : ''}"></i>`).join('')}</span>`;
+    const rows = (m, kind) => Object.entries(ITEMS[kind]).map(([item, name]) => `<tr><th scope="row">${name}</th>${['A', 'B', 'C'].map(p => {
+      const c = find(m, p, kind, item);
+      return `<td><button type="button" data-c="${M.cells.indexOf(c)}" aria-label="${esc(name)}, paper ${p}: ${c.ok} of ${n} right">${dots(c)}</button></td>`;
+    }).join('')}</tr>`).join('');
+    $('agent').innerHTML = `<div class="panels">${M.summary.map(s => `
+      <article class="panel agentpanel">
+        <h3>${esc(s.model.split('/').pop())}</h3>
+        <div class="bars">
+          ${bar('Quotes really in the paper', s.quotes_ok, s.quotes_total)}
+          ${bar('Answers match the table', s.fields_ok, s.fields_total)}
+          ${bar('Same answer every time', s.stable, s.stable_total)}
+        </div>
+        <table class="heat">
+          <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+          <tbody><tr class="sec"><th colspan="4" scope="colgroup">Reasoning: is the quote real?</th></tr>${rows(s.model, 'quote')}
+          <tr class="sec"><th colspan="4" scope="colgroup">Output: is the answer right?</th></tr>${rows(s.model, 'field')}</tbody>
+        </table>
+        <p class="pick" aria-live="polite">Each dot is one run. Click a cell for the answers.</p>
+      </article>`).join('')}</div>
+      <div id="agentTake"></div>`;
+    $('agent').addEventListener('click', e => {
+      const b = e.target.closest('button[data-c]');
+      if (!b) return;
+      const c = M.cells[b.dataset.c], panel = b.closest('.panel');
+      panel.querySelectorAll('button.sel').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      panel.querySelector('.pick').textContent = c.kind === 'quote'
+        ? `Paper ${c.paper}, ${ITEMS.quote[c.item]}: ${c.ok} of ${n} quotes stand word for word in the paper.`
+        : `Paper ${c.paper}, ${ITEMS.field[c.item]}. Table: ${say(c.expected)}. Agent: ${c.got.map(say).join(' | ')}.`;
+    });
+  }
+
   // ---------- About view ----------
   function renderAbout() {
     const h = D.hypothesis;
@@ -192,13 +238,18 @@
   }
 
   // ---------- Routing ----------
-  const VIEWS = ['compare', 'differences', 'evidence', 'about'];
+  const VIEWS = ['compare', 'differences', 'evidence', 'agent', 'about'];
   function route() {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'compare';
     VIEWS.forEach(x => { $('view-' + x).hidden = x !== v; });
     document.querySelectorAll('.tabrow a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.view === v)));
   }
   addEventListener('hashchange', route);
+
+  fetch('data/agent/metrics.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(M => { renderAgent(M); $('agentTab').hidden = false; })
+    .catch(() => { $('agent').textContent = 'No agent results yet.'; });
 
   fetch('data/hoce.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
