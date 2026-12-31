@@ -32,11 +32,13 @@ const state = { hi: null };
 let panelReturn = null;
 
 // ---------- Detail panel ----------
+const page = document.querySelectorAll('.hero, .tabs, main, footer');
 function openPanel(html, returnEl) {
   panelReturn = returnEl || document.activeElement;
   $('detailBody').innerHTML = html;
   $('detail').hidden = false;
   $('scrim').hidden = false;
+  page.forEach(x => { x.inert = true; });
   requestAnimationFrame(() => {
     const h = $('detailBody').querySelector('h2');
     (h || $('detailClose')).focus();
@@ -46,6 +48,7 @@ function closePanel() {
   if ($('detail').hidden) return;
   $('detail').hidden = true;
   $('scrim').hidden = true;
+  page.forEach(x => { x.inert = false; });
   const r = panelReturn; panelReturn = null;
   if (r && r.isConnected) r.focus();
 }
@@ -165,7 +168,7 @@ function effectChart(s) {
   const main = rows.filter(r => !isInt(r));
   const ints = rows.filter(isInt);
   const maxAbs = (Math.max(...rows.map(r => Math.max(Math.abs(r.lo), Math.abs(r.hi)))) || 1) * 1.08;
-  const W = 320, L = 6, R = 58;
+  const W = 294, L = 6, R = 58;
   const inner = W - L - R, mid = L + inner / 2, span = inner / 2;
   const px = v => mid + (v / maxAbs) * span;
   const parts = [
@@ -197,8 +200,8 @@ function effectChart(s) {
 
 function expertsBlock() {
   const x = D.expert_sheet;
-  const seg = (n, cls) => n > 0 ? `<span class="s-${cls}" style="flex-grow:${n}">${n}</span>` : '';
-  const bars = x.by_ruler.map(r => `<div class="ruler"><span class="ruler-name">${esc(r.ruler)}</span><div class="hstack" role="img" aria-label="${esc(r.ruler)}: supported ${r.supported}, undecided ${r.undecided}, questioned ${r.questioned}">${seg(r.supported, 'supported')}${seg(r.undecided, 'undecided')}${seg(r.questioned, 'questioned')}</div></div>`).join('');
+  const seg = (n, cls) => n > 0 ? `<span class="s-${cls}" style="flex-grow:${Number(n)}">${esc(n)}</span>` : '';
+  const bars = x.by_ruler.map(r => `<div class="ruler"><span class="ruler-name">${esc(r.ruler)}</span><div class="hstack" role="img" aria-label="${esc(r.ruler)}: supported ${esc(r.supported)}, undecided ${esc(r.undecided)}, questioned ${esc(r.questioned)}">${seg(r.supported, 'supported')}${seg(r.undecided, 'undecided')}${seg(r.questioned, 'questioned')}</div></div>`).join('');
   const b = x.both_rulers;
   const changed = b.different_label.map(esc).join(', ');
   return `<section class="experts card">
@@ -302,7 +305,7 @@ $('agent').addEventListener('click', e => {
   if (!c) return;
   const html = `<h2 tabindex="-1">Paper ${esc(c.paper)} · ${esc(AGENT_ITEMS[c.item])}</h2>
     <p class="grp">Table says: <b>${esc(aval(c.list[0].expected))}</b></p>
-    <ul>${c.list.map(x => `<li><b>${esc(modelShort(x))}</b>: ${x.ok} of ${M[c.arm].repeats} right: ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
+    <ul>${c.list.map(x => `<li><b>${esc(modelShort(x))}</b>: ${esc(x.ok)} of ${esc(M[c.arm].repeats)} right: ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
   openPanel(html, b);
 });
 
@@ -319,7 +322,7 @@ function renderAbout() {
       <p><b>${esc(h.name)}.</b> ${esc(h.definition)} ${esc(h.mechanism)}</p>
       <p><b>Rival:</b> ${esc(h.rival.name)}: ${esc(h.rival.claim)}</p>
       <p>${esc(h.conundrum)}</p>
-      <p>Expert sheet: ${esc(x.tests)} tests from ${esc(x.papers)} papers (${esc(x.years)}). Freshwater fish: ${x.freshwater_fish.map(f => `${esc(f.study)} (${esc(f.label)})`).join(', ')}. Our mapping: ${Object.entries(x.our_mapping).map(([k, v]) => `${k} ${v}`).join(', ')}. ${esc(x.note)}</p>
+      <p>Expert sheet: ${esc(x.tests)} tests from ${esc(x.papers)} papers (${esc(x.years)}). Freshwater fish: ${x.freshwater_fish.map(f => `${esc(f.study)} (${esc(f.label)})`).join(', ')}. Our mapping: ${Object.entries(x.our_mapping).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(', ')}. ${esc(x.note)}</p>
     </details>`;
 }
 
