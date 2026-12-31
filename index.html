@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darwin's naturalisation in freshwater fish</title>
+<meta name="description" content="Interactive comparison of how three freshwater fish studies interpret, measure and test Darwin's naturalisation hypothesis, using the H-O-C-E framework, with links to the source sections and figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">EcoAIRE screening task · invasion biology · freshwater</p>
+      <h1>One hypothesis, three studies, three different answers</h1>
+      <p class="lede" id="definition">Loading the hypothesis…</p>
+      <p class="lede small" id="defsource"></p>
+    </div>
+    <figure class="conundrum" aria-label="Darwin's naturalisation conundrum">
+      <figcaption>Darwin's conundrum: the same variable, opposite predictions</figcaption>
+      <div class="axis">
+        <div class="pole pah"><b>Pre-adaptation</b><span>close relatives help</span></div>
+        <div class="line" aria-hidden="true"><span id="axisMarks"></span></div>
+        <div class="pole dnh"><b>Naturalisation (DNH)</b><span>distant relatives help</span></div>
+      </div>
+      <p class="axis-label">phylogenetic distance between newcomer and residents →</p>
+    </figure>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <div class="wrap tabrow" role="tablist">
+    <a href="#compare" role="tab" data-view="compare">1 · Compare H-O-C-E</a>
+    <a href="#differences" role="tab" data-view="differences">2 · Explain the differences</a>
+    <a href="#evidence" role="tab" data-view="evidence">3 · Weigh the evidence</a>
+    <a href="#about" role="tab" data-view="about">About &amp; sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="view-compare" class="view" aria-labelledby="h-compare">
+    <div class="viewhead">
+      <h2 id="h-compare">How each study frames, measures and tests the hypothesis</h2>
+      <p>Click any cell to see the exact passage, figure or table it comes from. Use the switches to focus.</p>
+    </div>
+    <div class="controls">
+      <fieldset><legend>Show</legend><div id="dimToggles" class="chips"></div></fieldset>
+      <fieldset><legend>Studies</legend><div id="studyToggles" class="chips"></div></fieldset>
+      <button type="button" id="clearHi" class="ghost" hidden>Clear highlight</button>
+    </div>
+    <p id="hiNote" class="hinote" hidden></p>
+    <div class="matrix-scroll"><div id="matrix" class="matrix"></div></div>
+  </section>
+
+  <section id="view-differences" class="view" aria-labelledby="h-diff" hidden>
+    <div class="viewhead">
+      <h2 id="h-diff">Measurement or meaning?</h2>
+      <p>A <b>meaning</b> difference is a different claim under the same name. A <b>measurement</b> difference is the same claim with a different ruler. A <b>context</b> difference is the same claim and ruler in another setting. Click a card to highlight the cells it refers to.</p>
+    </div>
+    <div class="rule card">
+      <b>Rule used</b>
+      <ol>
+        <li>Would the studies agree on which result falsifies the claim? If not: <span class="tag meaning">meaning</span></li>
+        <li>If yes, but variables or metrics differ: <span class="tag measurement">measurement</span></li>
+        <li>If claim and metric match but the system, scale or data differ: <span class="tag context">context</span></li>
+      </ol>
+    </div>
+    <div class="controls"><fieldset><legend>Type</legend><div id="typeToggles" class="chips"></div></fieldset></div>
+    <div id="diffs" class="diffs"></div>
+  </section>
+
+  <section id="view-evidence" class="view" aria-labelledby="h-ev" hidden>
+    <div class="viewhead">
+      <h2 id="h-ev">Where each study lands, and how much weight it can carry</h2>
+      <p>The verdict is what the authors report. "Causal strength" is my reading of the design.</p>
+    </div>
+    <div id="evidence" class="evidence"></div>
+  </section>
+
+  <section id="view-about" class="view" aria-labelledby="h-about" hidden>
+    <div class="viewhead"><h2 id="h-about">About this comparison</h2></div>
+    <div id="about" class="about"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built for the EcoAIRE candidate screening task (TIB). All content is extracted from the three open-access papers listed under <a href="#about">About &amp; sources</a>. Extracted data: <a href="data/hoce.json">data/hoce.json</a> · <a href="data/hoce.csv">data/hoce.csv</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
