@@ -34,7 +34,7 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
 
 ## Link to the Hi Knowledge expert sheet
 
-The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 studies from 1996 to 2014: 24 supported, 4 undecided and 29 questioned. Four of them study fish in fresh water, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
+The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 studies from 1996 to 2014: 24 supported, 4 undecided and 29 questioned. Four of them include freshwater fish, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
 
 ## Extracted material
 

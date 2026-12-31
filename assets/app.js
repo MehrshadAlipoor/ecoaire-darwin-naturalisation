@@ -168,7 +168,7 @@
         <div class="stack" role="img" aria-label="${Object.entries(x.labels).map(([k, n]) => `${esc(k)}: ${esc(n)}`).join(', ')}">${Object.entries(x.labels).map(([k, n]) =>
           `<span class="s-${esc(k.toLowerCase())}" style="flex-grow:${Number(n)}">${esc(n)}</span>`).join('')}</div>
         <p class="where">${Object.entries(x.labels).map(([k, n]) => `${esc(k)} ${esc(n)}`).join(' · ')}</p>
-        <p><b>Freshwater fish studies in the sheet:</b> ${x.freshwater_fish.map(f => `${esc(f.study)} (${esc(f.label.toLowerCase())})`).join(', ')}.</p>
+        <p><b>Studies in the sheet that include freshwater fish:</b> ${x.freshwater_fish.map(f => `${esc(f.study)} (${esc(f.label.toLowerCase())})`).join(', ')}.</p>
         <p><b>Our mapping:</b> ${Object.entries(x.our_mapping).map(([k, v]) => `${esc(k)} ${esc(v.toLowerCase())}`).join(', ')}. ${esc(x.note)}</p></div>
       <div class="card"><h3>Background</h3><ul>${Object.values(D.references).filter(r => r.url).map(r =>
         `<li><a href="${esc(r.url)}">${esc(r.text)}</a></li>`).join('')}</ul></div>
