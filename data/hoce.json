@@ -411,7 +411,7 @@
           "source": "Supplement, Table S1. Intervals computed from the estimate and standard error.",
           "rows": [
             {
-              "label": "Distance",
+              "label": "Distance (other two at zero)",
               "est": -20.59,
               "lo": -33.46,
               "hi": -7.73
@@ -428,7 +428,8 @@
               "lo": -6.54,
               "hi": -1.25
             }
-          ]
+          ],
+          "note": "The −20.59 is not an average effect. The model lets the effect of distance change with the lake. In Fig. 3B-C the line falls in most lakes and rises where the species pool is largest or the community least complete."
         }
       },
       "figure": {
