@@ -84,11 +84,12 @@
       },
       "O": {
         "short": "Each known introduction established or failed, against phylogenetic and functional distance",
-        "summary": "Outcome: establishment of each recorded introduction (present at least 20 years, or reproduction observed). Predictors: introduced to native mean phylogenetic distance (I-N MPD) and mean functional distance (I-N MFD, from 10 morphological traits), plus native diversity, lake area, elevation, latitude, temperature. Bayesian hierarchical models (INLA), GLMM model averaging, piecewise SEM.",
+        "summary": "Outcome: establishment of each recorded introduction (present at least 20 years, or reproduction observed). Predictors: introduced to native mean phylogenetic distance (I-N MPD) and mean functional distance (I-N MFD, from 10 morphological traits), plus native diversity, lake area, elevation, latitude, temperature. The same models were also run with nearest instead of mean distances; the main text reports the means because they fitted better (WAIC 1158.1 vs 1168.8). Bayesian hierarchical models (INLA), GLMM model averaging, piecewise SEM.",
         "variables": [
           "establishment success (yes/no)",
           "I-N MPD",
           "I-N MFD (10 FISHMORPH traits)",
+          "nearest distances I-N MNTD and I-N MNFD (supplement)",
           "native richness and diversity",
           "lake area",
           "elevation",
@@ -96,7 +97,7 @@
           "water temperature"
         ],
         "design": "Observational, but uses records of known introductions (successes and failures)",
-        "where": "Methods 2.1, 2.3, 2.4 and 2.6"
+        "where": "Methods 2.1, 2.3, 2.4 and 2.6; Supplement, section 2 (nearest distances)"
       },
       "C": {
         "short": "965 introductions into 673 Swedish lakes",
@@ -108,9 +109,9 @@
       "E": {
         "short": "Close relatives establish better, but look-alikes establish worse",
         "verdict": "mixed",
-        "summary": "Phylogenetic closeness helped establishment (I-N MPD negative, 28.2% of explained variance), while functional similarity hurt it (I-N MFD positive, 22.8%). Exotics that are close relatives but look different succeed most. Against DNH on the phylogenetic reading, in line with it on the functional (niche) reading.",
+        "summary": "Phylogenetic closeness helped establishment (I-N MPD negative, 28.2% of explained variance), while functional similarity hurt it (I-N MFD positive, 22.8%). With nearest instead of mean distances, neither effect is clear: both 95% intervals include zero (MNTD −0.12 [−0.35, 0.10], MNFD −0.24 [−0.54, 0.06], standardised). Exotics that are close relatives but look different succeed most. Against DNH on the phylogenetic reading, in line with it on the functional (niche) reading.",
         "quote": "phylogenetically close but functionally distant",
-        "where": "Results (section 3); Fig. 3 (relative importance), Fig. 4 (establishment probability), Fig. 5 (SEM)",
+        "where": "Results (section 3); Fig. 3 (relative importance), Fig. 4 (establishment probability), Fig. 5 (SEM); Supplement, section 2, Table S1 (nearest distances)",
         "caveat": "Only morphological traits; intentional introductions mean propagule pressure may hide effects; only the establishment stage.",
         "caveat_where": "Discussion (limitations)",
         "causal_strength": "Moderate: failures are recorded, so the comparison is between introduced species that did and did not establish; still observational.",
@@ -222,8 +223,8 @@
       "id": "d4",
       "dimension": "O",
       "type": "measurement",
-      "title": "Which phylogenetic distance is used",
-      "text": "All three use mean phylogenetic distance to the residents (MPD). A and C also use the distance to the closest relative (MNTD, PNND). Average or nearest neighbour: a choice of ruler for the same idea. B's functional distance is a different matter, covered under meaning.",
+      "title": "Average relative or closest relative",
+      "text": "All three measure distance both to the average resident (MPD) and to the closest one (MNTD or PNND). In A and C both rulers point the same way. In B only the average gives a clear effect; with the closest relative the intervals include zero. Same claim, different ruler, different result.",
       "studies": [
         "A",
         "B",

@@ -181,7 +181,7 @@
       <p class="note">DNH predicts rising lines, pre-adaptation falling ones. The lines are schematic: they show the direction each paper reports, not fitted values. Coefficients come from different models, so compare their signs, not their sizes.</p>
       <div class="takeaway">
         <h3>What the three say together</h3>
-        <p>None of them supports DNH as a general phylogenetic rule, but they don't simply refute it. Measured with traits (B) or in lakes with large, incomplete species pools (C), the DNH pattern appears. Most of the disagreement comes from what "success" and "similar" mean.</p>
+        <p>None of them supports DNH as a general phylogenetic rule, but they don't simply refute it. Measured with average trait distance (B) or in lakes with large, incomplete species pools (C), the DNH pattern appears. Most of the disagreement comes from what "success" and "similar" mean.</p>
         <p>All the evidence is observational. B and C draw on the same Swedish dataset, and the three papers share authors, so this is narrower than three independent studies.</p>
       </div>`;
   }
