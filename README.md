@@ -19,9 +19,9 @@ It also tests whether low-cost AI models can do the same reading. With my defini
 
 | View | What it shows |
 |---|---|
-| **Compare** | A 4 × 3 table (dimensions × studies) with one line per cell. Click a cell for the quote, links to the exact section, figure or supplement, the summary, variables and caveats. |
+| **Compare** | An interactive family tree: ask Darwin, the rival hypothesis or each study which newcomer does better. Below it, a 4 × 3 table (dimensions × studies) with one drawing and one line per card. Click a card for the quote, links to the exact section, figure or supplement, the summary, variables and caveats. |
 | **Why they differ** | Seven differences, sorted into **meaning**, **measurement** and **context** by a stated rule. Click one for the explanation, then show it in the table. |
-| **Evidence** | The reported estimates and intervals of each study, the original figure, and the expert labels of 57 older tests by the measure they used. |
+| **Evidence** | The reported estimates and intervals of each study (tap a row for the interval), the original figure, and the expert labels of 57 older tests by the measure they used. |
 | **AI test** | How often three low-cost models reproduce the table, with and without definitions of the labels. Click a number to see each answer. |
 | **Sources** | Full references, licences, figure credits and links to the extracted data. |
 
@@ -108,7 +108,7 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering, filters, routing), `data/` (extracted material), `agent/` (agent test), `scripts/` (CSV export, data check), `docs/screenshots/`.
+Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering, details, routing), `assets/pictures.js` (drawings and the family tree), `data/` (extracted material), `agent/` (agent test), `scripts/` (CSV export, data check), `docs/screenshots/`.
 
 ## Use of AI tools
 
@@ -116,4 +116,4 @@ I used AI tools, mainly Claude (Anthropic), for development and faster implement
 
 ## Licences
 
-Code: MIT. The extracted summaries and short quotes come from the three open-access articles (A and B are CC BY 4.0, C is CC BY-NC-ND 4.0). The three figures in `assets/figures/` are unmodified copies under the same licences. The expert labels belong to Hi Knowledge (version 3.0, 2024, https://hi-knowledge.org). Please cite the original articles.
+Code: MIT. The extracted summaries and short quotes come from the three open-access articles (A and B are CC BY 4.0, C is CC BY-NC-ND 4.0). The three figures in `assets/figures/` are unmodified copies under the same licences. Fonts: Bricolage Grotesque and Atkinson Hyperlegible, SIL Open Font License (`assets/fonts/`), served from this repository. The expert labels belong to Hi Knowledge (version 3.0, 2024, https://hi-knowledge.org). Please cite the original articles.
