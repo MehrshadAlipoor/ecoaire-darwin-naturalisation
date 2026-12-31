@@ -45,18 +45,11 @@ def quote_of(answer, dim):
     return block.get("quote") if isinstance(block, dict) else None
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--texts", type=Path, required=True)
-    texts = ap.parse_args().texts
-    runs = json.loads((ROOT / "data" / "agent" / "runs.json").read_text(encoding="utf-8"))
-    for r in runs:
-        r["answer"] = None if r["tool_calls"] else r["answer"]  # it may have looked outside the paper
-    ref = json.loads((ROOT / "agent" / "reference.json").read_text(encoding="utf-8"))
-    papers = {p: squash((texts / f"{p}.txt").read_text(encoding="utf-8")) for p in "ABC"}
+def score(runs, ref, papers):
     models = sorted({r["model"] for r in runs})
     repeats = max(r["repeat"] for r in runs)
-
+    for r in runs:
+        r["answer"] = None if r["tool_calls"] else r["answer"]  # it may have looked outside the paper
     cells, summary = [], []
     for m in models:
         q_ok = f_ok = stable = 0
@@ -79,11 +72,23 @@ def main():
                         "fields_ok": f_ok, "fields_total": 21 * repeats, "stable": stable, "stable_total": 21,
                         "runs": len(mine), "tool_calls": sum(r["tool_calls"] for r in mine),
                         "no_answer": 3 * repeats - sum(r["answer"] is not None for r in mine)})
-    out = {"repeats": repeats, "models": models, "fields": list(FIELDS), "summary": summary, "cells": cells}
-    (ROOT / "data" / "agent" / "metrics.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
-                                                          encoding="utf-8")
-    for s in summary:
-        print(s)
+    return {"repeats": repeats, "models": models, "summary": summary, "cells": cells}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--texts", type=Path, required=True)
+    texts = ap.parse_args().texts
+    data = ROOT / "data" / "agent"
+    ref = json.loads((ROOT / "agent" / "reference.json").read_text(encoding="utf-8"))
+    papers = {p: squash((texts / f"{p}.txt").read_text(encoding="utf-8")) for p in "ABC"}
+    out = {"fields": list(FIELDS)}
+    for name, file in (("definitions", "runs.json"), ("plain", "runs_plain.json")):
+        if (data / file).exists():
+            out[name] = score(json.loads((data / file).read_text(encoding="utf-8")), ref, papers)
+            for s in out[name]["summary"]:
+                print(name, s)
+    (data / "metrics.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

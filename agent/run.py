@@ -4,7 +4,8 @@
 
 Needs the opencode CLI, signed in. Paper texts are not part of this repository.
 Each call runs in an empty temporary folder that holds only the prompt and one paper.
-Finished calls are saved in data/agent/runs.json and skipped on the next start.
+--plain uses prompt_plain.md, the same prompt without the definitions.
+Finished calls are saved in data/agent/ and skipped on the next start.
 """
 import argparse
 import json
@@ -17,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "agent" / "runs.json"
+DATA = ROOT / "data" / "agent"
 MODELS = ["opencode-go/deepseek-v4.1-flash", "opencode-go/glm-5.3-flash", "opencode-go/qwen3.8-flash"]
 MESSAGE = "Follow the instructions in prompt.md for the attached paper.txt. Reply with the JSON object only."
 
@@ -52,11 +53,11 @@ def read_events(stdout):
     return "".join(text), tools
 
 
-def call(model, paper, repeat, texts, timeout):
+def call(prompt, model, paper, repeat, texts, timeout):
     exe = shutil.which("opencode")
     started = time.time()
     with tempfile.TemporaryDirectory() as tmp:
-        shutil.copy(ROOT / "agent" / "prompt.md", Path(tmp) / "prompt.md")
+        shutil.copy(ROOT / "agent" / prompt, Path(tmp) / "prompt.md")
         shutil.copy(texts / f"{paper}.txt", Path(tmp) / "paper.txt")
         cmd = [exe, "run", MESSAGE, "--standalone", "--archived", "--format", "json", "-m", model,
                "--file", "prompt.md", "--file", "paper.txt"]
@@ -76,24 +77,26 @@ def main():
     ap.add_argument("--texts", type=Path, required=True)
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--papers", default="A,B,C")
+    ap.add_argument("--plain", action="store_true")
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--parallel", type=int, default=6)
     ap.add_argument("--timeout", type=int, default=300)
     a = ap.parse_args()
+    prompt, out = ("prompt_plain.md", DATA / "runs_plain.json") if a.plain else ("prompt.md", DATA / "runs.json")
 
-    runs = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
+    runs = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
     runs = [r for r in runs if not r["error"]]  # calls that never answered are tried again
     done = {(r["model"], r["paper"], r["repeat"]) for r in runs}
     todo = [(m, p, n) for n in range(1, a.repeats + 1) for m in a.models.split(",") for p in a.papers.split(",")
             if (m, p, n) not in done]
     with ThreadPoolExecutor(a.parallel) as pool:
-        jobs = [pool.submit(call, m, p, n, a.texts.resolve(), a.timeout) for m, p, n in todo]
+        jobs = [pool.submit(call, prompt, m, p, n, a.texts.resolve(), a.timeout) for m, p, n in todo]
         for job in as_completed(jobs):
             r = job.result()
             runs.append(r)
             runs.sort(key=lambda x: (x["model"], x["paper"], x["repeat"]))
-            OUT.parent.mkdir(parents=True, exist_ok=True)
-            OUT.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             print(r["model"], r["paper"], r["repeat"], f"{r['seconds']}s", "tools:", r["tool_calls"],
                   r["error"] or ("ok" if r["answer"] else "no JSON"), flush=True)
 
