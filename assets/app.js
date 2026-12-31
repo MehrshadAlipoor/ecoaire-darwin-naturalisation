@@ -295,7 +295,7 @@ function renderReasons() {
           ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${v || 'none'}"></i>`).join('')}</span>`).join('')}</button>`;
       }).join('')}
     </div>
-    <p class="note">One mark is one answer. The coloured word is the label in this app. Click a row for the models' reasons.</p>`;
+    <p class="note">One mark is one answer. The coloured word is my label. Click a row for the models' reasons.</p>`;
   $('arms').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arm === arm)));
 }
 
@@ -339,7 +339,7 @@ function renderAgent() {
     <div id="reasons"></div>
     <div class="takeaway">
       <h3>TAKEAWAY</h3>
-      <p class="small">Agreement is not proof: models can agree and be wrong. The app's labels are one reader's view, and seven questions are a pilot, not a benchmark.</p>
+      <p class="small">Agreement is not proof: models can agree and be wrong. My labels are one reader's view, and seven questions are a pilot, not a benchmark.</p>
     </div>
     ${firstTest()}`;
   renderReasons();
@@ -355,7 +355,7 @@ $('agent').addEventListener('click', e => {
     const n = why.items.find(x => x.id === d.id);
     openPanel(`<h2 tabindex="-1">${esc(d.title)}<small>labels ${arm === 'plain' ? 'not ' : ''}defined</small></h2>
       <p class="tint"><b>The models read:</b> ${esc(n.text)}</p>
-      <p>Label in this app: <span class="tag ${esc(item.table)}">${esc(item.table)}</span></p>
+      <p>My label: <span class="tag ${esc(item.table)}">${esc(item.table)}</span></p>
       ${Object.keys(item.got).map(m => `<h3>${esc(modelName(m))}</h3><ul class="reasons">${why[arm].filter(r => r.model === m).map(r => {
         const x = r.answer && r.answer[n.n];
         return `<li><i class="mark ${item.got[m][r.repeat - 1] || 'none'}"></i><span><b>${esc(item.got[m][r.repeat - 1] || 'no valid label')}</b> ${esc(x && x.reason || '')}</span></li>`;
