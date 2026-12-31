@@ -86,12 +86,14 @@ The first test (below) was too easy, so I added a harder one. Each model labelle
 | **Same model, asked again** | 179/210 (85%) | 154/210 (73%) |
 | **Two different models** | 445/525 (85%) | 344/525 (66%) |
 | **Model and me** | 71/105 (68%) | 77/105 (73%) |
+| **Model and the second reader** | 69/105 (66%) | 67/105 (64%) |
+| Second reader and me | 5 of 7 | 5 of 7 |
 | All three models have the same main label | 7 of 7 | 4 of 7 |
 
-- **What it shows.** The rule made the models agree with each other, but not with me. With the rule, all three call "what counts as invasion success" and "relatedness as a stand-in for niche overlap" a difference in measurement. I call both a difference in meaning. For the models a new variable is enough for "measurement"; for me it changes which result would falsify the claim. The rule allows both readings, so it needs a sharper line. Agreement between models would have hidden this.
-- **What it does not show.** Seven questions and one reader make this a pilot, not a benchmark, and repeats of the same question are not independent. My labels are a reading, not the truth.
+- **What it shows.** The rule made the models agree with each other, but not with me. With the rule, all three call "what counts as invasion success" and "relatedness as a stand-in for niche overlap" a difference in measurement. I call both a difference in meaning. For the models a new variable is enough for "measurement"; for me it changes which result would falsify the claim. The rule allows both readings, so it needs a sharper line. Agreement between models would have hidden this. The two readers also differ on 2 of 7, so part of the disagreement lies in the rule and not in the models.
+- **What it does not show.** Seven questions and two readers make this a pilot, not a benchmark, and repeats of the same question are not independent. The labels are two readings, not an expert reference.
 - **Two broken replies.** One Qwen reply in each version was not valid JSON. Both count as disagreement and were not repeated. Without them, the first two rows are 98% and 98% with the rule, 85% and 76% without it, and the third is 72% and 79%.
-- **Order of work.** Prompts, questions and scoring were committed before the first run, and each run was done once. I gave my labels before I saw any answer, but I knew the app, which shows the same labels. The count of shared main labels was added before the answers were read.
+- **Order of work.** Prompts, questions and scoring were committed before the first run, and each run was done once. I gave my labels before I saw any answer, but I knew the app, which shows the same labels. The second reader's labels were added after the results were known. The count of shared main labels was added before the answers were read.
 
 ### Test 1: what does the paper say?
 

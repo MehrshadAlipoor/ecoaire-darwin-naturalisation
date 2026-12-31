@@ -283,22 +283,22 @@ function renderReasons() {
   $('reasons').innerHTML = `
     <div class="bignums">
       <div class="bignum"><h3>What does the paper say?</h3>${bar('Same model, again', f.within)}${bar('Two different models', f.between)}${bar('Model and me', right)}</div>
-      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', r.within)}${bar('Two different models', r.between)}${bar('Model and me', r.match)}</div>
+      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', r.within)}${bar('Two different models', r.between)}${bar('Model and me', r.match)}${bar('Model and reader 2', r.match_reader_2)}${bar('Reader 2 and me', r.readers)}</div>
     </div>
     <p class="note legend">${TYPES.map(t => `<span><i class="mark ${t}"></i>${TYPENAME[t]}</span>`).join('')}<span><i class="mark none"></i>Broken reply</span></p>
     <div class="whys">
-      <div class="why whyhead" aria-hidden="true"><span></span><span></span>${Object.keys(r.items[0].got).map(m => `<span>${esc(modelName(m))}</span>`).join('')}</div>
+      <div class="why whyhead" aria-hidden="true"><span></span><span>Me</span><span>Reader 2</span>${Object.keys(r.items[0].got).map(m => `<span>${esc(modelName(m))}</span>`).join('')}</div>
       ${r.items.map(x => {
         const d = D.differences.find(y => y.id === x.id);
         const say = Object.entries(x.got).map(([m, g]) => `${modelName(m)}: ${g.map(v => v || 'none').join(', ')}`).join('; ');
         const all = Object.values(x.got).flat();
         const differs = all.filter(v => v && v !== x.table).length * 2 > all.length;
-        return `<button type="button" class="why${differs ? ' differs' : ''}" data-why="${esc(x.id)}" aria-label="${esc(d.title)}. ${esc(say)}">
-          <b>${esc(d.title)}</b><span class="tag ${esc(x.table)}">${esc(x.table)}</span>
+        return `<button type="button" class="why${differs ? ' differs' : ''}" data-why="${esc(x.id)}" aria-label="${esc(d.title)}. Me: ${esc(x.table)}, reader 2: ${esc(x.reader_2)}; ${esc(say)}">
+          <b>${esc(d.title)}</b><span class="tag ${esc(x.table)}" data-m="Me">${esc(x.table)}</span><span class="tag ${esc(x.reader_2)}" data-m="2nd">${esc(x.reader_2)}</span>
           ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${v || 'none'}"></i>`).join('')}</span>`).join('')}</button>`;
       }).join('')}
     </div>
-    <p class="note">How often two answers are the same, in %. One mark is one answer, the coloured word is my label. Shaded: most answers differ from mine. Click a row for the reasons.</p>`;
+    <p class="note">How often two answers are the same, in %. One mark is one answer. Shaded: most answers differ from mine. Click a row for the reasons.</p>`;
   $('arms').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arm === arm)));
 }
 
@@ -340,7 +340,7 @@ function renderAgent() {
   $('agent').innerHTML = `
     <div class="takeaway">
       <h3>The rule made the models agree with each other, not with me.</h3>
-      <p class="small">With the labels defined, all three gave the same main answer for all 7 differences. On 2 of them I disagree. So agreement does not replace a human check. This is a pilot: seven questions, one reader.</p>
+      <p class="small">With the labels defined, all three gave the same main answer for all 7 differences. On 2 of them I disagree, and a second reader agrees with me on 5 of 7. So agreement between models does not replace a human check. This is a pilot: seven questions, two readers.</p>
     </div>
     <div class="seg" id="arms" role="group" aria-label="Were the labels defined?"><button type="button" data-arm="definitions">Labels defined</button><button type="button" data-arm="plain">Not defined</button></div>
     <div id="reasons"></div>
@@ -358,7 +358,7 @@ $('agent').addEventListener('click', e => {
     const n = why.items.find(x => x.id === d.id);
     openPanel(`<h2 tabindex="-1">${esc(d.title)}<small>labels ${arm === 'plain' ? 'not ' : ''}defined</small></h2>
       <p class="tint"><b>The models read:</b> ${esc(n.text)}</p>
-      <p>My label: <span class="tag ${esc(item.table)}">${esc(item.table)}</span></p>
+      <p>My label: <span class="tag ${esc(item.table)}">${esc(item.table)}</span> Reader 2: <span class="tag ${esc(item.reader_2)}">${esc(item.reader_2)}</span></p>
       ${Object.keys(item.got).map(m => `<h3>${esc(modelName(m))}</h3><ul class="reasons">${why[arm].filter(r => r.model === m).map(r => {
         const x = r.answer && r.answer[n.n];
         return `<li><i class="mark ${item.got[m][r.repeat - 1] || 'none'}"></i><span><b>${esc(item.got[m][r.repeat - 1] || 'no valid label')}</b> ${esc(x && x.reason || '')}</span></li>`;

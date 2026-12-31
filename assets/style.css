@@ -166,7 +166,7 @@ main { padding-block: 32px 64px; }
 /* ---- AI test ---- */
 .agent { display: grid; gap: 20px; }
 .bignums { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bignum { padding: 20px; display: grid; gap: 12px; }
+.bignum { padding: 20px; display: grid; gap: 12px; align-content: start; }
 .bignum p { color: var(--muted); }
 .bignum b { display: block; color: var(--ink); }
 .bignum b::first-letter { text-transform: uppercase; }
@@ -188,7 +188,7 @@ main { padding-block: 32px 64px; }
 .mark.context { background: #D9A322; border-radius: 2px; transform: rotate(45deg) scale(.82); }
 .mark.none { background: none; border: 2px solid var(--quiet); }
 .whys { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.why { display: grid; grid-template-columns: 1fr 130px repeat(3, 124px); gap: 8px 16px; align-items: center; padding: 12px 20px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.why { display: grid; grid-template-columns: 1fr 122px 122px repeat(3, 108px); gap: 8px 16px; align-items: center; padding: 12px 20px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .why b { line-height: 1.25; }
 .whyhead { border-top: 0; padding-block: 10px; font-weight: 700; color: var(--muted); font-size: 16px; }
 .differs { background: #FDF1EA; }
@@ -279,9 +279,12 @@ blockquote { margin: 0; font: 600 1.2rem/1.35 var(--display); color: var(--accen
   .agbar { grid-template-columns: 1fr 58px; gap: 2px 12px; }
   .agbar span { grid-column: 1 / -1; }
   .whyhead { display: none; }
-  .why { grid-template-columns: repeat(3, 1fr); padding: 14px 14px; gap: 10px 8px; }
-  .why b { grid-column: 1 / 3; }
-  .why .tag { justify-self: end; font-size: 14px; padding: 6px 7px; }
+  .why { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 14px 14px; gap: 10px 8px; }
+  .why b { grid-column: 1 / -1; }
+  .why .tag { font-size: 14px; padding: 6px 7px; }
+  .why .tag::before { content: attr(data-m) ":"; margin-right: 5px; font-weight: 400; text-transform: none; }
+  .why .tag { grid-column: span 3; }
+  .why .marks { grid-column: span 2; }
   .marks { flex-wrap: wrap; gap: 4px; }
   .marks::before { content: attr(data-m); width: 100%; font-size: 15px; color: var(--muted); }
   .mark { width: 14px; height: 14px; }

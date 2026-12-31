@@ -1,4 +1,8 @@
 {
   "note": "One reader's labels for the seven differences, given on 31 December 2026 before seeing any answer of the models. The reader knew the app, which shows the same labels.",
-  "labels": {"1": "measurement", "2": "context", "3": "meaning", "4": "context", "5": "meaning", "6": "measurement", "7": "meaning"}
+  "labels": {"1": "measurement", "2": "context", "3": "meaning", "4": "context", "5": "meaning", "6": "measurement", "7": "meaning"},
+  "reader_2": {
+    "note": "A second reader's labels, not an expert's. They were added after the answers of the models were known.",
+    "labels": {"1": "measurement", "2": "context", "3": "meaning", "4": "context", "5": "measurement", "6": "measurement", "7": "context"}
+  }
 }

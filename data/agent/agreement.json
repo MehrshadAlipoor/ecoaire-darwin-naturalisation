@@ -39,11 +39,20 @@
     71,
     105
    ],
+   "match_reader_2": [
+    69,
+    105
+   ],
+   "readers": [
+    5,
+    7
+   ],
    "tool_calls": 0,
    "items": [
     {
      "id": "d4",
      "table": "measurement",
+     "reader_2": "measurement",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -71,6 +80,7 @@
     {
      "id": "d6",
      "table": "context",
+     "reader_2": "context",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "context",
@@ -98,6 +108,7 @@
     {
      "id": "d1",
      "table": "meaning",
+     "reader_2": "meaning",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -125,6 +136,7 @@
     {
      "id": "d7",
      "table": "context",
+     "reader_2": "context",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "context",
@@ -152,6 +164,7 @@
     {
      "id": "d2",
      "table": "meaning",
+     "reader_2": "measurement",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -179,6 +192,7 @@
     {
      "id": "d5",
      "table": "measurement",
+     "reader_2": "measurement",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -206,6 +220,7 @@
     {
      "id": "d3",
      "table": "meaning",
+     "reader_2": "context",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "meaning",
@@ -249,11 +264,20 @@
     77,
     105
    ],
+   "match_reader_2": [
+    67,
+    105
+   ],
+   "readers": [
+    5,
+    7
+   ],
    "tool_calls": 0,
    "items": [
     {
      "id": "d4",
      "table": "measurement",
+     "reader_2": "measurement",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -281,6 +305,7 @@
     {
      "id": "d6",
      "table": "context",
+     "reader_2": "context",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "context",
@@ -308,6 +333,7 @@
     {
      "id": "d1",
      "table": "meaning",
+     "reader_2": "meaning",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -335,6 +361,7 @@
     {
      "id": "d7",
      "table": "context",
+     "reader_2": "context",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "context",
@@ -362,6 +389,7 @@
     {
      "id": "d2",
      "table": "meaning",
+     "reader_2": "measurement",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "measurement",
@@ -389,6 +417,7 @@
     {
      "id": "d5",
      "table": "measurement",
+     "reader_2": "measurement",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "meaning",
@@ -416,6 +445,7 @@
     {
      "id": "d3",
      "table": "meaning",
+     "reader_2": "context",
      "got": {
       "opencode-go/deepseek-v4.1-flash": [
        "meaning",
