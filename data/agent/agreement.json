@@ -21,5 +21,418 @@
    ]
   }
  },
- "reasons": {}
+ "reasons": {
+  "definitions": {
+   "within": [
+    179,
+    210
+   ],
+   "between": [
+    445,
+    525
+   ],
+   "match": [
+    71,
+    105
+   ],
+   "tool_calls": 0,
+   "items": [
+    {
+     "id": "d4",
+     "table": "measurement",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       null,
+       "measurement",
+       "measurement",
+       "measurement"
+      ]
+     }
+    },
+    {
+     "id": "d6",
+     "table": "context",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "context",
+       null,
+       "context",
+       "context",
+       "context"
+      ]
+     }
+    },
+    {
+     "id": "d1",
+     "table": "meaning",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       null,
+       "measurement",
+       "measurement",
+       "measurement"
+      ]
+     }
+    },
+    {
+     "id": "d7",
+     "table": "context",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "context",
+       null,
+       "context",
+       "context",
+       "context"
+      ]
+     }
+    },
+    {
+     "id": "d2",
+     "table": "meaning",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       null,
+       "measurement",
+       "measurement",
+       "meaning"
+      ]
+     }
+    },
+    {
+     "id": "d5",
+     "table": "measurement",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       null,
+       "measurement",
+       "measurement",
+       "measurement"
+      ]
+     }
+    },
+    {
+     "id": "d3",
+     "table": "meaning",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "meaning",
+       null,
+       "meaning",
+       "meaning",
+       "meaning"
+      ]
+     }
+    }
+   ]
+  },
+  "plain": {
+   "within": [
+    154,
+    210
+   ],
+   "between": [
+    344,
+    525
+   ],
+   "match": [
+    77,
+    105
+   ],
+   "tool_calls": 0,
+   "items": [
+    {
+     "id": "d4",
+     "table": "measurement",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       null,
+       "measurement"
+      ]
+     }
+    },
+    {
+     "id": "d6",
+     "table": "context",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "context",
+       "context",
+       "context",
+       null,
+       "context"
+      ]
+     }
+    },
+    {
+     "id": "d1",
+     "table": "meaning",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       "meaning",
+       "meaning",
+       null,
+       "measurement"
+      ]
+     }
+    },
+    {
+     "id": "d7",
+     "table": "context",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "context",
+       "context",
+       "context",
+       "context",
+       "context"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "context",
+       "context",
+       "context",
+       null,
+       "context"
+      ]
+     }
+    },
+    {
+     "id": "d2",
+     "table": "meaning",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "measurement",
+       "measurement",
+       "meaning",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "meaning",
+       "measurement",
+       "measurement",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       null,
+       "measurement"
+      ]
+     }
+    },
+    {
+     "id": "d5",
+     "table": "measurement",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "meaning",
+       "meaning",
+       "measurement",
+       "meaning",
+       "measurement"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "measurement",
+       "measurement",
+       "meaning",
+       "measurement",
+       "measurement"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "measurement",
+       "measurement",
+       "measurement",
+       null,
+       "meaning"
+      ]
+     }
+    },
+    {
+     "id": "d3",
+     "table": "meaning",
+     "got": {
+      "opencode-go/deepseek-v4.1-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning"
+      ],
+      "opencode-go/glm-5.3-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning",
+       "meaning"
+      ],
+      "opencode-go/qwen3.8-flash": [
+       "meaning",
+       "meaning",
+       "meaning",
+       null,
+       "meaning"
+      ]
+     }
+    }
+   ]
+  }
+ }
 }

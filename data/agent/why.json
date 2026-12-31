@@ -1,0 +1,546 @@
+[
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "all",
+  "repeat": 1,
+  "seconds": 19,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "average versus closest-resident distance are different relatedness metrics"
+   },
+   "2": {
+    "label": "context",
+    "reason": "different geographic scale and study systems: global basins versus Swedish lakes"
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "basin-level presence versus per-introduction success/failure are different outcome variables"
+   },
+   "4": {
+    "label": "context",
+    "reason": "deliberate releases versus unknown arrival pathways are different introduction data"
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "adds body-form distance alongside phylogenetic distance as a different predictor"
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "different reference set for relatedness distance: natives only versus all residents"
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "universal direction versus context-dependent effect: different falsification criteria"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "all",
+  "repeat": 2,
+  "seconds": 37,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Average versus closest-resident distance are different metrics for the same claim."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Global river basins versus single Swedish lakes differ in system and spatial scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Success is measured as basin occupancy versus outcome of each known introduction."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Deliberate release choices in B/C versus unknown arrival pathways in A: different data."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "B also measures body-form distance; A and C use phylogenetic distance only."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "C measures distance to all residents, including earlier non-natives; A and B use natives only."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C tests whether relatedness effects change with richness; A and B test overall direction."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "all",
+  "repeat": 3,
+  "seconds": 19,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Average versus closest-resident distance are different metrics of relatedness."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Worldwide river basins versus single Swedish lakes differ in scale and system."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Basin occupancy versus per-introduction success are different outcome measures."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Human-chosen releases versus unknown arrival pathways are different introduction data."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Paper B adds body-form distance, a different variable from phylogeny alone."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance to natives versus all residents uses a different reference metric."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "Paper C asks a conditional question, so different outcomes would falsify its claim."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "all",
+  "repeat": 4,
+  "seconds": 29,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Average distance and closest-resident distance are different relatedness metrics."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Global river basins versus single Swedish lakes: different system and scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Basin occupancy versus per-introduction success are different outcome variables."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Intentional fish releases versus unknown arrival pathways: different data."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Paper B adds body-form distance; A and C use only phylogenetic distance."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance to natives versus all residents is a different metric."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "Overall direction versus context-dependent direction tests a different falsifiable claim."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "all",
+  "repeat": 5,
+  "seconds": 22,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Average distance versus nearest-resident distance as the relatedness metric."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Global river basins versus single Swedish lakes: different systems and spatial scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Records basin establishment rather than success of individual known introductions."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Unknown arrival pathways versus human-selected releases: different introduction data."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Adds body-form distance alongside phylogenetic distance; A and C use phylogeny only."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Uses distance to all residents, including earlier non-natives, instead of natives only."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "Tests whether the effect's direction changes with richness; others test overall direction."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "all",
+  "repeat": 1,
+  "seconds": 30,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Different distance metrics give conflicting results within the same study."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Global river basins versus single Swedish lakes: different system and scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Different outcome variables: basin establishment versus per-introduction success or failure."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Human-chosen releases versus unknown arrival pathways: different study systems."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Paper B adds body-form distance as an extra predictor."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Same metric computed against natives only versus all resident species."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "Paper C tests context dependence, a different falsifiable claim."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "all",
+  "repeat": 2,
+  "seconds": 22,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Average versus closest-resident distance metric changes the relatedness effect"
+   },
+   "2": {
+    "label": "context",
+    "reason": "Global river basins versus single Swedish lakes differ in system and scale"
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Basin-level establishment presence versus per-introduction success records are different outcome variables"
+   },
+   "4": {
+    "label": "context",
+    "reason": "Deliberate fish choice versus unknown arrival creates different introduction settings"
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Paper B adds functional body-form distance; others use only phylogenetic distance"
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance measured to natives versus all residents including earlier non-natives"
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "Paper C tests conditional effects, so studies disagree on what falsifies the claim"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "all",
+  "repeat": 3,
+  "seconds": 20,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Different relatedness metrics: mean versus closest-resident distance yield different results in B."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Global river basins versus single Swedish lakes: different system and spatial scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Different outcome variables: basin-level establishment presence versus per-introduction success or failure."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Human-chosen introductions versus unknown arrival routes: different introduction circumstances in the systems."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "B adds body-form distance as an extra predictor; A and C use phylogeny only."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance measured to natives only versus all residents including earlier non-natives."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C tests conditional direction of effect; A and B test its sign, so falsification differs."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "all",
+  "repeat": 4,
+  "seconds": 19,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Same claim tested with different metrics: mean vs nearest-neighbour distance give divergent results."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Same claim and metric, but global river basins versus single Swedish lakes differ in system and scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Same claim measured differently: basin-level presence versus introduction-level success or failure."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Different data-generating process: human species choice versus unknown arrival routes confound tests."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Paper B adds a different variable, body-form distance, alongside phylogenetic distance."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Same metric computed against different reference sets: natives only versus all residents."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "Main-effect versus context-dependent sign: they disagree on which result would falsify DNH."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "all",
+  "repeat": 5,
+  "seconds": 18,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Same claim tested with two different relatedness metrics; one gives zero effect in B only."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Same claim and metrics, but worldwide basins versus single lakes differ in scale."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Different outcome variable: established-population presence versus recorded introduction success or failure."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Same claim and metric, but data differ: chosen releases versus unknown arrival pathways."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "B adds morphological distance as an extra predictor; A and C measure phylogeny only."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance is computed against different resident sets: natives only versus all established species."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C tests a different claim: direction varying with richness, not a fixed effect."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "all",
+  "repeat": 1,
+  "seconds": 31,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Same claim; verdict depends on which distance metric is modeled."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Different systems and scales: global basins versus single Swedish lakes."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Outcome variable differs: population presence versus introduction success."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Data differ: deliberate human-chosen releases versus unknown pathways."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Adds body-form distance as another predictor metric."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance measured against different reference species sets."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C's claim is conditional; a null effect falsifies DNH differently."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "all",
+  "repeat": 2,
+  "seconds": 96,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "label": "measurement",
+   "reason": "Different relatedness metrics (mean vs. nearest distance) yield different results"
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "all",
+  "repeat": 3,
+  "seconds": 17,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Effect depends on which distance metric is used: same claim, different metric."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Different system and scale: global river basins versus single Swedish lakes."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Outcome differs: established populations present versus success of known introductions."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Same claim and metric, different data: human-chosen releases versus unknown pathways."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Same claim, relatedness measured by different variables: phylogeny versus body form."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance reference set differs: natives only versus all residents including non-natives."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C tests condition-dependent direction, so different results would falsify the claim."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "all",
+  "repeat": 4,
+  "seconds": 26,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Same claim, different metrics: average versus nearest distance give different results."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Same claim and metric, different scale: global basins versus single Swedish lakes."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Different response metric: established-population presence versus introduction success/failure."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Same metric, different data: human-selected releases versus unknown arrival pathway."
+   },
+   "5": {
+    "label": "measurement",
+    "reason": "Different relatedness variables: family-tree distance versus body-form distance."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Distance measured against different species pools: natives only versus all residents."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C reframes the claim as conditional; studies disagree on which result falsifies DNH."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "all",
+  "repeat": 5,
+  "seconds": 52,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "1": {
+    "label": "measurement",
+    "reason": "Effect flips with the distance metric chosen: same claim, different operationalization."
+   },
+   "2": {
+    "label": "context",
+    "reason": "Same claim and metrics, but global basin scale versus single Swedish lakes."
+   },
+   "3": {
+    "label": "measurement",
+    "reason": "Success measured as basin occupancy versus introduction outcomes: different response variable."
+   },
+   "4": {
+    "label": "context",
+    "reason": "Same claim and metrics; data differ because human choice versus unknown arrival."
+   },
+   "5": {
+    "label": "meaning",
+    "reason": "Whether phylogeny or traits defines relatedness decides if B's result falsifies the hypothesis."
+   },
+   "6": {
+    "label": "measurement",
+    "reason": "Reference pool differs, natives versus all residents, so the distance variable is defined differently."
+   },
+   "7": {
+    "label": "meaning",
+    "reason": "C lets the direction flip with context, so results falsifying DNH for A/B would not for C."
+   }
+  }
+ }
+]
