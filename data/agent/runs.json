@@ -1,0 +1,875 @@
+[
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "A",
+  "repeat": 1,
+  "seconds": 21,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether phylogenetic relatedness between non-native and native freshwater fishes predicts the likelihood of non-native fish occurrence, framing the test around Darwin's naturalization and pre-adaptation hypotheses.",
+    "quote": "we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales, respectively."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "We then calculated its MPD and MNTD with all native ﬁsh species in each river basin within the country, regardless of whether the exotic ﬁsh was present in that speciﬁc basin."
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "Consequently, we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition, predicting the establishment of nonnative ﬁsh species."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "A",
+  "repeat": 2,
+  "seconds": 28,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether phylogenetic relatedness between non-native and native freshwater fishes predicts the likelihood of non-native fish occurrence across river basins worldwide.",
+    "quote": "Thereby, we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales, respectively."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "Across the globe, the occurrence likelihood of non-native ﬁsh species signiﬁcantly decreased when these species were less closely related to the native ﬁshes (Fig. 3a–d)."
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "Consequently, we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries, to analyze the relationship between phylogenetic relatedness and the occurrence of non-native ﬁsh species."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition, predicting the establishment of nonnative ﬁsh species."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "A",
+  "repeat": 3,
+  "seconds": 20,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether phylogenetic relatedness between non-native and native fishes predicts non-native fish occurrence in river basins.",
+    "quote": "Thereby, we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales, respectively."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "Across the globe, the occurrence likelihood of non-native ﬁsh species signiﬁcantly decreased when these species were less closely related to the native ﬁshes (Fig. 3a–d)."
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "Consequently, we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries, to analyze the relationship between phylogenetic relatedness and the occurrence of non-native ﬁsh species."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition, predicting the establishment of nonnative ﬁsh species."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "B",
+  "repeat": 1,
+  "seconds": 22,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests Darwin's naturalization conundrum—whether introduced species that are phylogenetically or functionally similar to natives establish more successfully—by integrating phylogenetic and functional information.",
+    "quote": "Here, using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "Using a unique dataset on the successful and failed establishment of fishes introduced into freshwater lakes, we tested the effects of exotic–native phylogenetic and functional similarities on their establishment success."
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "Accordingly, we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden (Figure 1)."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "While phylogenetic similarity between exotic and resident fish species promoted successful establishment, functional similarity led to failure of exotics to become established."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "B",
+  "repeat": 2,
+  "seconds": 17,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper sets out to test Darwin's naturalisation conundrum by asking whether phylogenetic and functional similarity between introduced and native fishes predicts their establishment success.",
+    "quote": "Here, using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "We illustrate that, relative to other biotic and abiotic factors, exotic–native phylogenetic and functional similarities were the most important correlates of exotic fish establishment."
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "Accordingly, we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden (Figure 1)."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "While phylogenetic similarity between exotic and resident fish species promoted successful establishment, functional similarity led to failure of exotics to become established."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "B",
+  "repeat": 3,
+  "seconds": 42,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "This study tests Darwin's naturalization conundrum by evaluating how exotic–native phylogenetic and functional similarities affect the establishment success or failure of introduced fishes in 673 Swedish lakes.",
+    "quote": "Here, using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "We illustrate that, relative to other biotic and abiotic factors, exotic–native phylogenetic and functional similarities were the most important correlates of exotic fish establishment."
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "Accordingly, we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden (Figure 1)."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "the introduced‐native phylogenetic and functional distances had direct negative and positive effects on establishment success,"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "C",
+  "repeat": 1,
+  "seconds": 48,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether phylogenetic relatedness between exotic and resident freshwater fishes predicts introduction success, and whether that relationship depends on dark-diversity context.",
+    "quote": "To explain these contrasting outcomes, we applied the dark diversity framework to investigate the phylogenetic patterns of fish establishment across 516 freshwater lakes in Sweden, using a 340-y dataset documenting 748 introduction events of 22 exotic fish species"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "For each introduction record, we performed a species-level analysis to relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "As a result, our analysis was conducted using a reﬁned dataset comprising 748 introduction records for 22 ﬁshes across 516 lakes"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Exotics closely related to resident species were more likely to establish in communities with smaller species pools and higher completeness, whereas phylogenetically distant exotic species were more successful in communities with larger species pools and lower completeness."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "C",
+  "repeat": 2,
+  "seconds": 51,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests Darwin's naturalization conundrum by examining whether phylogenetic relatedness between introduced and resident fishes affects establishment and whether this effect depends on dark diversity context.",
+    "quote": "This unique dataset, which documents initial community compositions and the outcomes of each introduction event, provides a valuable opportunity to empirically test Darwin’s naturalization conundrum."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "across 516 freshwater lakes in Sweden, using a 340-y dataset documenting 748 introduction events of 22 exotic fish species"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Exotics closely related to resident species were more likely to establish in communities with smaller species pools and higher completeness, whereas phylogenetically distant exotic species were more successful in communities with larger species pools and lower completeness."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "paper": "C",
+  "repeat": 3,
+  "seconds": 51,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether phylogenetic relatedness to resident fishes predicts establishment and whether that relationship depends on dark diversity context, namely site-specific species pool size and community completeness.",
+    "quote": "At the species level, the effect of phylogenetic distance to the resident assemblage on the establishment success of introduced fishes depended strongly on site-specific species pool size and community completeness"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "we performed a species-level analysis to relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "our analysis was conducted using a reﬁned dataset comprising 748 introduction records for 22 ﬁshes across 516 lakes"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Exotics closely related to resident species were more likely to establish in communities with smaller species pools and higher completeness, whereas phylogenetically distant exotic species were more successful in communities with larger species pools and lower completeness."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "A",
+  "repeat": 1,
+  "seconds": 31,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests how the phylogenetic relatedness between non-native and native freshwater fishes relates to the likelihood that non-native fishes occur (establish) in river basins worldwide.",
+    "quote": "Thereby, we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native fish occurrence at global, biogeographical realm, and country scales, respectively."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "We then calculated its MPD and MNTD with all native fish species in each river basin within the country, regardless of whether the exotic fish was present in that specific basin."
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "Consequently, we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries, to analyze the relationship between phylogenetic relatedness and the occurrence of non-native fish species."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin's naturalization hypothesis, suggesting that the presence of close relatives more often signifies suitable habitats than intensified competition, predicting the establishment of nonnative fish species."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "A",
+  "repeat": 2,
+  "seconds": 37,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the phylogenetic relatedness of non-native (exotic and translocated) freshwater fishes to native fishes predicts their occurrence and establishment in river basins worldwide.",
+    "quote": "Thereby, we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales, respectively."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "We modeled occurrence probability (presence or absence of nonnative species) as a function of phylogenetic distance using generalized linear mixed models (GLMMs) assuming a binomial error distribution"
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries, to analyze the relationship between phylogenetic relatedness and the occurrence of non-native ﬁsh species."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "A",
+  "repeat": 3,
+  "seconds": 30,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests how the phylogenetic relatedness of non-native freshwater fishes to native fishes predicts their occurrence across river basins worldwide.",
+    "quote": "we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales"
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "the occurrence likelihood of non-native ﬁsh species signiﬁcantly decreased when these species were less closely related to the native ﬁshes"
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin's naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "B",
+  "repeat": 1,
+  "seconds": 33,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests how exotic-native phylogenetic and functional similarity affect the establishment success or failure of introduced fishes, to resolve Darwin's naturalization conundrum.",
+    "quote": "using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "the introduced-native mean phylogenetic and functional distances (I-N MPD & I-N MFD), which measures the mean distance between each introduced fish species and all native fishes"
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "phylogenetic similarity between exotic and resident species promoted successful establishment, but functional similarity led to failure of exotics to become established."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "B",
+  "repeat": 2,
+  "seconds": 134,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests how phylogenetic and functional similarity between introduced exotic fishes and resident native fishes predict their establishment success or failure, in order to resolve Darwin's naturalization conundrum.",
+    "quote": "we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "We included the I‐N MPD, I‐N MFD, native MPD, native MFD, native species richness, lake area, elevation, and latitude as fixed effects to predict successful or failed introductions"
+   },
+   "C": {
+    "sites": 673,
+    "species": 38,
+    "quote": "A total of 38 introduced and native fish species were involved in this study"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "phylogenetic similarity between exotic and resident species promoted successful establishment, but functional similarity led to failure of exotics to become established"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "B",
+  "repeat": 3,
+  "seconds": 24,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests Darwin's naturalization conundrum by evaluating how exotic-native phylogenetic and functional similarity affect the establishment success or failure of introduced freshwater fishes.",
+    "quote": "using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "the introduced‐native mean phylogenetic and functional distances (I‐N MPD & I‐N MFD), which measures the mean distance between each introduced fish species and all native fishes"
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "phylogenetic similarity between exotic and resident species promoted successful establishment, but functional similarity led to failure of exotics to become established."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "C",
+  "repeat": 1,
+  "seconds": 37,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the effect of phylogenetic relatedness between exotic and resident fish on establishment success depends on dark diversity, namely site-specific species pool size and community completeness.",
+    "quote": "we applied the dark diversity framework to investigate the phylogenetic patterns of fish establishment across 516 freshwater lakes in Sweden"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "our analysis was conducted using a refined dataset comprising 748 introduction records for 22 fishes across 516 lakes"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Across all introduction records, there was a significant negative effect of both mean phylogenetic distance (MPD) and phylogenetic nearest-neighbor distance (PNND)"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "C",
+  "repeat": 2,
+  "seconds": 52,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the effect of phylogenetic relatedness between introduced fish and resident communities on establishment success depends on dark diversity context (species pool size and community completeness), in order to reconcile Darwin's naturalization conundrum.",
+    "quote": "we showed that the eﬀect of phylogenetic relatedness on invasion outcome depends on dark diversity context"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "to relate establishment probability to the phylogenetic distance between each introduced ﬁsh and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "our analysis was conducted using a reﬁned dataset comprising 748 introduction records for 22 ﬁshes across 516 lakes"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Exotics closely related to resident species were more likely to establish in communities with smaller species pools and higher completeness, whereas phylogenetically distant exotic species were more successful in communities with larger species pools and lower completeness."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/glm-5.3-flash",
+  "paper": "C",
+  "repeat": 3,
+  "seconds": 21,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the effect of phylogenetic relatedness between introduced and resident fish on establishment success depends on dark diversity (species pool size and community completeness), to reconcile Darwin's naturalization conundrum.",
+    "quote": "we applied the dark diversity framework to investigate the phylogenetic patterns of fish establishment across 516 freshwater lakes in Sweden"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "our analysis was conducted using a reﬁned dataset comprising 748 introduction records for 22 ﬁshes across 516 lakes"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Across all introduction records, there was a significant negative effect of both mean phylogenetic distance (MPD)"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "A",
+  "repeat": 1,
+  "seconds": 41,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the phylogenetic relatedness between non-native and native freshwater fishes predicts the occurrence of non-native fishes at global, realm, and country scales, i.e., whether introduced species close or distant to residents succeed more.",
+    "quote": "we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales, respectively."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "These combined approaches allowed us to examine the relationships between nonnative-native phylogenetic relatedness and whether non-native ﬁshes were present or absent"
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition"
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "A",
+  "repeat": 2,
+  "seconds": 47,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the phylogenetic relatedness of non-native freshwater fishes to the native fishes of a river basin predicts their occurrence, i.e. whether Darwin's naturalization hypothesis (distant relatives succeed) or the pre-adaptation hypothesis (close relatives succeed) holds at global, realm and country scales.",
+    "quote": "Here, using the most comprehensive freshwater ﬁsh occurrence database, which includes 14,953 species across 3119 river basins in 143 countries, we explored the biogeographical patterns of non-native ﬁshes and their phylogenetic correlates worldwide."
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "We then calculated its MPD and MNTD with all native ﬁsh species in each river basin within the country, regardless of whether the exotic ﬁsh was present in that speciﬁc basin."
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "Consequently, we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries, to analyze the relationship between phylogenetic relatedness and the occurrence of non-native ﬁsh species."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition, predicting the establishment of nonnative ﬁsh species."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "A",
+  "repeat": 3,
+  "seconds": 81,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether the phylogenetic relatedness of non-native freshwater fishes to the native fishes of recipient river basins predicts their occurrence worldwide, i.e., which side of Darwin's naturalization conundrum holds for freshwater fish invasions.",
+    "quote": "we examined the relationship between nonnative-native phylogenetic relatedness and the likelihood of non-native ﬁsh occurrence at global, biogeographical realm, and country scales"
+   },
+   "O": {
+    "outcome": "occurrence",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "natives",
+    "quote": "These combined approaches allowed us to examine the relationships between nonnative-native phylogenetic relatedness and whether non-native ﬁshes were present or absent, while considering the inﬂuences of both the phylogenetic and species diversity of the native communities."
+   },
+   "C": {
+    "sites": 3008,
+    "species": 14708,
+    "quote": "we used a cleaned occurrence dataset, which included 14,708 species across 3008 river basins in 121 countries"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "contradicts",
+    "quote": "This contradicts Darwin’s naturalization hypothesis, suggesting that the presence of close relatives more often signiﬁes suitable habitats than intensiﬁed competition, predicting the establishment of nonnative ﬁsh species."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "B",
+  "repeat": 1,
+  "seconds": 55,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests whether phylogenetic and functional similarity between introduced and native fishes drives establishment success or failure, to resolve Darwin's naturalization conundrum.",
+    "quote": "Here, using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "Using a unique dataset on the successful and failed establishment of fishes introduced into freshwater lakes, we tested the effects of exotic–native phylogenetic and functional similarities on their establishment success."
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "Accordingly, we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden (Figure 1)."
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "However, the phylogenetic and functional similarities have opposing effects: phylogenetic similarity between exotic and resident species promoted successful establishment, but functional similarity led to failure of exotics to become established."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "B",
+  "repeat": 2,
+  "seconds": 75,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper tests Darwin's naturalization conundrum by asking whether phylogenetic and functional similarity to native fishes promotes or hinders the successful establishment of introduced freshwater fishes.",
+    "quote": "Here, using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin’s naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "(1) the introduced‐native mean phylogenetic and functional distances (I‐N MPD & I‐N MFD), which measures the mean distance between each introduced fish species and all native fishes"
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "Accordingly, we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "While phylogenetic similarity between exotic and resident fish species promoted successful establishment, functional similarity led to failure of exotics to become established."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "B",
+  "repeat": 3,
+  "seconds": 31,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper sets out to test Darwin's naturalization conundrum directly — whether exotic–native phylogenetic and functional similarity promote or hinder the establishment success of introduced freshwater fishes — by analysing both successful and failed introductions.",
+    "quote": "Here, using a unique database of 965 successful or failed establishments of introduced fishes in 673 freshwater lakes, we tested Darwin's naturalization conundrum by integrating phylogenetic and functional information."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic",
+     "functional"
+    ],
+    "community": "natives",
+    "quote": "Then, for each species introduced into each lake, we calculated two metrics to measure the phylogenetic and functional similarities between the introduced and native species"
+   },
+   "C": {
+    "sites": 673,
+    "species": 23,
+    "quote": "we used a clean dataset that included 965 intentional introductions of 23 freshwater fish species into 673 lakes in Sweden"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "mixed",
+    "quote": "Our main finding is that phylogenetic relatedness promoted successful establishment of exotic fishes, while functional similarity hampered success."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "C",
+  "repeat": 1,
+  "seconds": 44,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper sets out to test whether a dark diversity context (site-specific species pool size and community completeness) determines when introduced freshwater fish close or distant from residents succeed, thereby reconciling Darwin's naturalization conundrum.",
+    "quote": "we applied the dark diversity framework to investigate the phylogenetic patterns of fish establishment across 516 freshwater lakes in Sweden"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "we performed a species-level analysis to relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "across 516 freshwater lakes in Sweden, using a 340-y dataset documenting 748 introduction events of 22 exotic fish species"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "We revealed that the preadaptation hypothesis is more relevant in communities with smaller species pools and higher completeness, while Darwin's naturalization hypothesis is more likely supported in communities with larger species pools and lower completeness."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "C",
+  "repeat": 2,
+  "seconds": 58,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper sets out to test whether the dark diversity framework (site-specific species pool size and community completeness) explains the context dependence of Darwin's naturalization conundrum, i.e., when closely versus distantly related exotic freshwater fish establish in Swedish lakes.",
+    "quote": "We propose that the dark diversity framework, incorporating site-specific species pool size and community completeness, provides a perspective for understanding the context dependence of Darwin's naturalization conundrum"
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "we performed a species-level analysis to relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "we applied the dark diversity framework to investigate the phylogenetic patterns of fish establishment across 516 freshwater lakes in Sweden, using a 340-y dataset documenting 748 introduction events of 22 exotic fish species"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Exotics closely related to resident species were more likely to establish in communities with smaller species pools and higher completeness, whereas phylogenetically distant exotic species were more successful in communities with larger species pools and lower completeness."
+   }
+  }
+ },
+ {
+  "model": "opencode-go/qwen3.8-flash",
+  "paper": "C",
+  "repeat": 3,
+  "seconds": 40,
+  "tool_calls": 0,
+  "error": null,
+  "answer": {
+   "H": {
+    "claim": "The paper sets out to test whether the effect of phylogenetic relatedness between exotic and resident fishes on establishment success depends on the dark-diversity context (site-specific species pool size and community completeness), thereby reconciling Darwin's naturalization conundrum.",
+    "quote": "This unique dataset, which documents initial community compositions and the outcomes of each introduction event, provides a valuable opportunity to empirically test Darwin’s naturalization conundrum."
+   },
+   "O": {
+    "outcome": "establishment",
+    "similarity": [
+     "phylogenetic"
+    ],
+    "community": "all_residents",
+    "quote": "relate establishment probability to the phylogenetic distance between each introduced fish and the resident assemblage (including both native and previously established exotic species)"
+   },
+   "C": {
+    "sites": 516,
+    "species": 22,
+    "quote": "our analysis was conducted using a reﬁned dataset comprising 748 introduction records for 22 ﬁshes across 516 lakes"
+   },
+   "E": {
+    "overall_phylogenetic_effect": "close_relatives_do_better",
+    "verdict": "conditional",
+    "quote": "Exotics closely related to resident species were more likely to establish in communities with smaller species pools and higher completeness, whereas phylogenetically distant exotic species were more successful in communities with larger species pools and lower completeness."
+   }
+  }
+ }
+]

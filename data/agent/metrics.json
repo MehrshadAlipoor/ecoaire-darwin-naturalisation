@@ -1,0 +1,1275 @@
+{
+ "repeats": 3,
+ "models": [
+  "opencode-go/deepseek-v4.1-flash",
+  "opencode-go/glm-5.3-flash",
+  "opencode-go/qwen3.8-flash"
+ ],
+ "fields": [
+  "outcome",
+  "similarity",
+  "community",
+  "sites",
+  "species",
+  "overall_phylogenetic_effect",
+  "verdict"
+ ],
+ "summary": [
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quotes_ok": 35,
+   "quotes_total": 36,
+   "fields_ok": 63,
+   "fields_total": 63,
+   "stable": 21,
+   "stable_total": 21,
+   "runs": 9,
+   "tool_calls": 0,
+   "no_answer": 0
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "quotes_ok": 36,
+   "quotes_total": 36,
+   "fields_ok": 62,
+   "fields_total": 63,
+   "stable": 20,
+   "stable_total": 21,
+   "runs": 9,
+   "tool_calls": 0,
+   "no_answer": 0
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "quotes_ok": 36,
+   "quotes_total": 36,
+   "fields_ok": 63,
+   "fields_total": 63,
+   "stable": 21,
+   "stable_total": 21,
+   "runs": 9,
+   "tool_calls": 0,
+   "no_answer": 0
+  }
+ ],
+ "cells": [
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "occurrence",
+    "occurrence",
+    "occurrence"
+   ],
+   "expected": "occurrence"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "natives",
+    "natives",
+    "natives"
+   ],
+   "expected": "natives"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    3008,
+    3008,
+    3008
+   ],
+   "expected": 3008
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    14708,
+    14708,
+    14708
+   ],
+   "expected": 14708
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "contradicts",
+    "contradicts",
+    "contradicts"
+   ],
+   "expected": "contradicts"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "establishment",
+    "establishment",
+    "establishment"
+   ],
+   "expected": "establishment"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "functional",
+     "phylogenetic"
+    ],
+    [
+     "functional",
+     "phylogenetic"
+    ],
+    [
+     "functional",
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "functional",
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "natives",
+    "natives",
+    "natives"
+   ],
+   "expected": "natives"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    673,
+    673,
+    673
+   ],
+   "expected": 673
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    23,
+    23,
+    23
+   ],
+   "expected": 23
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "mixed",
+    "mixed",
+    "mixed"
+   ],
+   "expected": "mixed"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "H",
+   "ok": 2
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "establishment",
+    "establishment",
+    "establishment"
+   ],
+   "expected": "establishment"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "all_residents",
+    "all_residents",
+    "all_residents"
+   ],
+   "expected": "all_residents"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    516,
+    516,
+    516
+   ],
+   "expected": 516
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    22,
+    22,
+    22
+   ],
+   "expected": 22
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "conditional",
+    "conditional",
+    "conditional"
+   ],
+   "expected": "conditional"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "occurrence",
+    "occurrence",
+    "occurrence"
+   ],
+   "expected": "occurrence"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "natives",
+    "natives",
+    "natives"
+   ],
+   "expected": "natives"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    3008,
+    3008,
+    3008
+   ],
+   "expected": 3008
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    14708,
+    14708,
+    14708
+   ],
+   "expected": 14708
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "contradicts",
+    "contradicts",
+    "contradicts"
+   ],
+   "expected": "contradicts"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "establishment",
+    "establishment",
+    "establishment"
+   ],
+   "expected": "establishment"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "functional",
+     "phylogenetic"
+    ],
+    [
+     "functional",
+     "phylogenetic"
+    ],
+    [
+     "functional",
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "functional",
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "natives",
+    "natives",
+    "natives"
+   ],
+   "expected": "natives"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    673,
+    673,
+    673
+   ],
+   "expected": 673
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "species",
+   "ok": 2,
+   "stable": false,
+   "got": [
+    23,
+    38,
+    23
+   ],
+   "expected": 23
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "mixed",
+    "mixed",
+    "mixed"
+   ],
+   "expected": "mixed"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "establishment",
+    "establishment",
+    "establishment"
+   ],
+   "expected": "establishment"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "all_residents",
+    "all_residents",
+    "all_residents"
+   ],
+   "expected": "all_residents"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    516,
+    516,
+    516
+   ],
+   "expected": 516
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    22,
+    22,
+    22
+   ],
+   "expected": 22
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/glm-5.3-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "conditional",
+    "conditional",
+    "conditional"
+   ],
+   "expected": "conditional"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "occurrence",
+    "occurrence",
+    "occurrence"
+   ],
+   "expected": "occurrence"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "natives",
+    "natives",
+    "natives"
+   ],
+   "expected": "natives"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    3008,
+    3008,
+    3008
+   ],
+   "expected": 3008
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    14708,
+    14708,
+    14708
+   ],
+   "expected": 14708
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "A",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "contradicts",
+    "contradicts",
+    "contradicts"
+   ],
+   "expected": "contradicts"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "establishment",
+    "establishment",
+    "establishment"
+   ],
+   "expected": "establishment"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "functional",
+     "phylogenetic"
+    ],
+    [
+     "functional",
+     "phylogenetic"
+    ],
+    [
+     "functional",
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "functional",
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "natives",
+    "natives",
+    "natives"
+   ],
+   "expected": "natives"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    673,
+    673,
+    673
+   ],
+   "expected": 673
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    23,
+    23,
+    23
+   ],
+   "expected": 23
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "B",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "mixed",
+    "mixed",
+    "mixed"
+   ],
+   "expected": "mixed"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "H",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "O",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "C",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "quote",
+   "item": "E",
+   "ok": 3
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "outcome",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "establishment",
+    "establishment",
+    "establishment"
+   ],
+   "expected": "establishment"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "similarity",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ],
+    [
+     "phylogenetic"
+    ]
+   ],
+   "expected": [
+    "phylogenetic"
+   ]
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "community",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "all_residents",
+    "all_residents",
+    "all_residents"
+   ],
+   "expected": "all_residents"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "sites",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    516,
+    516,
+    516
+   ],
+   "expected": 516
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "species",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    22,
+    22,
+    22
+   ],
+   "expected": 22
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "overall_phylogenetic_effect",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "close_relatives_do_better",
+    "close_relatives_do_better",
+    "close_relatives_do_better"
+   ],
+   "expected": "close_relatives_do_better"
+  },
+  {
+   "model": "opencode-go/qwen3.8-flash",
+   "paper": "C",
+   "kind": "field",
+   "item": "verdict",
+   "ok": 3,
+   "stable": true,
+   "got": [
+    "conditional",
+    "conditional",
+    "conditional"
+   ],
+   "expected": "conditional"
+  }
+ ]
+}
