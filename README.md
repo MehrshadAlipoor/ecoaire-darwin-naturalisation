@@ -160,6 +160,8 @@ Structure: `index.html` (layout), `assets/style.css`, `assets/app.js` (rendering
 
 I used AI tools, mainly Claude (Anthropic), for development and faster implementation. The author reviews and takes responsibility for the content.
 
+In the [agent test](#agent-test-can-a-cheap-model-do-this-reading), DeepSeek v4.1 Flash, GLM 5.3 Flash and Qwen 3.8 Flash (run through opencode) extracted data from the papers and labelled the differences between them. Their answers are the test results, not the source of the app's table.
+
 ## Licences
 
 Code: MIT. The extracted summaries and short quotes come from the three open-access articles (A and B are CC BY 4.0, C is CC BY-NC-ND 4.0). The three figures in `assets/figures/` are unmodified copies under the same licences. Fonts: Bricolage Grotesque and Atkinson Hyperlegible, SIL Open Font License (`assets/fonts/`), served from this repository. The expert labels belong to Hi Knowledge (version 3.0, 2024, https://hi-knowledge.org). Please cite the original articles.
