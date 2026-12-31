@@ -4,6 +4,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const study = id => D.studies.find(s => s.id === id);
+const fmt = n => n == null ? '' : String(Math.round(n * 100) / 100);
 
 const DIMS = [
   { key: 'H', name: 'Hypothesis' },
@@ -154,8 +155,98 @@ $('diffs').addEventListener('click', e => {
   openPanel(diffHtml(d), b);
 });
 
-// ---------- Evidence / Agent / About (filled in later tasks) ----------
-function renderEvidence() { $('evidence').innerHTML = ''; }
+// ---------- Evidence ----------
+function effectChart(s) {
+  const rows = s.E.effects.rows;
+  const isInt = r => r.label.indexOf('×') >= 0;
+  const main = rows.filter(r => !isInt(r));
+  const ints = rows.filter(isInt);
+  const maxAbs = (Math.max(...rows.map(r => Math.max(Math.abs(r.lo), Math.abs(r.hi)))) || 1) * 1.08;
+  const W = 320, L = 6, R = 58;
+  const inner = W - L - R, mid = L + inner / 2, span = inner / 2;
+  const px = v => mid + (v / maxAbs) * span;
+  const parts = [];
+  let y = 20;
+  const draw = (r) => {
+    const grey = r.lo < 0 && r.hi > 0;
+    const c = grey ? 'var(--muted)' : 'var(--accent)';
+    parts.push(
+      `<text class="rl" x="${L}" y="${y - 6}">${esc(r.label)}</text>`,
+      `<line x1="${px(r.lo)}" x2="${px(r.hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+      `<circle cx="${px(r.est)}" cy="${y}" r="3.6" fill="${c}"/>`,
+      `<text class="rn" x="${W - 3}" y="${y + 4}">${fmt(r.est)}</text>`);
+    y += 44;
+  };
+  main.forEach(draw);
+  const wordsY = y - 44 + 26;
+  parts.push(
+    `<text class="axiswords" x="${L}" y="${wordsY}">close relatives do better</text>`,
+    `<text class="axiswords" x="${W - 3}" y="${wordsY}" text-anchor="end">distant relatives do better</text>`);
+  if (ints.length) {
+    const divY = wordsY + 16;
+    parts.push(
+      `<line class="div" x1="${L}" x2="${W - 3}" y1="${divY}" y2="${divY}"/>`,
+      `<text class="rl divl" x="${L}" y="${divY - 6}">changes with the lake</text>`);
+    y = divY + 22;
+    ints.forEach(draw);
+  }
+  const yLast = y - 44;
+  parts.unshift(`<line class="zero" x1="${px(0)}" x2="${px(0)}" y1="10" y2="${yLast - 3}"/>`);
+  const label = rows.map(r => `${r.label}: ${fmt(r.est)} (${fmt(r.lo)} to ${fmt(r.hi)})`).join('; ');
+  return `<svg class="effsvg" viewBox="0 0 ${W} ${y + 4}" role="img" aria-label="${esc(s.short)}. ${esc(label)}">${parts.join('')}</svg>`;
+}
+
+function expertsBlock() {
+  const x = D.expert_sheet;
+  const seg = (n, cls) => n > 0 ? `<span class="s-${cls}" style="flex-grow:${n}">${n}</span>` : '';
+  const bars = x.by_ruler.map(r => `<div class="ruler"><span class="ruler-name">${esc(r.ruler)}</span><div class="hstack" role="img" aria-label="${esc(r.ruler)}: supported ${r.supported}, undecided ${r.undecided}, questioned ${r.questioned}">${seg(r.supported, 'supported')}${seg(r.undecided, 'undecided')}${seg(r.questioned, 'questioned')}</div></div>`).join('');
+  const b = x.both_rulers;
+  const changed = b.different_label.map(esc).join(', ');
+  return `<section class="experts card">
+    <h3>Experts saw it too</h3>
+    <div class="legend"><span><i class="s-supported"></i>supported</span><span><i class="s-undecided"></i>undecided</span><span><i class="s-questioned"></i>questioned</span></div>
+    ${bars}
+    <p class="note">From the <a href="${esc(x.url)}" target="_blank" rel="noopener">Hi Knowledge sheet</a>: ${esc(x.tests)} expert-labelled tests from ${esc(x.papers)} papers. ${esc(b.papers)} papers used both the closest and the average relative: ${esc(b.same_label)} kept the same label, ${esc(b.different_label.length)} changed it.</p>
+    <details><summary>The three papers that changed</summary><p>${changed}.</p><p>${esc(b.note)}</p></details>
+  </section>`;
+}
+
+function renderEvidence() {
+  $('evidence').innerHTML = `
+    <div class="ecards">${D.studies.map(s => `
+      <article class="ecard">
+        <div class="ecardhead"><h3>${esc(s.id)} · ${esc(s.short)}</h3><span class="verdict v-${esc(s.E.verdict)}">${esc(VERDICT[s.E.verdict])}</span></div>
+        <p class="short">${esc(s.E.short)}</p>
+        ${effectChart(s)}
+        <p class="scale-note">${esc(s.E.effects.scale)}</p>
+        <div class="ecard-actions">
+          <button type="button" data-fig="${esc(s.id)}">See the original figure</button>
+          <button type="button" data-edetail="${esc(s.id)}">Details</button>
+        </div>
+      </article>`).join('')}</div>
+    <p class="note">Grey: the interval includes zero, so the direction is unclear. Each study has its own scale. Compare directions, not sizes.</p>
+    ${expertsBlock()}
+    <p class="closing">All three studies are observational, and B and C share the same Swedish data.</p>`;
+}
+
+function openFigure(id) {
+  const s = study(id), f = s.figure;
+  $('figureBody').innerHTML = `<h2>${esc(s.short)} — ${esc(f.label)}</h2>
+    <img src="${esc(f.src)}" alt="${esc(f.alt)}">
+    <p class="where">${esc(f.credit)}</p>
+    <p><a href="${esc(f.url)}" target="_blank" rel="noopener">Open the original figure</a></p>`;
+  $('figureDialog').showModal();
+}
+$('figureClose').addEventListener('click', () => $('figureDialog').close());
+
+$('evidence').addEventListener('click', e => {
+  const f = e.target.closest('[data-fig]');
+  if (f) { openFigure(f.dataset.fig); return; }
+  const d = e.target.closest('[data-edetail]');
+  if (d) openPanel(cellHtml(study(d.dataset.edetail), 'E'), d);
+});
+
+// ---------- Agent / About (filled in the next task) ----------
 function renderAgent() { $('agent').innerHTML = ''; }
 function renderAbout() { $('about').innerHTML = ''; }
 
