@@ -77,30 +77,6 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
 
 EcoAIRE needs this reading at scale, so I tested three low-cost models (DeepSeek v4.1 Flash, GLM 5.3 Flash, Qwen 3.8 Flash) in two steps. Python code scores them, not another model.
 
-### Test 2: why do the papers differ?
-
-The first test (below) was too easy, so I added a harder one. Each model labelled the seven differences between the papers as meaning, measurement or context, five times with my rule (method step 4) and five times without it: 30 runs. The models saw a neutral description of each difference, not my labels.
-
-| Pairs with the same answer, usable replies only | With the rule | Without the rule |
-|---|---|---|
-| **Same model, asked again** | 179/182 (98%) | 154/182 (85%) |
-| **Two different models** | 445/455 (98%) | 344/455 (76%) |
-| **Model and me** | 71/98 (72%) | 77/98 (79%) |
-| **Model and the second reader** | 69/98 (70%) | 67/98 (68%) |
-| Second reader and me | 5 of 7 | 5 of 7 |
-| All three models have the same main label | 7 of 7 | 4 of 7 |
-| Replies that were usable | 14 of 15 | 14 of 15 |
-
-- **What it shows.** The rule made the models agree with each other, but not with me. With the rule, all three have the same main label for 7 of 7 differences, yet that label matches each reader on only 5.
-  - *What counts as invasion success:* both readers say meaning, every model says measurement. For the models a new variable is enough for "measurement"; for me it changes which result would falsify the claim. Agreement between models would have hidden this.
-  - *Relatedness as a stand-in for niche overlap:* the second reader sides with the models (measurement), against me (meaning).
-  - *A fixed effect or a conditional one:* the models side with me (meaning), against the second reader (context).
-
-  So the readers do not agree with each other more often than with the models. The rule allows more than one reading and needs a sharper line between meaning and measurement.
-- **What it does not show.** Seven questions and two readers make this a pilot, not a benchmark, and repeats of the same question are not independent. The labels are two readings, not an expert reference. Guessing among three labels would already agree in about 33% of pairs, and the two readers are compared on seven answers only.
-- **Two broken replies.** One Qwen reply in each version was not valid JSON. They were not repeated. The scoring I had committed counts them as disagreement, which gives 85%, 85%, 68% and 66% for the first four rows with the rule, and 73%, 66%, 73% and 64% without it. After the results I chose to show the usable replies, because a broken format is not another opinion. Both versions are in [`agreement.json`](data/agent/agreement.json).
-- **Order of work.** Prompts, questions and scoring were committed before the first run, and each run was done once. I gave my labels before I saw any answer, but I knew the app, which shows the same labels. The second reader's labels were added after the results were known. The count of shared main labels was added before the answers were read.
-
 ### Test 1: what does the paper say?
 
 With my definitions 188 of 189 answers match my table, without them 175.
@@ -124,6 +100,30 @@ Each model coded each paper three times, with and without my definitions of the 
 - **One label stayed unclear.** For A the table counts all species analysed (14,708), for B and C only the introduced ones (23 and 22). The one wrong answer with definitions, 38 for B, counts native species too, so it is defensible. The definition should have said which. I left the table and the scores as they were run.
 
 </details>
+
+### Test 2: why do the papers differ?
+
+The first test was too easy, so I added a harder one. Each model labelled the seven differences between the papers as meaning, measurement or context, five times with my rule (method step 4) and five times without it: 30 runs. The models saw a neutral description of each difference, not my labels.
+
+| Pairs with the same answer, usable replies only | With the rule | Without the rule |
+|---|---|---|
+| **Same model, asked again** | 179/182 (98%) | 154/182 (85%) |
+| **Two different models** | 445/455 (98%) | 344/455 (76%) |
+| **Model and me** | 71/98 (72%) | 77/98 (79%) |
+| **Model and the second reader** | 69/98 (70%) | 67/98 (68%) |
+| Second reader and me | 5 of 7 | 5 of 7 |
+| All three models have the same main label | 7 of 7 | 4 of 7 |
+| Replies that were usable | 14 of 15 | 14 of 15 |
+
+- **What it shows.** The rule made the models agree with each other, but not with me. With the rule, all three have the same main label for 7 of 7 differences, yet that label matches each reader on only 5.
+  - *What counts as invasion success:* both readers say meaning, every model says measurement. For the models a new variable is enough for "measurement"; for me it changes which result would falsify the claim. Agreement between models would have hidden this.
+  - *Relatedness as a stand-in for niche overlap:* the second reader sides with the models (measurement), against me (meaning).
+  - *A fixed effect or a conditional one:* the models side with me (meaning), against the second reader (context).
+
+  So the readers do not agree with each other more often than with the models. The rule allows more than one reading and needs a sharper line between meaning and measurement.
+- **What it does not show.** Seven questions and two readers make this a pilot, not a benchmark, and repeats of the same question are not independent. The labels are two readings, not an expert reference. Guessing among three labels would already agree in about 33% of pairs, and the two readers are compared on seven answers only.
+- **Two broken replies.** One Qwen reply in each version was not valid JSON. They were not repeated. The scoring I had committed counts them as disagreement, which gives 85%, 85%, 68% and 66% for the first four rows with the rule, and 73%, 66%, 73% and 64% without it. After the results I chose to show the usable replies, because a broken format is not another opinion. Both versions are in [`agreement.json`](data/agent/agreement.json).
+- **Order of work.** Prompts, questions and scoring were committed before the first run, and each run was done once. I gave my labels before I saw any answer, but I knew the app, which shows the same labels. The second reader's labels were added after the results were known. The count of shared main labels was added before the answers were read.
 
 - **Method reference.** Scoring the reasoning and the final output separately, against retrospective human references, follows work I co-authored on clinical AI agents: Romanò R, Alipoor M, Insagaray MB, et al. (2026), 124P Multidimensional evaluation of AI agents, *ESMO Real World Data and Digital Oncology* 14, 100940, [doi:10.1016/j.esmorw.2026.100940](https://doi.org/10.1016/j.esmorw.2026.100940). That work uses models as judges; this test uses code only.
 - **Next step.** Three papers show that the idea works, not how well it scales. The 40 papers with expert labels are the natural next set. That needs their full texts, because many abstracts do not report each test, and more computing time. The same data could show how differently papers word one hypothesis, as Bender et al. did for definitions of life ([arXiv:2505.15849](https://arxiv.org/abs/2505.15849)).
