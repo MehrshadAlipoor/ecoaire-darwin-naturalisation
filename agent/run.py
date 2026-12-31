@@ -1,0 +1,102 @@
+"""Run the coding agent: every model reads every paper several times.
+
+    python agent/run.py --texts <folder with A.txt, B.txt, C.txt> [--repeats 3] [--models id,id]
+
+Needs the opencode CLI, signed in. Paper texts are not part of this repository.
+Each call runs in an empty temporary folder that holds only the prompt and one paper.
+Finished calls are saved in data/agent/runs.json and skipped on the next start.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "agent" / "runs.json"
+MODELS = ["opencode-go/deepseek-v4.1-flash", "opencode-go/glm-5.3-flash", "opencode-go/qwen3.8-flash"]
+MESSAGE = "Follow the instructions in prompt.md for the attached paper.txt. Reply with the JSON object only."
+
+
+def first_object(text):
+    """Return the first complete JSON object in the text, or None."""
+    decoder = json.JSONDecoder()
+    for i, ch in enumerate(text):
+        if ch == "{":
+            try:
+                obj, _ = decoder.raw_decode(text[i:])
+                if isinstance(obj, dict):
+                    return obj
+            except json.JSONDecodeError:
+                pass
+    return None
+
+
+def read_events(stdout):
+    """Collect the answer text and the number of tool calls from the JSON event lines."""
+    text, tools = [], 0
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        kind, part = str(event.get("type", "")), event.get("part") or {}
+        if "tool" in kind or part.get("type") == "tool":
+            tools += 1
+        elif kind == "text":
+            text.append(part.get("text") or event.get("text") or "")
+    return "".join(text), tools
+
+
+def call(model, paper, repeat, texts, timeout):
+    exe = shutil.which("opencode")
+    started = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(ROOT / "agent" / "prompt.md", Path(tmp) / "prompt.md")
+        shutil.copy(texts / f"{paper}.txt", Path(tmp) / "paper.txt")
+        cmd = [exe, "run", MESSAGE, "--standalone", "--archived", "--format", "json", "-m", model,
+               "--file", "prompt.md", "--file", "paper.txt"]
+        try:
+            p = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=timeout, stdin=subprocess.DEVNULL, env=os.environ)
+            text, tools = read_events(p.stdout)
+            error = None if text else f"no answer (exit code {p.returncode})"
+        except subprocess.TimeoutExpired:
+            text, tools, error = "", 0, "timeout"
+    return {"model": model, "paper": paper, "repeat": repeat, "seconds": round(time.time() - started),
+            "tool_calls": tools, "error": error, "answer": first_object(text)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--texts", type=Path, required=True)
+    ap.add_argument("--models", default=",".join(MODELS))
+    ap.add_argument("--papers", default="A,B,C")
+    ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--parallel", type=int, default=6)
+    ap.add_argument("--timeout", type=int, default=300)
+    a = ap.parse_args()
+
+    runs = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
+    runs = [r for r in runs if not r["error"]]  # calls that never answered are tried again
+    done = {(r["model"], r["paper"], r["repeat"]) for r in runs}
+    todo = [(m, p, n) for n in range(1, a.repeats + 1) for m in a.models.split(",") for p in a.papers.split(",")
+            if (m, p, n) not in done]
+    with ThreadPoolExecutor(a.parallel) as pool:
+        jobs = [pool.submit(call, m, p, n, a.texts.resolve(), a.timeout) for m, p, n in todo]
+        for job in as_completed(jobs):
+            r = job.result()
+            runs.append(r)
+            runs.sort(key=lambda x: (x["model"], x["paper"], x["repeat"]))
+            OUT.parent.mkdir(parents=True, exist_ok=True)
+            OUT.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(r["model"], r["paper"], r["repeat"], f"{r['seconds']}s", "tools:", r["tool_calls"],
+                  r["error"] or ("ok" if r["answer"] else "no JSON"), flush=True)
+
+
+if __name__ == "__main__":
+    main()

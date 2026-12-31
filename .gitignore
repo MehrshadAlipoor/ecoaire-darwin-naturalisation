@@ -1,0 +1,4 @@
+# paper full texts stay local
+papers/
+*.pdf
+__pycache__/
