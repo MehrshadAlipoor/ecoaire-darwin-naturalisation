@@ -246,9 +246,81 @@ $('evidence').addEventListener('click', e => {
   if (d) openPanel(cellHtml(study(d.dataset.edetail), 'E'), d);
 });
 
-// ---------- Agent / About (filled in the next task) ----------
-function renderAgent() { $('agent').innerHTML = ''; }
-function renderAbout() { $('about').innerHTML = ''; }
+// ---------- Agent ----------
+const AGENT_ITEMS = {
+  outcome: 'What counts as success', similarity: 'Kind of similarity', community: 'Compared with whom',
+  sites: 'Number of sites', species: 'Number of species', overall_phylogenetic_effect: 'Direction of the effect', verdict: 'Verdict on DNH'
+};
+const aval = v => v == null ? 'no answer' : (Array.isArray(v) ? v.join(' + ') : String(v)).replaceAll('_', ' ');
+const modelShort = c => c.model.split('/').pop();
+let agentCells = [];
+
+function renderAgent() {
+  if (!M) return;
+  const arms = [['definitions', 'with definitions'], ['plain', 'without definitions']];
+  const sum = (arm, key) => M[arm].summary.reduce((t, s) => t + s[key], 0);
+  const total = sum('definitions', 'fields_total');
+  agentCells = [];
+  const cell = (arm, item, paper) => {
+    const list = M[arm].cells.filter(c => c.kind === 'field' && c.item === item && c.paper === paper);
+    const ok = list.reduce((t, c) => t + c.ok, 0);
+    const all = list.length * M[arm].repeats;
+    agentCells.push({ arm, item, paper, list, ok, all });
+    const level = ok === all ? 'full' : (ok * 3 >= all * 2 ? 'most' : (ok * 3 >= all ? 'some' : 'few'));
+    return `<td><button type="button" class="${level}" data-c="${agentCells.length - 1}" aria-label="${esc(AGENT_ITEMS[item])}, paper ${paper}: ${ok} of ${all} right">${ok}</button></td>`;
+  };
+  const rows = Object.entries(AGENT_ITEMS).map(([item, name]) =>
+    `<tr><th scope="row" class="rowhead">${esc(name)}</th>${arms.map(([arm]) => ['A', 'B', 'C'].map(p => cell(arm, item, p)).join('')).join('')}</tr>`).join('');
+  $('agent').innerHTML = `
+    <div class="bignums">
+      <div class="bignum"><span class="n">${sum('definitions', 'fields_ok')}</span><span class="of">of ${total}</span><span class="lbl">with definitions</span></div>
+      <div class="bignum"><span class="n">${sum('plain', 'fields_ok')}</span><span class="of">of ${total}</span><span class="lbl">without definitions</span></div>
+    </div>
+    <div class="heatwrap">
+      <table class="heat">
+        <thead>
+          <tr><td></td>${arms.map(([, name]) => `<th scope="colgroup" colspan="3">${name}</th>`).join('')}</tr>
+          <tr><td></td>${arms.map(() => '<th>A</th><th>B</th><th>C</th>').join('')}</tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <details class="card"><summary>Are the quotes real?</summary>
+      <p>with definitions: ${sum('definitions', 'quotes_ok')} of ${sum('definitions', 'quotes_total')} quotes found word for word; without definitions: ${sum('plain', 'quotes_ok')} of ${sum('plain', 'quotes_total')}.</p>
+    </details>
+    <div class="takeaway">
+      <h3>The models read well. Undefined labels made them disagree.</h3>
+      <p class="small">Checked against my hand-checked table, not a panel of experts.</p>
+    </div>`;
+}
+
+$('agent').addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]');
+  if (!b) return;
+  const c = agentCells[b.dataset.c];
+  if (!c) return;
+  const html = `<h2 tabindex="-1">Paper ${esc(c.paper)} · ${esc(AGENT_ITEMS[c.item])}</h2>
+    <p class="grp">Table says: <b>${esc(aval(c.list[0].expected))}</b></p>
+    <ul>${c.list.map(x => `<li><b>${esc(modelShort(x))}</b>: ${x.ok} of ${M[c.arm].repeats} — ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
+  openPanel(html, b);
+});
+
+// ---------- About / Sources ----------
+function renderAbout() {
+  const h = D.hypothesis, x = D.expert_sheet;
+  $('about').innerHTML = `
+    <div class="card"><h3>Studies</h3><ol>${D.studies.map(s =>
+      `<li><b>${esc(s.id)}.</b> ${esc(s.short)}. ${esc(s.title)}. <i>${esc(s.journal)}</i>. <a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">doi:${esc(s.doi)}</a> · <a href="${esc(s.url)}" target="_blank" rel="noopener">full text</a> · ${esc(s.licence)}</li>`).join('')}</ol></div>
+    <div class="card"><h3>Figure credits</h3><ul>${D.studies.map(s => `<li><b>${esc(s.id)}.</b> ${esc(s.figure.credit)}</li>`).join('')}</ul></div>
+    <div class="card"><h3>References</h3><ul>${Object.values(D.references).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a></li>`).join('')}</ul></div>
+    <div class="card"><h3>Data</h3><p><a href="data/hoce.json">data/hoce.json</a> · <a href="data/hoce.csv">data/hoce.csv</a> · <a href="data/agent/metrics.json">data/agent/metrics.json</a></p></div>
+    <details class="card"><summary>Background and the expert sheet</summary>
+      <p><b>${esc(h.name)}.</b> ${esc(h.definition)} ${esc(h.mechanism)}</p>
+      <p><b>Rival:</b> ${esc(h.rival.name)}: ${esc(h.rival.claim)}</p>
+      <p>${esc(h.conundrum)}</p>
+      <p>Expert sheet: ${esc(x.tests)} tests from ${esc(x.papers)} papers (${esc(x.years)}). Freshwater fish: ${x.freshwater_fish.map(f => `${esc(f.study)} (${esc(f.label)})`).join(', ')}. Our mapping: ${Object.entries(x.our_mapping).map(([k, v]) => `${k} ${v}`).join(', ')}. ${esc(x.note)}</p>
+    </details>`;
+}
 
 // ---------- Routing ----------
 const VIEWS = ['compare', 'differences', 'evidence', 'agent', 'about'];
