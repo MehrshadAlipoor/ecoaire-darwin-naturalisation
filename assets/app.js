@@ -62,7 +62,10 @@ $('detailBody').addEventListener('click', e => {
 
 // ---------- Hero ----------
 function renderHero() {
-  $('defLink').href = D.references.yannelli.url;
+  const h = D.hypothesis;
+  $('defPop').innerHTML = `<p><b>${esc(h.name)}</b></p><p>“${esc(h.definition)}”</p>
+    <p><b>Why:</b> ${esc(h.mechanism)}</p>
+    <a href="${esc(D.references.yannelli.url)}" target="_blank" rel="noopener">Know more: Yannelli et al. ↗</a>`;
   const fish = (y, cls) => `<g class="${cls}" transform="translate(152 ${y})"><ellipse cx="0" cy="0" rx="13" ry="6.5"/><path d="M-11 0l-9-6v12z"/></g>`;
   $('tree').innerHTML = `<path class="branch" d="M8 76H34V108H128M34 76V42H74V23H100M74 42V60H128M128 12H100V34H128"/>
     ${fish(12, 'resident')}${fish(34, 'resident')}${fish(60, 'newcomer')}${fish(108, 'newcomer')}
@@ -70,6 +73,14 @@ function renderHero() {
     <text x="176" y="58"><tspan class="b">close newcomer</tspan><tspan x="176" dy="17">does better, says the rival</tspan></text>
     <text x="176" y="104"><tspan class="b">distant newcomer</tspan><tspan x="176" dy="17">does better, says DNH</tspan></text>`;
 }
+
+$('defPop').addEventListener('beforetoggle', e => {
+  if (e.newState !== 'open') return;
+  const r = $('defBtn').getBoundingClientRect();
+  $('defPop').style.top = r.bottom + 8 + 'px';
+  $('defPop').style.left = Math.max(16, Math.min(r.left, innerWidth - 376)) + 'px';
+});
+addEventListener('scroll', () => $('defPop').hidePopover(), { passive: true });
 
 // ---------- Compare ----------
 function cellBody(s, k) {
