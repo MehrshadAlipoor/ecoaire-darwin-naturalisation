@@ -9,9 +9,10 @@ Both are shares of all pairs of answers. A missing answer, or a run that used a 
 Test 1 (facts):  seven fields for each of three papers, from runs.json and runs_plain.json.
 Test 2 (reasons): one label for each of seven differences, from why.json and why_plain.json.
 The labels in data/hoce.json are one reader's view, so for test 2 agreement is the main result
-and the match with those labels comes second.
+and the match with those labels comes second. Seven questions make this a pilot, not a benchmark.
 """
 import json
+from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
@@ -38,6 +39,18 @@ def pairs(questions):
     return {"within": [sum(within), len(within)], "between": [sum(between), len(between)]}
 
 
+def majority(got):
+    """The label given most often, or None on a tie."""
+    ranked = Counter(g for g in got if g).most_common(2)
+    return None if not ranked or (len(ranked) == 2 and ranked[0][1] == ranked[1][1]) else ranked[0][0]
+
+
+def same_majority(questions):
+    """For how many questions do all models have the same most common label?"""
+    tops = [{majority(got) for got in q.values()} for q in questions]
+    return [sum(len(t) == 1 and None not in t for t in tops), len(tops)]
+
+
 def by_model(runs, get):
     models = sorted({r["model"] for r in runs})
     return {m: [None if r["tool_calls"] else get(r["answer"])
@@ -62,7 +75,8 @@ def main():
             items = json.loads((ROOT / "agent" / "why_items.json").read_text(encoding="utf-8"))
             rows = [{"id": i["id"], "table": table[i["id"]], "got": by_model(runs, lambda a, n=i["n"]: label(a, n))} for i in items]
             answers = [(r["table"], g) for r in rows for got in r["got"].values() for g in got]
-            out["reasons"][arm] = {**pairs([r["got"] for r in rows]), "match": [sum(t == g for t, g in answers), len(answers)],
+            out["reasons"][arm] = {**pairs([r["got"] for r in rows]), "same_majority": same_majority([r["got"] for r in rows]),
+                                   "match": [sum(t == g for t, g in answers), len(answers)],
                                    "tool_calls": sum(r["tool_calls"] for r in runs), "items": rows}
     (DATA / "agreement.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for test, arms in out.items():

@@ -1,5 +1,5 @@
 """python agent/test_evaluate.py"""
-from agreement import label, pairs
+from agreement import label, pairs, same_majority
 from evaluate import quote_ok, squash, value
 from run import first_object, read_events
 
@@ -27,4 +27,5 @@ assert label({"1": {"label": "Meaning ", "reason": "x"}}, 1) == "meaning"
 assert label({"1": {"label": "scale"}}, 1) is None
 assert label(None, 1) is None
 assert pairs([{"m": ["a", "a", "b"], "k": ["a", "a", None]}]) == {"within": [2, 6], "between": [4, 9]}
+assert same_majority([{"m": ["a", "a", "b"], "k": ["a", None, "a"]}, {"m": ["a", "b"], "k": ["a", "a"]}]) == [1, 2]
 print("all checks passed")

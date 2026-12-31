@@ -270,58 +270,104 @@ const AGENT_ITEMS = {
   sites: 'Number of sites', species: 'Number of species', overall_phylogenetic_effect: 'Direction of the effect', verdict: 'Verdict on DNH'
 };
 const aval = v => v == null ? 'no answer' : (Array.isArray(v) ? v.join(' + ') : String(v)).replaceAll('_', ' ');
-const modelShort = c => c.model.split('/').pop();
-let agentCells = [];
+const modelName = m => ({ deepseek: 'DeepSeek', glm: 'GLM', qwen: 'Qwen' })[m.split('/').pop().split('-')[0].replace(/[\d.]+$/, '')] || m;
+let agentCells = [], agree = null, why = {}, arm = 'definitions';
 
-function renderAgent() {
-  if (!M) return;
+const pct = ([n, all]) => Math.round(100 * n / all);
+
+// Second test: agreement on facts and on reasons
+function renderReasons() {
+  const f = agree.facts[arm], r = agree.reasons[arm];
+  const bar = (name, v) => `<div class="agbar"><span>${name}</span><i><b style="width:${pct(v)}%"></b></i><strong>${pct(v)}%</strong></div>`;
+  $('reasons').innerHTML = `
+    <div class="bignums">
+      <div class="bignum"><h3>What does the paper say?</h3>${bar('Same model, again', f.within)}${bar('Two different models', f.between)}</div>
+      <div class="bignum hard"><h3>Why do the papers differ?</h3>${bar('Same model, again', r.within)}${bar('Two different models', r.between)}</div>
+    </div>
+    <p class="note legend">${TYPES.map(t => `<span><i class="mark ${t}"></i>${TYPENAME[t]}</span>`).join('')}<span><i class="mark none"></i>No valid label</span></p>
+    <div class="whys">
+      <div class="why whyhead" aria-hidden="true"><span></span><span></span>${Object.keys(r.items[0].got).map(m => `<span>${esc(modelName(m))}</span>`).join('')}</div>
+      ${r.items.map(x => {
+        const d = D.differences.find(y => y.id === x.id);
+        const say = Object.entries(x.got).map(([m, g]) => `${modelName(m)}: ${g.map(v => v || 'none').join(', ')}`).join('; ');
+        return `<button type="button" class="why" data-why="${esc(x.id)}" aria-label="${esc(d.title)}. ${esc(say)}">
+          <b>${esc(d.title)}</b><span class="tag ${esc(x.table)}">${esc(x.table)}</span>
+          ${Object.entries(x.got).map(([m, g]) => `<span class="marks" data-m="${esc(modelName(m))}">${g.map(v => `<i class="mark ${v || 'none'}"></i>`).join('')}</span>`).join('')}</button>`;
+      }).join('')}
+    </div>
+    <p class="note">One mark is one answer. The coloured word is the label in this app. Click a row for the models' reasons.</p>`;
+  $('arms').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arm === arm)));
+}
+
+// First test: the seven coded fields. Rows without a single wrong answer are folded into one line.
+function firstTest() {
   const arms = [['definitions', 'with definitions'], ['plain', 'without definitions']];
-  const sum = (arm, key) => M[arm].summary.reduce((t, s) => t + s[key], 0);
-  const total = sum('definitions', 'fields_total');
+  const sum = (a, key) => M[a].summary.reduce((t, s) => t + s[key], 0);
   agentCells = [];
-  const cell = (arm, item, paper) => {
-    const list = M[arm].cells.filter(c => c.kind === 'field' && c.item === item && c.paper === paper);
+  const cell = (a, item, paper) => {
+    const list = M[a].cells.filter(c => c.kind === 'field' && c.item === item && c.paper === paper);
     const ok = list.reduce((t, c) => t + c.ok, 0);
-    const all = list.length * M[arm].repeats;
-    agentCells.push({ arm, item, paper, list, ok, all });
-    const level = ok === all ? 'full' : (ok * 3 >= all * 2 ? 'most' : (ok * 3 >= all ? 'some' : 'few'));
+    const all = list.length * M[a].repeats;
+    agentCells.push({ arm: a, item, paper, list, ok, all });
+    const level = ok === all ? 'full' : (ok * 3 >= all * 2 ? 'most' : 'some');
     return `<td><button type="button" class="${level}" data-c="${agentCells.length - 1}" aria-label="${esc(AGENT_ITEMS[item])}, paper ${paper}: ${ok} of ${all} right">${ok}</button></td>`;
   };
-  const rows = Object.entries(AGENT_ITEMS).map(([item, name]) =>
-    `<tr><th scope="row" class="rowhead">${esc(name)}</th>${arms.map(([arm]) => ['A', 'B', 'C'].map(p => cell(arm, item, p)).join('')).join('')}</tr>`).join('');
-  $('agent').innerHTML = `
-    <div class="bignums">${arms.map(([arm, name]) => {
-      const ok = sum(arm, 'fields_ok');
-      return `<div class="bignum"><p><span class="n">${ok}</span> of ${total}<b>${name}</b></p>
-        <div class="waffle" role="img" aria-label="${ok} of ${total} answers right">${Array.from({ length: total }, (_, i) => `<i${i < ok ? '' : ' class="miss"'}></i>`).join('')}</div></div>`;
-    }).join('')}</div>
-    <p class="note">Right answers out of 9. Click a number to see what each model said.</p>
+  const items = Object.keys(AGENT_ITEMS);
+  const varies = i => arms.some(([a]) => M[a].cells.some(c => c.item === i && c.kind === 'field' && c.ok < M[a].repeats));
+  const flat = items.filter(i => !varies(i));
+  const line = arms.map(([a, name]) => `${sum(a, 'fields_ok')} of ${sum(a, 'fields_total')} right ${name}`).join(', ');
+  return `<details class="card"><summary>The first, easier test: copy seven facts from each paper</summary>
+    <p>${line}. Right answers out of 9; click a number for the answers.</p>
     <div class="heatwrap" tabindex="0" role="region" aria-label="Answers table">
       <table class="heat">
         <thead>
           <tr><td class="rowhead"></td>${arms.map(([, name]) => `<th scope="colgroup" colspan="3">${name.replace(' definitions', '')}<span class="wide"> definitions</span></th>`).join('')}</tr>
           <tr><td></td>${arms.map(() => '<th>A</th><th>B</th><th>C</th>').join('')}</tr>
         </thead>
-        <tbody>${rows}</tbody>
+        <tbody>${items.filter(varies).map(item => `<tr><th scope="row" class="rowhead">${esc(AGENT_ITEMS[item])}</th>${arms.map(([a]) => ['A', 'B', 'C'].map(p => cell(a, item, p)).join('')).join('')}</tr>`).join('')}</tbody>
       </table>
     </div>
-    <details class="card"><summary>Are the quotes real?</summary>
-      <p>With definitions: ${sum('definitions', 'quotes_ok')} of ${sum('definitions', 'quotes_total')} quotes found word for word; without definitions: ${sum('plain', 'quotes_ok')} of ${sum('plain', 'quotes_total')}.</p>
-    </details>
+    <p>Always 9 of 9: ${flat.map(i => esc(AGENT_ITEMS[i].toLowerCase())).join(', ')}.</p>
+    <p>Quotes found word for word in the paper: ${arms.map(([a, name]) => `${sum(a, 'quotes_ok')} of ${sum(a, 'quotes_total')} ${name}`).join(', ')}.</p>
+  </details>`;
+}
+
+function renderAgent() {
+  if (!M || !D || !agree) return;
+  $('agent').innerHTML = `
+    <div class="seg" id="arms" role="group" aria-label="Were the labels defined?"><button type="button" data-arm="definitions">Labels defined</button><button type="button" data-arm="plain">Not defined</button></div>
+    <div id="reasons"></div>
     <div class="takeaway">
-      <h3>The models read well. Undefined labels made them disagree.</h3>
-      <p class="small">Checked against my hand-checked table, not a panel of experts.</p>
-    </div>`;
+      <h3>TAKEAWAY</h3>
+      <p class="small">Agreement is not proof: models can agree and be wrong. The app's labels are one reader's view, and seven questions are a pilot, not a benchmark.</p>
+    </div>
+    ${firstTest()}`;
+  renderReasons();
 }
 
 $('agent').addEventListener('click', e => {
+  const a = e.target.closest('[data-arm]');
+  if (a) { arm = a.dataset.arm; renderReasons(); return; }
+  const w = e.target.closest('[data-why]');
+  if (w) {
+    const d = D.differences.find(x => x.id === w.dataset.why);
+    const item = agree.reasons[arm].items.find(x => x.id === d.id);
+    const n = why.items.find(x => x.id === d.id);
+    openPanel(`<h2 tabindex="-1">${esc(d.title)}<small>labels ${arm === 'plain' ? 'not ' : ''}defined</small></h2>
+      <p class="tint"><b>The models read:</b> ${esc(n.text)}</p>
+      <p>Label in this app: <span class="tag ${esc(item.table)}">${esc(item.table)}</span></p>
+      ${Object.keys(item.got).map(m => `<h3>${esc(modelName(m))}</h3><ul class="reasons">${why[arm].filter(r => r.model === m).map(r => {
+        const x = r.answer && r.answer[n.n];
+        return `<li><i class="mark ${item.got[m][r.repeat - 1] || 'none'}"></i><span><b>${esc(item.got[m][r.repeat - 1] || 'no valid label')}</b> ${esc(x && x.reason || '')}</span></li>`;
+      }).join('')}</ul>`).join('')}`, w);
+    return;
+  }
   const b = e.target.closest('button[data-c]');
   if (!b) return;
   const c = agentCells[b.dataset.c];
-  if (!c) return;
-  const html = `<h2 tabindex="-1">Paper ${esc(c.paper)} · ${esc(AGENT_ITEMS[c.item])}</h2>
+  const html = `<h2 tabindex="-1">${esc(AGENT_ITEMS[c.item])}<small>Paper ${esc(c.paper)}, ${c.arm === 'plain' ? 'without' : 'with'} definitions</small></h2>
     <p class="grp">Table says: <b>${esc(aval(c.list[0].expected))}</b></p>
-    <ul>${c.list.map(x => `<li><b>${esc(modelShort(x))}</b>: ${esc(x.ok)} of ${esc(M[c.arm].repeats)} right: ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
+    <ul>${c.list.map(x => `<li><b>${esc(modelName(x.model))}</b>: ${esc(x.ok)} of ${esc(M[c.arm].repeats)} right: ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
   openPanel(html, b);
 });
 
@@ -359,16 +405,19 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-fetch('data/agent/metrics.json')
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(x => { M = x; renderAgent(); })
-  .catch(() => { $('agent').innerHTML = '<p>No agent results yet.</p>'; });
+const load = f => fetch(f).then(r => r.ok ? r.json() : Promise.reject(r.status));
+Promise.all(['data/agent/metrics.json', 'data/agent/agreement.json', 'data/agent/why.json', 'data/agent/why_plain.json', 'agent/why_items.json'].map(load))
+  .then(([metrics, agreement, definitions, plain, items]) => {
+    M = metrics; agree = agreement; why = { definitions, plain, items };
+    renderAgent();
+  })
+  .catch(err => { $('agent').innerHTML = '<p>The results could not be loaded.</p>'; console.error(err); });
 
 fetch('data/hoce.json')
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(data => {
     D = data;
-    renderHero(); renderDiffs(); renderEvidence(); renderAbout();
+    renderHero(); renderDiffs(); renderEvidence(); renderAbout(); renderAgent();
     route();
   })
   .catch(err => {
