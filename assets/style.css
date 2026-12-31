@@ -122,13 +122,13 @@ details p + p { margin-top: 8px; }
 .ecardhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .ecardhead h3 { font-size: 1.1rem; }
 .effsvg { width: 100%; height: auto; }
-.effsvg text { font-size: 14px; fill: var(--muted); }
-.effsvg .rl { font-size: 13px; }
-.effsvg .rn { text-anchor: end; font-weight: 700; fill: var(--ink); font-size: 14px; }
+.effsvg text { font-size: 15px; fill: var(--muted); }
+.effsvg .rl { font-size: 14px; }
+.effsvg .rn { text-anchor: end; font-weight: 700; fill: var(--ink); font-size: 15px; }
 .effsvg .zero { stroke: var(--muted); stroke-dasharray: 3 4; }
 .effsvg .div { stroke: var(--line); }
 .effsvg .divl { font-style: italic; }
-.effsvg .axiswords { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.effsvg .axiswords { font-size: 15px; font-weight: 700; fill: var(--ink); }
 .scale-note { font-size: 15px; color: var(--muted); }
 .ecard-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .ecard-actions button { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 8px 13px; cursor: pointer; font-weight: 700; font-size: 15px; }
@@ -162,7 +162,7 @@ details p + p { margin-top: 8px; }
 .heat .most { background: #A9CDD2; }
 .heat .some { background: var(--soft); }
 .heat .few { background: var(--surface); border: 2px dashed var(--contra); }
-.heat button.sel, .heat button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.heat button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .takeaway { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 18px; display: grid; gap: 6px; }
 .takeaway h3 { font-size: 1.15rem; }
 .takeaway .small { color: var(--accent-ink); opacity: .9; }
@@ -190,7 +190,6 @@ footer .wrap { padding-block: 16px 28px; font-size: 15px; color: var(--muted); }
 #detailBody ul { padding-left: 1.1em; display: grid; gap: 3px; }
 #detailBody .grp { font-size: 15px; }
 .detail-close { align-self: start; justify-self: end; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 700; font-size: 15px; }
-.gost { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: 15px; }
 
 /* ---- Dialog (figure) ---- */
 #figureDialog { border: 1px solid var(--line); border-radius: 14px; padding: 16px; max-width: min(92vw, 720px); width: 100%; }
