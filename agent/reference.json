@@ -1,5 +1,5 @@
 {
-  "note": "Coded from data/hoce.json, which was checked against the paper PDFs. A reference table, not an expert gold standard.",
+  "note": "Coded from data/hoce.json, whose 12 cells were checked by hand against the papers. One reader's table, not an expert gold standard.",
   "A": {"outcome": "occurrence", "similarity": ["phylogenetic"], "community": "natives", "sites": 3008, "species": 14708, "overall_phylogenetic_effect": "close_relatives_do_better", "verdict": "contradicts"},
   "B": {"outcome": "establishment", "similarity": ["functional", "phylogenetic"], "community": "natives", "sites": 673, "species": 23, "overall_phylogenetic_effect": "close_relatives_do_better", "verdict": "mixed"},
   "C": {"outcome": "establishment", "similarity": ["phylogenetic"], "community": "all_residents", "sites": 516, "species": 22, "overall_phylogenetic_effect": "close_relatives_do_better", "verdict": "conditional"}

@@ -179,40 +179,46 @@
   const say = v => v === null || v === undefined ? 'no answer' : [].concat(v).join(' + ').replaceAll('_', ' ');
 
   function renderAgent(M) {
-    const n = M.repeats;
-    const bar = (label, ok, total) => `<div class="bar"><span>${label}</span><b>${ok}/${total}</b>
-      <i><i style="width:${100 * ok / total}%"></i></i></div>`;
-    const find = (m, p, kind, item) => M.cells.find(c => c.model === m && c.paper === p && c.kind === kind && c.item === item);
-    const dots = c => `<span class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i < c.ok ? 'on' : ''}"></i>`).join('')}</span>`;
-    const rows = (m, kind) => Object.entries(ITEMS[kind]).map(([item, name]) => `<tr><th scope="row">${name}</th>${['A', 'B', 'C'].map(p => {
-      const c = find(m, p, kind, item);
-      return `<td><button type="button" data-c="${M.cells.indexOf(c)}" aria-label="${esc(name)}, paper ${p}: ${c.ok} of ${n} right">${dots(c)}</button></td>`;
-    }).join('')}</tr>`).join('');
-    $('agent').innerHTML = `<div class="panels">${M.summary.map(s => `
-      <article class="panel agentpanel">
-        <h3>${esc(s.model.split('/').pop())}</h3>
-        <div class="bars">
-          ${bar('Quotes really in the paper', s.quotes_ok, s.quotes_total)}
-          ${bar('Answers match the table', s.fields_ok, s.fields_total)}
-          ${bar('Same answer every time', s.stable, s.stable_total)}
-        </div>
+    if (!M.definitions) M = { definitions: M };
+    const arms = [['definitions', 'With definitions'], ['plain', 'Without definitions']].filter(([k]) => M[k]);
+    const cells = [];
+    const sum = (arm, key) => M[arm].summary.reduce((t, s) => t + s[key], 0);
+    const big = ([arm, name]) => `<div class="panel score"><h3>${name}</h3>${[['fields', 'answers match the table'], ['quotes', 'quotes stand in the paper']].map(([k, label]) => {
+      const ok = sum(arm, k + '_ok'), all = sum(arm, k + '_total');
+      return `<p><b>${ok}/${all}</b> ${label}</p><i class="track"><i style="width:${100 * ok / all}%"></i></i>`;
+    }).join('')}</div>`;
+    const cell = (arm, kind, item, p) => {
+      const list = M[arm].cells.filter(c => c.kind === kind && c.item === item && c.paper === p);
+      const ok = list.reduce((t, c) => t + c.ok, 0), all = list.length * M[arm].repeats;
+      cells.push({ arm, kind, item, p, list, ok, all });
+      const level = ok === all ? 'full' : ok * 3 >= all * 2 ? 'most' : ok * 3 >= all ? 'some' : 'few';
+      return `<td><button type="button" class="${level}" data-c="${cells.length - 1}" aria-label="${esc(ITEMS[kind][item])}, paper ${p}: ${ok} of ${all} right">${ok}</button></td>`;
+    };
+    const rows = kind => Object.entries(ITEMS[kind]).map(([item, name]) =>
+      `<tr><th scope="row">${name}</th>${arms.map(([arm]) => ['A', 'B', 'C'].map(p => cell(arm, kind, item, p)).join('')).join('')}</tr>`).join('');
+    const span = 1 + 3 * arms.length;
+    $('agent').innerHTML = `<div class="scores">${arms.map(big).join('')}</div>
+      <div class="panel agentpanel">
         <table class="heat">
-          <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
-          <tbody><tr class="sec"><th colspan="4" scope="colgroup">Reasoning: is the quote real?</th></tr>${rows(s.model, 'quote')}
-          <tr class="sec"><th colspan="4" scope="colgroup">Output: is the answer right?</th></tr>${rows(s.model, 'field')}</tbody>
+          <thead><tr><td></td>${arms.map(([, name]) => `<th colspan="3" scope="colgroup">${name}</th>`).join('')}</tr>
+          <tr><td></td>${arms.map(() => '<th scope="col">A</th><th scope="col">B</th><th scope="col">C</th>').join('')}</tr></thead>
+          <tbody><tr class="sec"><th colspan="${span}" scope="colgroup">Output: does the answer match the table?</th></tr>${rows('field')}
+          <tr class="sec"><th colspan="${span}" scope="colgroup">Reasoning: is the quote really in the paper?</th></tr>${rows('quote')}</tbody>
         </table>
-        <p class="pick" aria-live="polite">Each dot is one run. Click a cell for the answers.</p>
-      </article>`).join('')}</div>
-      <div id="agentTake"></div>`;
+        <p class="pick" id="pick" aria-live="polite">Each number is how many of 9 runs got it right (3 models, 3 runs each). Click one for the answers.</p>
+      </div>
+      <p class="note">I checked the table against the papers by hand after an AI-assisted draft. A match means agreement with my reading, not with a panel of experts. Three papers are too few to rank models.</p>`;
     $('agent').addEventListener('click', e => {
       const b = e.target.closest('button[data-c]');
       if (!b) return;
-      const c = M.cells[b.dataset.c], panel = b.closest('.panel');
-      panel.querySelectorAll('button.sel').forEach(x => x.classList.remove('sel'));
+      const c = cells[b.dataset.c];
+      $('agent').querySelectorAll('button.sel').forEach(x => x.classList.remove('sel'));
       b.classList.add('sel');
-      panel.querySelector('.pick').textContent = c.kind === 'quote'
-        ? `Paper ${c.paper}, ${ITEMS.quote[c.item]}: ${c.ok} of ${n} quotes stand word for word in the paper.`
-        : `Paper ${c.paper}, ${ITEMS.field[c.item]}. Table: ${say(c.expected)}. Agent: ${c.got.map(say).join(' | ')}.`;
+      const head = `<b>Paper ${c.p} · ${esc(ITEMS[c.kind][c.item])}</b>`;
+      const model = x => esc(x.model.split('/').pop());
+      $('pick').innerHTML = c.kind === 'quote'
+        ? `${head}<br>${c.list.map(x => `${model(x)}: ${x.ok} of ${M[c.arm].repeats} found word for word`).join('<br>')}`
+        : `${head}, table says <b>${esc(say(c.list[0].expected))}</b><br>${c.list.map(x => `${model(x)}: ${x.got.map(g => esc(say(g))).join(' | ')}`).join('<br>')}`;
     });
   }
 
