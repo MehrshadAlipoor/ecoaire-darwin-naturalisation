@@ -4,7 +4,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const study = id => D.studies.find(s => s.id === id);
-const fmt = n => n == null ? '' : String(Math.round(n * 100) / 100);
+const fmt = n => n == null ? '' : String(Math.round(n * 100) / 100).replace('-', '−');
 
 const DIMS = [
   { key: 'H', name: 'Hypothesis' },
@@ -16,7 +16,6 @@ const TYPES = ['meaning', 'measurement', 'context'];
 const TYPENAME = { meaning: 'Meaning', measurement: 'Measurement', context: 'Context' };
 const LANE = { meaning: 'A different claim', measurement: 'Same claim, different ruler', context: 'Same claim, different setting' };
 const VERDICT = { contradicts: 'Contradicts DNH', mixed: 'Mixed', conditional: 'Conditional', supports: 'Supports DNH' };
-const MARKPOS = { contradicts: 10, mixed: 42, conditional: 62, supports: 84 };
 
 const icon = {
   H: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.9 2.9 0 1 1 4.4 2.5c-.8.5-1.5 1-1.5 2.1"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor" stroke="none"/></svg>',
@@ -61,8 +60,12 @@ $('detailBody').addEventListener('click', e => {
 // ---------- Hero ----------
 function renderHero() {
   $('defLink').href = D.references.yannelli.url;
-  $('marks').innerHTML = D.studies.map(s =>
-    `<span class="mark v-${esc(s.E.verdict)}" style="left:${MARKPOS[s.E.verdict]}%" title="${esc(s.short)}: ${esc(VERDICT[s.E.verdict])}">${esc(s.id)}</span>`).join('');
+  const fish = (y, cls) => `<g class="${cls}" transform="translate(152 ${y})"><ellipse cx="0" cy="0" rx="13" ry="6.5"/><path d="M-11 0l-9-6v12z"/></g>`;
+  $('tree').innerHTML = `<path class="branch" d="M8 76H34V108H128M34 76V42H74V23H100M74 42V60H128M128 12H100V34H128"/>
+    ${fish(12, 'resident')}${fish(34, 'resident')}${fish(60, 'newcomer')}${fish(108, 'newcomer')}
+    <text x="176" y="28">residents</text>
+    <text x="176" y="58"><tspan class="b">close newcomer</tspan><tspan x="176" dy="17">does better, says the rival</tspan></text>
+    <text x="176" y="104"><tspan class="b">distant newcomer</tspan><tspan x="176" dy="17">does better, says DNH</tspan></text>`;
 }
 
 // ---------- Compare ----------
@@ -76,7 +79,7 @@ function cellBody(s, k) {
 function cellHtml(s, k) {
   const x = s[k];
   const dim = DIMS.find(d => d.key === k);
-  let h = `<h2 tabindex="-1">${esc(s.id)} · ${esc(s.short)} — ${esc(dim.name)}</h2>`;
+  let h = `<h2 tabindex="-1">${esc(s.id)} · ${esc(s.short)} · ${esc(dim.name)}</h2>`;
   if (x.quote) h += `<blockquote>“${esc(x.quote)}”</blockquote>`;
   if (x.links && x.links.length) h += `<div class="chips">${x.links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>`;
   h += `<p class="grp">${esc(x.summary)}</p>`;
@@ -93,7 +96,7 @@ function cellHtml(s, k) {
 function renderMatrix() {
   const hi = state.hi ? D.differences.find(d => d.id === state.hi) : null;
   let html = '<div class="mh corner"></div>' + D.studies.map(s =>
-    `<div class="mh"><b>${esc(s.id)} · ${esc(s.short)}</b><small>${esc(s.journal)}</small></div>`).join('');
+    `<div class="mh"><b>${esc(s.id)} · ${esc(s.short)}</b><small>${esc(s.journal.split(/ \d/)[0])}</small></div>`).join('');
   for (const d of DIMS) {
     html += `<div class="rowlabel">${icon[d.key]}<span>${esc(d.name)}</span></div>`;
     for (const s of D.studies) {
@@ -165,35 +168,31 @@ function effectChart(s) {
   const W = 320, L = 6, R = 58;
   const inner = W - L - R, mid = L + inner / 2, span = inner / 2;
   const px = v => mid + (v / maxAbs) * span;
-  const parts = [];
-  let y = 20;
-  const draw = (r) => {
-    const grey = r.lo < 0 && r.hi > 0;
-    const c = grey ? 'var(--muted)' : 'var(--accent)';
+  const parts = [
+    `<text class="axiswords" x="${L}" y="14">← close do better</text>`,
+    `<text class="axiswords" x="${W - 3}" y="14" text-anchor="end">distant do better →</text>`];
+  let y = 54;
+  const draw = r => {
+    const c = r.lo < 0 && r.hi > 0 ? 'var(--muted)' : 'var(--accent)';
     parts.push(
-      `<text class="rl" x="${L}" y="${y - 6}">${esc(r.label)}</text>`,
-      `<line x1="${px(r.lo)}" x2="${px(r.hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
-      `<circle cx="${px(r.est)}" cy="${y}" r="3.6" fill="${c}"/>`,
-      `<text class="rn" x="${W - 3}" y="${y + 4}">${fmt(r.est)}</text>`);
-    y += 44;
+      `<text class="rl" x="${L}" y="${y - 11}">${esc(r.label)}</text>`,
+      `<line x1="${px(r.lo)}" x2="${px(r.hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+      `<circle cx="${px(r.est)}" cy="${y}" r="5.5" fill="${c}"/>`,
+      `<text class="rn" x="${W - 3}" y="${y + 5}">${fmt(r.est)}</text>`);
+    y += 46;
   };
   main.forEach(draw);
-  const wordsY = y - 44 + 26;
-  parts.push(
-    `<text class="axiswords" x="${L}" y="${wordsY}">close relatives do better</text>`,
-    `<text class="axiswords" x="${W - 3}" y="${wordsY}" text-anchor="end">distant relatives do better</text>`);
   if (ints.length) {
-    const divY = wordsY + 16;
     parts.push(
-      `<line class="div" x1="${L}" x2="${W - 3}" y1="${divY}" y2="${divY}"/>`,
-      `<text class="rl divl" x="${L}" y="${divY - 6}">changes with the lake</text>`);
-    y = divY + 22;
+      `<line class="div" x1="${L}" x2="${W - 3}" y1="${y - 26}" y2="${y - 26}"/>`,
+      `<text class="rl divl" x="${L}" y="${y - 8}">changes with the lake</text>`);
+    y += 28;
     ints.forEach(draw);
   }
-  const yLast = y - 44;
-  parts.unshift(`<line class="zero" x1="${px(0)}" x2="${px(0)}" y1="10" y2="${yLast - 3}"/>`);
+  y -= 34;
+  parts.unshift(`<line class="zero" x1="${px(0)}" x2="${px(0)}" y1="24" y2="${y}"/>`);
   const label = rows.map(r => `${r.label}: ${fmt(r.est)} (${fmt(r.lo)} to ${fmt(r.hi)})`).join('; ');
-  return `<svg class="effsvg" viewBox="0 0 ${W} ${y + 4}" role="img" aria-label="${esc(s.short)}. ${esc(label)}">${parts.join('')}</svg>`;
+  return `<svg class="effsvg" viewBox="0 0 ${W} ${y + 2}" role="img" aria-label="${esc(s.short)}. ${esc(label)}">${parts.join('')}</svg>`;
 }
 
 function expertsBlock() {
@@ -203,8 +202,8 @@ function expertsBlock() {
   const b = x.both_rulers;
   const changed = b.different_label.map(esc).join(', ');
   return `<section class="experts card">
-    <h3>Experts saw it too</h3>
-    <div class="legend"><span><i class="s-supported"></i>supported</span><span><i class="s-undecided"></i>undecided</span><span><i class="s-questioned"></i>questioned</span></div>
+    <h3>Older studies: expert labels by ruler</h3>
+    <div class="legend"><span><i class="s-supported"></i>DNH supported</span><span><i class="s-undecided"></i>undecided</span><span><i class="s-questioned"></i>questioned</span></div>
     ${bars}
     <p class="note">From the <a href="${esc(x.url)}" target="_blank" rel="noopener">Hi Knowledge sheet</a>: ${esc(x.tests)} expert-labelled tests from ${esc(x.papers)} papers. ${esc(b.papers)} papers used both the closest and the average relative: ${esc(b.same_label)} kept the same label, ${esc(b.different_label.length)} changed it.</p>
     <details><summary>The three papers that changed</summary><p>${changed}.</p><p>${esc(b.note)}</p></details>
@@ -219,6 +218,7 @@ function renderEvidence() {
         <p class="short">${esc(s.E.short)}</p>
         ${effectChart(s)}
         <p class="scale-note">${esc(s.E.effects.scale)}</p>
+        ${s.E.effects.note ? `<details><summary>How to read the first row</summary><p>${esc(s.E.effects.note)}</p></details>` : ''}
         <div class="ecard-actions">
           <button type="button" data-fig="${esc(s.id)}">See the original figure</button>
           <button type="button" data-edetail="${esc(s.id)}">Details</button>
@@ -231,7 +231,7 @@ function renderEvidence() {
 
 function openFigure(id) {
   const s = study(id), f = s.figure;
-  $('figureBody').innerHTML = `<h2>${esc(s.short)} — ${esc(f.label)}</h2>
+  $('figureBody').innerHTML = `<h2>${esc(s.short)}, ${esc(f.label)}</h2>
     <img src="${esc(f.src)}" alt="${esc(f.alt)}">
     <p class="where">${esc(f.credit)}</p>
     <p><a href="${esc(f.url)}" target="_blank" rel="noopener">Open the original figure</a></p>`;
@@ -276,17 +276,18 @@ function renderAgent() {
       <div class="bignum"><span class="n">${sum('definitions', 'fields_ok')}</span><span class="of">of ${total}</span><span class="lbl">with definitions</span></div>
       <div class="bignum"><span class="n">${sum('plain', 'fields_ok')}</span><span class="of">of ${total}</span><span class="lbl">without definitions</span></div>
     </div>
-    <div class="heatwrap">
+    <p class="note">Right answers out of 9. Click a number to see what each model said.</p>
+    <div class="heatwrap" tabindex="0" role="region" aria-label="Answers table">
       <table class="heat">
         <thead>
-          <tr><td></td>${arms.map(([, name]) => `<th scope="colgroup" colspan="3">${name}</th>`).join('')}</tr>
+          <tr><td class="rowhead"></td>${arms.map(([, name]) => `<th scope="colgroup" colspan="3">${name.replace(' definitions', '')}<span class="wide"> definitions</span></th>`).join('')}</tr>
           <tr><td></td>${arms.map(() => '<th>A</th><th>B</th><th>C</th>').join('')}</tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
     <details class="card"><summary>Are the quotes real?</summary>
-      <p>with definitions: ${sum('definitions', 'quotes_ok')} of ${sum('definitions', 'quotes_total')} quotes found word for word; without definitions: ${sum('plain', 'quotes_ok')} of ${sum('plain', 'quotes_total')}.</p>
+      <p>With definitions: ${sum('definitions', 'quotes_ok')} of ${sum('definitions', 'quotes_total')} quotes found word for word; without definitions: ${sum('plain', 'quotes_ok')} of ${sum('plain', 'quotes_total')}.</p>
     </details>
     <div class="takeaway">
       <h3>The models read well. Undefined labels made them disagree.</h3>
@@ -301,7 +302,7 @@ $('agent').addEventListener('click', e => {
   if (!c) return;
   const html = `<h2 tabindex="-1">Paper ${esc(c.paper)} · ${esc(AGENT_ITEMS[c.item])}</h2>
     <p class="grp">Table says: <b>${esc(aval(c.list[0].expected))}</b></p>
-    <ul>${c.list.map(x => `<li><b>${esc(modelShort(x))}</b>: ${x.ok} of ${M[c.arm].repeats} — ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
+    <ul>${c.list.map(x => `<li><b>${esc(modelShort(x))}</b>: ${x.ok} of ${M[c.arm].repeats} right: ${x.got.map(g => esc(aval(g))).join(' · ')}</li>`).join('')}</ul>`;
   openPanel(html, b);
 });
 
@@ -329,6 +330,8 @@ function route() {
   const v = VIEWS.includes(name) ? name : 'compare';
   VIEWS.forEach(x => { $('view-' + x).hidden = x !== v; });
   document.querySelectorAll('.tabrow a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.view === v)));
+  const tab = document.querySelector('.tabrow a[aria-selected="true"]');
+  tab.parentElement.scrollLeft = tab.offsetLeft - 60;
   closePanel();
   if (v === 'compare' && D) showInMatrix(target);
 }
