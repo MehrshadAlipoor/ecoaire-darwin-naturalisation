@@ -22,13 +22,15 @@
       "journal": "Nature Communications 15, 1411",
       "doi": "10.1038/s41467-024-45736-8",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10869807/",
-      "licence": "Open access (PMC)",
+      "licence": "CC BY 4.0",
       "H": {
+        "short": "Do distant relatives (DNH) or close relatives (PAH) of the natives succeed?",
         "summary": "Frames DNH against PAH: distantly related non-natives should be more successful (DNH) versus closely related ones (PAH).",
         "quote": "non-native species phylogenetically distinct from the native species would tend to be more successful",
-        "where": "Introduction"
+        "where": "Introduction (p. 2)"
       },
       "O": {
+        "short": "Established population present or absent in a basin, against phylogenetic distance to natives",
         "summary": "Outcome: presence (1) of an established non-native population or absence (0), per species and river basin. Predictor: non-native to native mean phylogenetic distance (MPD) and nearest taxon distance (MNTD). Controls: native richness, native MPD/MNTD, basin area. GLMMs, Bayesian phylogenetic models (INLA) and Bayesian SEM.",
         "variables": [
           "occurrence of an established population (presence/absence)",
@@ -39,22 +41,31 @@
           "basin area"
         ],
         "design": "Observational, global occurrence database",
-        "where": "Methods: 'Occurrence data for global freshwater fish species'; 'Nonnative-native phylogenetic relatedness and native diversity metrics'; 'Nonnative-native phylogenetic relatedness and occurrence likelihood of non-native fishes'; 'Statistical analysis'"
+        "where": "Methods (pp. 7-9): 'Occurrence data', 'relatedness and native diversity metrics', 'Statistical analysis'; Fig. 3 (p. 5)"
       },
       "C": {
-        "summary": "Global: 3,008 river basins in 121 countries, six biogeographic realms, about 14,700 freshwater fish species. Separates exotic (from other countries) and translocated (within-country) species.",
+        "short": "3,008 river basins worldwide",
+        "summary": "Global: 3,008 river basins in 121 countries, six biogeographic realms, 14,708 freshwater fish species. Separates exotic (from other countries) and translocated (within-country) species.",
         "scale": "Global, river basin",
         "system": "Rivers / river basins",
-        "where": "Methods: 'Occurrence data for global freshwater fish species'; 'Distinguishing exotic and translocated fish species'"
+        "where": "Methods (p. 8): data cleaning; Fig. 1 (p. 3) and Fig. 4 (p. 6) for the realms"
       },
       "E": {
+        "short": "Close relatives of the natives occur more often",
         "verdict": "contradicts",
         "summary": "Both exotic and translocated fishes are more likely to occur where closely related natives live (negative effect of MPD and MNTD), across realms and after controlling for native diversity. The authors read this as support for PAH.",
         "quote": "both types of non-native fishes are more likely to occur when closely related to native fishes",
-        "where": "Abstract; Results, Fig. 3 (global), Fig. 4 (six realms), Fig. 5 (SEM)",
+        "where": "Abstract (p. 1); Results (p. 2); Fig. 3 (p. 5), Fig. 4 (p. 6), Fig. 5 (p. 7)",
         "caveat": "The authors note that their focus on large spatial scales may shape the result, and that intentional introductions with high propagule pressure could influence it. Our reading: absences mix species never introduced with introductions that failed.",
-        "caveat_where": "Discussion",
-        "causal_strength": "Weak to moderate: correlational, and the denominator (which species were introduced but failed) is unknown."
+        "caveat_where": "Discussion, pp. 4 and 7",
+        "causal_strength": "Weak to moderate: correlational, and the denominator (which species were introduced but failed) is unknown.",
+        "trends": [
+          {
+            "label": "phylogenetic distance",
+            "dir": "down"
+          }
+        ],
+        "numbers": "Effect of mean distance (MPD) on occurrence: exotic β = −5.27, translocated β = −3.81 (both P < 0.001; Fig. 3)"
       }
     },
     {
@@ -66,11 +77,13 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543100/",
       "licence": "CC BY 4.0",
       "H": {
+        "short": "Same question, but 'similar' is split into family tree and body form",
         "summary": "Tests DNH and PAH, but splits 'similarity' into two kinds: phylogenetic and functional (morphological). DNH's niche argument is tested directly through traits, not only through relatedness.",
         "quote": "exotic-native phylogenetic and functional similarities were the most important correlates of exotic fish establishment",
         "where": "Introduction; Abstract"
       },
       "O": {
+        "short": "Each known introduction established or failed, against phylogenetic and functional distance",
         "summary": "Outcome: establishment of each recorded introduction (present at least 20 years, or reproduction observed). Predictors: introduced to native mean phylogenetic distance (I-N MPD) and mean functional distance (I-N MFD, from 10 morphological traits), plus native diversity, lake area, elevation, latitude, temperature. Bayesian hierarchical models (INLA), GLMM model averaging, piecewise SEM.",
         "variables": [
           "establishment success (yes/no)",
@@ -83,22 +96,35 @@
           "water temperature"
         ],
         "design": "Observational, but uses records of known introductions (successes and failures)",
-        "where": "Methods 2.1 Data collection (establishment definition); 2.3 Functional dendrogram construction; 2.4 Calculation of phylogenetic and functional measures; 2.6 Statistical analyses"
+        "where": "Methods 2.1, 2.3, 2.4 and 2.6"
       },
       "C": {
+        "short": "965 introductions into 673 Swedish lakes",
         "summary": "965 intentional introductions of 23 fish species into 673 Swedish lakes (data from Henriksson et al. 2016), mostly for food or recreational fishing.",
         "scale": "Regional, single lakes",
         "system": "Lakes",
         "where": "Methods 2.1 Data collection; Fig. 1 (map)"
       },
       "E": {
+        "short": "Close relatives establish better, but look-alikes establish worse",
         "verdict": "mixed",
         "summary": "Phylogenetic closeness helped establishment (I-N MPD negative, 28.2% of explained variance), while functional similarity hurt it (I-N MFD positive, 22.8%). Exotics that are close relatives but look different succeed most. Against DNH on the phylogenetic reading, in line with it on the functional (niche) reading.",
         "quote": "phylogenetically close but functionally distant",
-        "where": "Results; Fig. 3 (effects and relative importance), Fig. 4 (establishment probability vs I-N MPD and I-N MFD), Fig. 5 (SEM)",
+        "where": "Results (section 3); Fig. 3 (relative importance), Fig. 4 (establishment probability), Fig. 5 (SEM)",
         "caveat": "Only morphological traits; intentional introductions mean propagule pressure may hide effects; only the establishment stage.",
         "caveat_where": "Discussion (limitations)",
-        "causal_strength": "Moderate: failures are recorded, so the comparison is between introduced species that did and did not establish; still observational."
+        "causal_strength": "Moderate: failures are recorded, so the comparison is between introduced species that did and did not establish; still observational.",
+        "trends": [
+          {
+            "label": "phylogenetic distance",
+            "dir": "down"
+          },
+          {
+            "label": "functional distance",
+            "dir": "up"
+          }
+        ],
+        "numbers": "Phylogenetic distance β = −3.3 [−5.15, −1.49]; functional distance β = 0.54 [0.08, 1.00] (95% CI; Fig. 4)"
       }
     },
     {
@@ -110,11 +136,13 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13273314/",
       "licence": "CC BY-NC-ND 4.0",
       "H": {
+        "short": "Which of the two holds depends on the species pool",
         "summary": "Treats DNH and PAH as two outcomes of one conditional rule: which one holds depends on the site's species pool. The claim becomes 'the effect of relatedness depends on dark diversity', not 'relatedness has one fixed sign'.",
         "quote": "species that could theoretically inhabit a site but are currently absent",
-        "where": "Abstract; Introduction (Fig. 1)"
+        "where": "Abstract (p. 1); Introduction and Fig. 1 (p. 2)"
       },
       "O": {
+        "short": "Each known introduction established or failed, against distance and species-pool size and completeness",
         "summary": "Outcome: establishment success of each introduction (reproduced, or present for more than 20 years). Predictors: MPD and PNND between the exotic and all residents (natives plus earlier established exotics), interacting with species pool size (observed + dark diversity) and community completeness ln(observed/dark). Binomial GLMMs (lake and species random effects), INLA check, null models; compared against models using observed richness. A second, community-level analysis compares established exotics with natives only (MPPD and nearest-neighbour distance).",
         "variables": [
           "establishment success (yes/no)",
@@ -125,22 +153,35 @@
           "observed richness (comparison)"
         ],
         "design": "Observational, historical introduction records with inferred dark diversity",
-        "where": "Materials and Methods: Data Collection; Phylogenetic Analyses; Estimation of Species Pool Size and Community Completeness; Statistical Analyses"
+        "where": "Materials and Methods (pp. 6-7): Data Collection, Phylogenetic Analyses, Estimation of Species Pool Size and Community Completeness, Statistical Analyses"
       },
       "C": {
+        "short": "748 introductions into 516 Swedish lakes",
         "summary": "748 introductions of 22 fish species into 516 Swedish lakes, 1658-2002 (same source dataset as study B, Henriksson et al. 2016). Residents include earlier established exotics.",
         "scale": "Regional, single lakes",
         "system": "Lakes",
-        "where": "Materials and Methods: Data Collection"
+        "where": "Results (p. 3); Materials and Methods: Data Collection (p. 6)"
       },
       "E": {
+        "short": "Close relatives win overall, but the direction flips with the species pool",
         "verdict": "conditional",
-        "summary": "Close relatives establish best in lakes with small species pools and high completeness (PAH-like); distant relatives establish best in lakes with large pools and low completeness (DNH-like). Pool-based models fit far better than richness-based ones.",
+        "summary": "Across all introductions, close relatives establish better (negative main effect of MPD and PNND). But the effect depends on the lake: close relatives establish best in lakes with small species pools and high completeness (PAH-like); distant relatives establish best in lakes with large pools and low completeness (DNH-like). Pool-based models fit far better than richness-based ones.",
         "quote": "the effect of phylogenetic relatedness on invasion outcome depends on dark diversity context",
-        "where": "Abstract; Results: 'Phylogenetic Patterns of Fish Establishment at Species Level' (Fig. 3A-C) and 'at Community Level' (Fig. 4B-C); SI Fig. S3",
+        "where": "Abstract (p. 1); Results, species level (p. 3, Fig. 3A-C) and community level (pp. 4-5, Fig. 4B-C)",
         "caveat": "One taxon in one region; no propagule pressure data; dark diversity is estimated statistically; no functional traits.",
-        "caveat_where": "Discussion",
-        "causal_strength": "Moderate: like B it has known failures, but the key moderator (dark diversity) is itself a model estimate."
+        "caveat_where": "Discussion, p. 6",
+        "causal_strength": "Moderate: like B it has known failures, but the key moderator (dark diversity) is itself a model estimate.",
+        "trends": [
+          {
+            "label": "small, nearly complete pool",
+            "dir": "down"
+          },
+          {
+            "label": "large, incomplete pool",
+            "dir": "up"
+          }
+        ],
+        "numbers": "Overall effect of distance is negative: P = 0.002 (MPD), P = 0.001 (PNND). Interactions: positive with pool size, negative with completeness (p. 3)"
       }
     }
   ],
@@ -149,7 +190,7 @@
       "id": "d1",
       "dimension": "O",
       "type": "meaning",
-      "title": "What counts as 'invasion success'",
+      "title": "What counts as invasion success",
       "text": "A records where established non-native populations occur; its absences mix 'never introduced' with 'introduced but failed'. B and C start from known introductions, with successes and failures both recorded. The invasion stages and the denominators differ.",
       "studies": [
         "A",
@@ -181,8 +222,8 @@
       "id": "d4",
       "dimension": "O",
       "type": "measurement",
-      "title": "Which distance is measured",
-      "text": "All three use mean phylogenetic distance (MPD). A adds nearest-taxon distance (MNTD), C adds nearest-neighbour distance (PNND), B adds a functional distance. MPD vs MNTD/PNND is a measurement choice (all neighbours vs the closest one) with the same meaning.",
+      "title": "Which phylogenetic distance is used",
+      "text": "All three use mean phylogenetic distance to the residents (MPD). A and C also use the distance to the closest relative (MNTD, PNND). Average or nearest neighbour: a choice of ruler for the same idea. B's functional distance is a different matter, covered under meaning.",
       "studies": [
         "A",
         "B",
@@ -219,18 +260,6 @@
       "type": "context",
       "title": "How the fish arrived",
       "text": "B and C use intentional stocking records, where people chose which species to release and how many. In A the introduction route is unknown. Propagule pressure is uncontrolled in all three.",
-      "studies": [
-        "A",
-        "B",
-        "C"
-      ]
-    },
-    {
-      "id": "d8",
-      "dimension": "E",
-      "type": "context",
-      "title": "B and C are not independent",
-      "text": "B and C draw on the same Swedish dataset (Henriksson et al. 2016) and share authors with A. Agreement between them is weaker evidence than agreement between independent datasets would be.",
       "studies": [
         "A",
         "B",

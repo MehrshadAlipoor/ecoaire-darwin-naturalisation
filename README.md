@@ -10,9 +10,9 @@ An interactive comparison of how three freshwater fish studies interpret, operat
 
 | View | What it shows |
 |---|---|
-| **1 · Compare H-O-C-E** | A 4 × 3 matrix (dimensions × studies). Click a cell for the verbatim quote, variables, design, the authors' caveats and the exact source location. Switches filter dimensions and studies. |
-| **2 · Explain the differences** | Eight differences, each classified as **meaning**, **measurement** or **context** with a stated rule. Click one to highlight the cells it refers to in the matrix. |
-| **3 · Weigh the evidence** | Where each study lands between "close relatives help" and "distant relatives help", with the verdict, its source, causal strength and caveats, plus a synthesis. |
+| **1 · Compare H-O-C-E** | A 4 × 3 matrix (dimensions × studies). Click a cell for details: summary, variables, design, caveats and, where one is given, a short verbatim quote. Every cell names its source. Switches filter dimensions and studies. |
+| **2 · Explain the differences** | Seven differences, each classified as **meaning**, **measurement** or **context** with a stated rule. Click one to highlight the cells it refers to in the matrix. |
+| **3 · Weigh the evidence** | For each study, whether success rises or falls with distance (schematic), the verdict, its source, causal strength and caveats, plus a synthesis. |
 | **About & sources** | Definitions, full references, licences and links to the extracted data. |
 
 Views are linkable: `#compare`, `#differences`, `#evidence`, `#about`.
@@ -56,10 +56,10 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
    - *Meaning:* the studies would not agree on which result falsifies the claim.
    - *Measurement:* same claim, different variables or metrics.
    - *Context:* same claim and metric, different system, scale or data.
-5. **Weighing evidence.** The verdict label summarises the authors' own conclusion. Separately I note the causal strength of each design: all three are observational, and B and C record failed introductions, which A cannot. I also note that B and C share a dataset and authors with A, so the three are not independent.
+5. **Weighing evidence.** The verdict label summarises the authors' own conclusion. Separately I note the causal strength of each design: all three are observational, and B and C record failed introductions, which A cannot. B and C use the same Swedish dataset, and all three papers share authors, so they are not independent.
 6. **Limitations.**
    - Three studies from one taxon, and partly one research group.
-   - Source locations point to sections and figures, not page numbers, because the open-access versions have no stable page numbers.
+   - Source locations give the journal page for A and C. For B they give the section and figure only, because it was read as the PMC version, which has no journal page numbers.
    - None of the three studies has an expert label, because the Hi Knowledge sheet ends in 2014 (see below).
 
 ## Run locally
@@ -79,4 +79,4 @@ I used AI tools, mainly Claude (Anthropic), for development and faster implement
 
 ## Licences
 
-Code: MIT. The extracted summaries and short quotes come from the three open-access articles (licences as listed on each article page: B is CC BY 4.0, C is CC BY-NC-ND 4.0, A is open access on PMC). Please cite the original articles.
+Code: MIT. The extracted summaries and short quotes come from the three open-access articles (licences as listed on each article page: A and B are CC BY 4.0, C is CC BY-NC-ND 4.0). Please cite the original articles.

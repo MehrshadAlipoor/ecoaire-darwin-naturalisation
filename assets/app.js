@@ -8,6 +8,7 @@
     { key: 'E', name: 'Evidence', q: 'Supports, contradicts or neutral?' }
   ];
   const TYPES = ['meaning', 'measurement', 'context'];
+  const LANE = { meaning: 'A different claim', measurement: 'Same claim, different ruler', context: 'Same claim, different setting' };
   const VERDICT = {
     contradicts: { label: 'Contradicts DNH', pos: 12 },
     mixed: { label: 'Mixed', pos: 50 },
@@ -61,13 +62,15 @@
 
   function cellBody(s, k) {
     const x = s[k];
-    let top = '', more = '';
-    if (k === 'E') top = `<span class="verdict v-${esc(x.verdict)}">${esc(VERDICT[x.verdict].label)}</span>`;
-    top += `<p>${esc(x.summary)}</p>`;
+    let top = `<span class="sid">${esc(s.id)} · ${esc(s.short)}</span>`, more = '';
+    if (k === 'E') top += `<span class="verdict v-${esc(x.verdict)}">${esc(VERDICT[x.verdict].label)}</span>`;
+    top += `<p class="short">${esc(x.short)}</p>`;
+    more += `<p>${esc(x.summary)}</p>`;
     if (x.quote) more += `<blockquote>"${esc(x.quote)}"</blockquote>`;
     if (x.variables) more += `<div><b>Variables</b><ul>${x.variables.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`;
     if (x.design) more += `<p><b>Design:</b> ${esc(x.design)}</p>`;
     if (x.scale) more += `<p><b>Scale:</b> ${esc(x.scale)} · <b>System:</b> ${esc(x.system)}</p>`;
+    if (x.numbers) more += `<p><b>Numbers:</b> ${esc(x.numbers)}</p>`;
     if (x.caveat) more += `<p><b>Authors' caveat:</b> ${esc(x.caveat)} <span class="where">(${esc(x.caveat_where)})</span></p>`;
     if (x.causal_strength) more += `<p><b>Causal strength:</b> ${esc(x.causal_strength)}</p>`;
     more += `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">Open ${esc(s.short)} ↗</a></p>`;
@@ -107,13 +110,15 @@
 
   // ---------- Differences view ----------
   function renderDiffs() {
-    $('diffs').innerHTML = D.differences.filter(d => state.types.has(d.type)).map(d => `
-      <button type="button" class="diff" data-d="${esc(d.id)}">
-        <span class="tag ${esc(d.type)}">${esc(d.type)}</span>
-        <h3>${esc(d.title)}</h3>
-        <p>${esc(d.text)}</p>
-        <span class="foot">${esc(d.dimension)} · studies ${d.studies.map(esc).join(', ')} · show in table →</span>
-      </button>`).join('');
+    $('diffs').innerHTML = TYPES.filter(t => state.types.has(t)).map(t => {
+      const list = D.differences.filter(d => d.type === t);
+      return `<div class="lane"><h3 class="lanehead"><span class="tag ${t}">${t}</span> ${LANE[t]}</h3>${list.map(d => `
+        <button type="button" class="diff" data-d="${esc(d.id)}">
+          <b>${esc(d.title)}</b>
+          <p>${esc(d.text)}</p>
+          <span class="foot">${esc(d.dimension)} · ${d.studies.map(esc).join(', ')} · show in table →</span>
+        </button>`).join('')}</div>`;
+    }).join('');
   }
   $('diffs').addEventListener('click', e => {
     const b = e.target.closest('.diff');
@@ -127,30 +132,41 @@
   });
 
   // ---------- Evidence view ----------
+  // Schematic only: shows the direction each paper reports, not fitted values.
+  function trendChart(s) {
+    const line = (dir, cls) => dir === 'down'
+      ? `<path class="${cls}" d="M46 40 C 120 48, 170 118, 262 128"/>`
+      : `<path class="${cls}" d="M46 128 C 120 118, 170 48, 262 40"/>`;
+    const lines = s.E.trends.map(t => line(t.dir, 't-' + t.dir)).join('');
+    const label = s.E.trends.map(t => `${t.label}: success goes ${t.dir} with distance`).join('; ');
+    return `<svg class="trend" viewBox="0 0 280 170" role="img" aria-label="${esc(s.short)}. ${esc(label)}">
+      <path class="axisline" d="M36 20 V142 H270"/>
+      <text x="40" y="14">more success</text>
+      <text x="36" y="160">close relatives</text><text x="270" y="160" text-anchor="end">distant</text>
+      ${lines}</svg>
+      <ul class="keys">${s.E.trends.map(t => `<li><i class="k-${t.dir}"></i>${esc(t.label)}</li>`).join('')}</ul>`;
+  }
+
   function renderEvidence() {
-    const rows = D.studies.map(s => {
-      const [a, b] = AXIS[s.E.verdict];
-      return `<article class="ev">
-        <div><h3>${esc(s.id)} · ${esc(s.short)}</h3><p class="sub">${esc(s.C.scale)} · ${esc(s.C.system)}</p></div>
-        <div class="body">
-          <div class="spectrum" role="img" aria-label="${esc(s.short)}: ${esc(VERDICT[s.E.verdict].label)}">
-            <span class="lbl l">close relatives help</span><span class="lbl r">distant relatives help</span>
-            <span class="pin" style="left:${a}%;width:${b - a}%"></span>
-          </div>
-          <dl class="kv">
-            <dt>Verdict</dt><dd><span class="verdict v-${esc(s.E.verdict)}">${esc(VERDICT[s.E.verdict].label)}</span></dd>
-            <dt>Finding</dt><dd>${esc(s.E.summary)}</dd>
-            <dt>Where</dt><dd class="where">${esc(s.E.where)}</dd>
-            <dt>Causal strength</dt><dd>${esc(s.E.causal_strength)}</dd>
-            <dt>Caveat</dt><dd>${esc(s.E.caveat)}</dd>
-          </dl>
-        </div></article>`;
-    }).join('');
-    $('evidence').innerHTML = rows + `
+    $('evidence').innerHTML = `<div class="panels">${D.studies.map(s => `
+      <article class="panel">
+        <h3>${esc(s.id)} · ${esc(s.short)}</h3>
+        <span class="verdict v-${esc(s.E.verdict)}">${esc(VERDICT[s.E.verdict].label)}</span>
+        ${trendChart(s)}
+        <p class="short">${esc(s.E.short)}</p>
+        <p class="nums">${esc(s.E.numbers)}</p>
+        <p class="where">Source: ${esc(s.E.where)}</p>
+        <details><summary>Weight and caveats</summary>
+          <p>${esc(s.E.summary)}</p>
+          <p><b>Causal strength:</b> ${esc(s.E.causal_strength)}</p>
+          <p><b>Caveat:</b> ${esc(s.E.caveat)}</p>
+        </details>
+      </article>`).join('')}</div>
+      <p class="note">DNH predicts rising lines, pre-adaptation falling ones. The lines are schematic: they show the direction each paper reports, not fitted values. Coefficients come from different models, so compare their signs, not their sizes.</p>
       <div class="takeaway">
-        <h3>What the three together say</h3>
-        <p>None of the three supports DNH as a general phylogenetic rule. But they do not simply refute it either. Study B suggests that relatedness and niche similarity pull in opposite directions, so the competition idea behind DNH may hold when measured with traits. Study C suggests the direction flips with the size and completeness of the species pool. Most of the disagreement comes from what is meant by "success" and by "similarity", not from contradictory data.</p>
-        <p>The evidence is correlational throughout, and B and C reuse the same Swedish dataset, so it is narrower than three papers suggest.</p>
+        <h3>What the three say together</h3>
+        <p>None of them supports DNH as a general phylogenetic rule, but they don't simply refute it. Measured with traits (B) or in lakes with large, incomplete species pools (C), the DNH pattern appears. Most of the disagreement comes from what "success" and "similar" mean.</p>
+        <p>All the evidence is observational. B and C draw on the same Swedish dataset, and the three papers share authors, so this is narrower than three independent studies.</p>
       </div>`;
   }
 

@@ -45,7 +45,7 @@
   <section id="view-compare" class="view" aria-labelledby="h-compare">
     <div class="viewhead">
       <h2 id="h-compare">How each study frames, measures and tests the hypothesis</h2>
-      <p>Click any cell to see the exact passage, figure or table it comes from. Use the switches to focus.</p>
+      <p>Click a cell for the quote, the variables and the exact source.</p>
     </div>
     <div class="controls">
       <fieldset><legend>Show</legend><div id="dimToggles" class="chips"></div></fieldset>
@@ -59,24 +59,23 @@
   <section id="view-differences" class="view" aria-labelledby="h-diff" hidden>
     <div class="viewhead">
       <h2 id="h-diff">Measurement or meaning?</h2>
-      <p>A <b>meaning</b> difference is a different claim under the same name. A <b>measurement</b> difference is the same claim with a different ruler. A <b>context</b> difference is the same claim and ruler in another setting. Click a card to highlight the cells it refers to.</p>
+      <p>Click a card to see the cells it refers to.</p>
     </div>
-    <div class="rule card">
-      <b>Rule used</b>
+    <details class="rule card"><summary>Rule used to sort them</summary>
       <ol>
         <li>Would the studies agree on which result falsifies the claim? If not: <span class="tag meaning">meaning</span></li>
         <li>If yes, but variables or metrics differ: <span class="tag measurement">measurement</span></li>
-        <li>If claim and metric match but the system, scale or data differ: <span class="tag context">context</span></li>
+        <li>If claim and metric match, but the system, scale or data differ: <span class="tag context">context</span></li>
       </ol>
-    </div>
+    </details>
     <div class="controls"><fieldset><legend>Type</legend><div id="typeToggles" class="chips"></div></fieldset></div>
     <div id="diffs" class="diffs"></div>
   </section>
 
   <section id="view-evidence" class="view" aria-labelledby="h-ev" hidden>
     <div class="viewhead">
-      <h2 id="h-ev">Where each study lands, and how much weight it can carry</h2>
-      <p>The verdict label summarises what the authors report. "Causal strength" is an interpretation of the design, not a claim from the papers.</p>
+      <h2 id="h-ev">Does success rise or fall with distance?</h2>
+      <p>Verdicts summarise what the authors report. Causal strength is my own reading of the design.</p>
     </div>
     <div id="evidence" class="evidence"></div>
   </section>
