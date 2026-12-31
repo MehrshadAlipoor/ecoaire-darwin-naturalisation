@@ -339,6 +339,7 @@ function firstTest() {
 function renderAgent() {
   if (!M || !D || !agree) return;
   $('agentBody').innerHTML = `
+    <aside class="origin"><span class="i" aria-hidden="true">i</span><p><b>Adapted from my MSc thesis.</b> The idea of this test, checking an AI's reasoning and its final answer separately against human references, comes from my MSc thesis on assessing clinical AI agents. Related: <a href="https://doi.org/10.1016/j.esmorw.2026.100940" target="_blank" rel="noopener">ESMO 2026 abstract I co-authored</a>.</p></aside>
     <div class="takeaway">
       <h3>The rule made the models agree with each other, not with me.</h3>
       <p class="small">With the labels defined, all three share the same main answer on 7 of 7 differences, but match each reader on only 5. On what counts as invasion success, both readers say meaning and every model says measurement. A pilot: seven questions, two readers.</p>

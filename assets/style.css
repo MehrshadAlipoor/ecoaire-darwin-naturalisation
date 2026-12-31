@@ -205,6 +205,9 @@ main { padding-block: 32px 64px; }
 .heat .some { background: var(--perch); color: var(--ink); }
 .takeaway { background: var(--water); border-radius: 14px; padding: 20px; display: grid; gap: 6px; }
 .takeaway .small { font-size: 16px; }
+.origin { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--accent); border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+.origin p { margin: 0; }
+.origin .i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; }
 
 /* ---- Sources, footer ---- */
 .about { display: grid; gap: 16px; max-width: 900px; }

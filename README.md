@@ -75,6 +75,8 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
 
 ## Agent test: can a cheap model do this reading?
 
+> ℹ️ **Adapted from my MSc thesis.** The idea of this test, checking an AI's reasoning and its final answer separately against human references, comes from my MSc thesis on assessing clinical AI agents. It also follows work I co-authored: Romanò R, Alipoor M, Insagaray MB, et al. (2026), 124P Multidimensional evaluation of AI agents, *ESMO Real World Data and Digital Oncology* 14, 100940, [doi:10.1016/j.esmorw.2026.100940](https://doi.org/10.1016/j.esmorw.2026.100940). That work uses models as judges; this test uses code only.
+
 EcoAIRE needs this reading at scale, so I tested three low-cost models (DeepSeek v4.1 Flash, GLM 5.3 Flash, Qwen 3.8 Flash) in two steps. Python code scores them, not another model.
 
 ### Test 1: what does the paper say?
@@ -125,7 +127,6 @@ The first test was too easy, so I added a harder one. Each model labelled the se
 - **Two broken replies.** One Qwen reply in each version was not valid JSON. They were not repeated. The scoring I had committed counts them as disagreement, which gives 85%, 85%, 68% and 66% for the first four rows with the rule, and 73%, 66%, 73% and 64% without it. After the results I chose to show the usable replies, because a broken format is not another opinion. Both versions are in [`agreement.json`](data/agent/agreement.json).
 - **Order of work.** Prompts, questions and scoring were committed before the first run, and each run was done once. I gave my labels before I saw any answer, but I knew the app, which shows the same labels. The second reader's labels were added after the results were known. The count of shared main labels was added before the answers were read.
 
-- **Method reference.** Scoring the reasoning and the final output separately, against retrospective human references, follows work I co-authored on clinical AI agents: Romanò R, Alipoor M, Insagaray MB, et al. (2026), 124P Multidimensional evaluation of AI agents, *ESMO Real World Data and Digital Oncology* 14, 100940, [doi:10.1016/j.esmorw.2026.100940](https://doi.org/10.1016/j.esmorw.2026.100940). That work uses models as judges; this test uses code only.
 - **Next step.** Three papers show that the idea works, not how well it scales. The 40 papers with expert labels are the natural next set. That needs their full texts, because many abstracts do not report each test, and more computing time. The same data could show how differently papers word one hypothesis, as Bender et al. did for definitions of life ([arXiv:2505.15849](https://arxiv.org/abs/2505.15849)).
 
 <details>
