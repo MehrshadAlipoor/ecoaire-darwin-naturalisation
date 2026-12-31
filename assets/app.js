@@ -253,7 +253,7 @@
         `<li><b>${esc(s.id)}.</b> ${esc(s.short)}. ${esc(s.title)}. <i>${esc(s.journal)}</i>. <a href="https://doi.org/${esc(s.doi)}">doi:${esc(s.doi)}</a> · <a href="${esc(s.url)}">full text</a> (${esc(s.licence)})</li>`).join('')}</ol></div>
       <div class="card"><h3>Why these three</h3><p>All three study freshwater fish and use the same core metric (phylogenetic distance), so differences between them are about interpretation, not about taxa. They reach three different verdicts: contradicts, mixed and conditional. They also differ in the outcome they measure (occurrence vs establishment), the kind of similarity (phylogenetic vs functional) and the reference community (natives vs all residents vs the species pool).</p></div>
       <div class="card"><h3>What the experts recorded before</h3>
-        <p>The <a href="${esc(x.url)}">Hi Knowledge expert sheet</a> labels ${esc(x.studies)} studies of this hypothesis (${esc(x.years)}).</p>
+        <p>The <a href="${esc(x.url)}">Hi Knowledge expert sheet</a> labels ${esc(x.tests)} tests from ${esc(x.papers)} papers on this hypothesis (${esc(x.years)}).</p>
         <div class="stack" role="img" aria-label="${Object.entries(x.labels).map(([k, n]) => `${esc(k)}: ${esc(n)}`).join(', ')}">${Object.entries(x.labels).map(([k, n]) =>
           `<span class="s-${esc(k.toLowerCase())}" style="flex-grow:${Number(n)}">${esc(n)}</span>`).join('')}</div>
         <p class="where">${Object.entries(x.labels).map(([k, n]) => `${esc(k)} ${esc(n)}`).join(' · ')}</p>

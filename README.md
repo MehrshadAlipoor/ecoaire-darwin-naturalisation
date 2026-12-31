@@ -44,11 +44,12 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`.
 
 ## Link to the Hi Knowledge expert sheet
 
-The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 studies from 1996 to 2014: 24 supported, 4 undecided and 29 questioned. Four of them include freshwater fish, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
+The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 tests from 40 papers (1996 to 2014): 24 supported, 4 undecided and 29 questioned. 14 papers measured relatedness both to the closest and to the average relative. In 11 the experts gave both tests the same label; in 3 the label changed with the measure (closest supported, average questioned; in one of them the measure of success changed too). Study B shows the same sensitivity to the measure. Four of them include freshwater fish, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
 
 ## Extracted material
 
-- [`data/hoce.json`](data/hoce.json): the full extraction. For each study and dimension: a summary, a short verbatim quote where useful, variables, design, the source location (section, figure or table), caveats and the verdict. It also holds the classified differences and the references. The app renders only this file.
+- [`data/hoce.json`](data/hoce.json): the full extraction. For each study and dimension: a summary, a short verbatim quote where useful, variables, design, the source location (section, figure or table), caveats and the verdict. It also holds the classified differences and the references. The app renders this file and `data/agent/metrics.json`.
+- [`data/experts.json`](data/experts.json): the expert labels for the 57 tests, shortened from the Hi Knowledge sheet.
 - [`data/hoce.csv`](data/hoce.csv): the same H-O-C-E table flattened to one row per study and dimension. Regenerate with `python scripts/json_to_csv.py`.
 
 ## Method (one page)
@@ -70,7 +71,7 @@ The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-bio
 6. **Limitations.**
    - Three studies from one taxon, and partly one research group.
    - Source locations give the journal page for A and C. For B they give the section and figure only, because it was read as the PMC version, which has no journal page numbers.
-   - None of the three studies has an expert label, because the Hi Knowledge sheet ends in 2014 (see below).
+   - None of the three studies has an expert label, because the Hi Knowledge sheet ends in 2014 (see above).
 
 ## Agent test: can a cheap model do this extraction?
 
@@ -85,7 +86,9 @@ EcoAIRE needs this reading at scale, so I tested it. Three low-cost models (Deep
 - **What it shows.** Without definitions, 12 of the 14 wrong answers are counts of something else (the raw database in A, native plus introduced species in B) and 2 are another verdict for B. In each case the quote explains the answer. The agents disagreed about what a label means, not about what the paper says. The three failed quotes are artefacts of the PDF text (a figure or a citation number inside the sentence).
 - **What it does not show.** Three papers, one reader's table and closed answer options make this an easy test. It says nothing about which model is best. A real quote is only a first check of reasoning: it does not prove that the quote supports the answer.
 - **Order of work.** Prompt, table and scoring were committed before the first full run. The version without definitions was added after I saw how high the first scores were.
-- **Next step.** The approach follows my master's thesis, where I assess the reasoning and the final output of an agentic system separately, against retrospective human references. For EcoAIRE I would score agents on the 57 studies that already have expert labels in the Hi Knowledge sheet, add a second human reader, and check whether each quote supports its claim.
+- **One label stayed unclear.** For A the table counts all species analysed (14,708), for B and C only the introduced ones (23 and 22). The one wrong answer with definitions, 38 for B, counts native species too. The definition should have said which.
+- **Method reference.** Scoring the reasoning and the final output separately, against retrospective human references, follows work I co-authored on clinical AI agents: Romanò R, Alipoor M, Insagaray MB, et al. (2026), 124P Multidimensional evaluation of AI agents, *ESMO Real World Data and Digital Oncology* 14, 100940, [doi:10.1016/j.esmorw.2026.100940](https://doi.org/10.1016/j.esmorw.2026.100940). That work uses models as judges; this test uses code only.
+- **Next step.** Three papers show that the idea works, not how well it scales. The 40 papers with expert labels are the natural next set. That needs their full texts, because many abstracts do not report each test, and more computing time. The same data could show how differently papers word one hypothesis, as Bender et al. did for definitions of life ([arXiv:2505.15849](https://arxiv.org/abs/2505.15849)).
 
 Files: [`agent/`](agent/) (prompts, table, runner, scoring, tests), [`data/agent/`](data/agent/) (every answer and score). To rerun, save the text of the three papers as `A.txt`, `B.txt` and `C.txt` in one folder (they are not included here), then:
 
@@ -113,4 +116,4 @@ I used AI tools, mainly Claude (Anthropic), for development and faster implement
 
 ## Licences
 
-Code: MIT. The extracted summaries and short quotes come from the three open-access articles (licences as listed on each article page: A and B are CC BY 4.0, C is CC BY-NC-ND 4.0). Please cite the original articles.
+Code: MIT. The extracted summaries and short quotes come from the three open-access articles (A and B are CC BY 4.0, C is CC BY-NC-ND 4.0). The three figures in `assets/figures/` are unmodified copies under the same licences. The expert labels belong to Hi Knowledge (version 3.0, 2024, https://hi-knowledge.org). Please cite the original articles.

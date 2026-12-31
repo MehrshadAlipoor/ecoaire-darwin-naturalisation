@@ -1,0 +1,856 @@
+{
+ "source": "Hi Knowledge expert sheet for Darwin's naturalisation hypothesis, https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx. Cite as: Hi Knowledge, version 3.0. 2024. https://hi-knowledge.org",
+ "note": "57 tests from 40 papers. Labels are the experts' own. Rulers and kinds of success are shortened from the columns 'Measure of species relationship' (genus, family, PNND, MPD) and 'Measure of invasion success'.",
+ "papers": [
+  {
+   "id": "01",
+   "citation": "Allen et al. 2013",
+   "title": "Predictors of regional establishment success and spread of introduced non-indigenous vertebrates",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "citation": "Bennett et al. 2014",
+   "title": "Patterns of phylogenetic diversity are linked to invasion impacts, not invasion resistance, in a native grassland",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "abundance"
+   ],
+   "tests": [
+    {
+     "ruler": "average relative",
+     "success": "abundance",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "citation": "Bezeng et al. 2013",
+   "title": "A phylogenetic approach towards understanding the drivers of plant invasiveness on Robben Island, South Africa",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "citation": "Carboni et al. 2013",
+   "title": "Darwin's naturalization hypothesis: scale matters in coastal plant communities",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "citation": "Daehler 2001",
+   "title": "Darwin's naturalization hypothesis revisited",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same family",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "citation": "Diez et al. 2008",
+   "title": "Darwin's naturalization conundrum: dissecting taxonomic patterns of species invasions",
+   "group": "plants",
+   "labels": [
+    "undecided"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "undecided"
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "citation": "Diez et al. 2009",
+   "title": "Learning from failures: testing broad taxonomic hypotheses about plant naturalization",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same family",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "citation": "Dostal & Paleckova 2011",
+   "title": "Does relatedness of natives used for soil conditioning influence plant-soil feedback of exotics?",
+   "group": "plants",
+   "labels": [
+    "undecided"
+   ],
+   "success": [
+    "abundance"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "abundance",
+     "label": "undecided"
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "citation": "Dostal et al. 2013",
+   "title": "Enemy damage of exotic plant species is similar to that of natives and increases with productivity",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "herbivore_damage"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "herbivore_damage",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "herbivore_damage",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "citation": "Duncan & Williams 2002",
+   "title": "Ecology: Darwin's naturalization hypothesis challenged",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "citation": "Escobedo et al. 2011",
+   "title": "Darwin's Naturalization Hypothesis assessed in the alien flora of continental Chile",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same family",
+     "success": "status",
+     "label": "questioned"
+    },
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "citation": "Ferreira et al. 2012",
+   "title": "Establishment of introduced reptiles increases with the presence and richness of native congeners",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "citation": "Harvey et al. 2012",
+   "title": "Australian family ties: does a lack of relatives help invasive plants escape natural enemies?",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "herbivore_damage"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "herbivore_damage",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "citation": "Hill & Kotanen 2009",
+   "title": "Evidence that phylogenetically novel non-indigenous plants experience less herbivory",
+   "group": "plants",
+   "labels": [
+    "questioned",
+    "supported"
+   ],
+   "success": [
+    "herbivore_damage"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "herbivore_damage",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "herbivore_damage",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "citation": "Hill & Kotanen 2011",
+   "title": "Phylogenetic structure predicts capitular damage to Asteraceae better than origin or phylogenetic distance to natives",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "herbivore_damage"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "herbivore_damage",
+     "label": "questioned"
+    },
+    {
+     "ruler": "average relative",
+     "success": "herbivore_damage",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "citation": "Hill & Kotanen 2012",
+   "title": "Biotic interactions experienced by a new invader: effects of its close relatives at the community scale",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "herbivore_damage"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "herbivore_damage",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "citation": "Jiang et al. 2010",
+   "title": "An experimental test of Darwin's naturalization hypothesis",
+   "group": "microbes",
+   "labels": [
+    "questioned",
+    "supported"
+   ],
+   "success": [
+    "abundance",
+    "herbivore_damage"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "herbivore_damage and abundance",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "abundance",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "citation": "Lage Ignacio et al. 2012",
+   "title": "Colonization plasticity of the boring bivalve Lithophaga aristata (Dillwyn, 1817) on the Southeastern Brazilian coast: considerations on its invasiveness potential",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "abundance"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "abundance",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "citation": "Lambdon 2008",
+   "title": "Is invasiveness a legacy of evolution? Phylogenetic patterns in the alien flora of Mediterranean islands",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "citation": "Lambdon & Hulme 2006",
+   "title": "How strongly do interactions with closely-related native species influence plant invasions? Darwin's naturalization hypothesis assessed on Mediterranean islands",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "citation": "Liu et al. 2014",
+   "title": "Congener diversity, topographic heterogeneity and human-assisted dispersal predict spread rates of alien herpetofauna at a global scale",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "citation": "Lockwood et al. 2001",
+   "title": "How many, and which, plants will invade natural areas?",
+   "group": "plants",
+   "labels": [
+    "supported",
+    "undecided"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "same family",
+     "success": "status",
+     "label": "undecided"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "citation": "Mack 1996",
+   "title": "Biotic barriers to plant naturalization",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "citation": "Maitner et al. 2012",
+   "title": "Patterns of bird invasion are consistent with environmental filtering",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "questioned"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "citation": "Park & Potter 2013",
+   "title": "A test of Darwin's naturalization hypothesis in the thistle tribe shows that close relatives make bad neighbors",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "questioned"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "citation": "Parker et al. 2012",
+   "title": "Phylogenetic isolation increases plant success despite increasing susceptibility to generalist herbivores",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "abundance"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "abundance",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "abundance",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "citation": "Pellock et al. 2013",
+   "title": "Validity of Darwin's naturalization hypothesis relates to the stages of invasion",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    },
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "28",
+   "citation": "Rago et al. 2012",
+   "title": "Introduction pathway and climate trump ecology and life history as predictors of establishment success in alien frogs and toads",
+   "group": "animals",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "29",
+   "citation": "Rejmanek 1996",
+   "title": "A theory of seed plant invasiveness: The first sketch",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "30",
+   "citation": "Ricciardi & Atkinson 2004",
+   "title": "Distinctiveness magnifies the impact of biological invaders in aquatic ecosystems",
+   "group": "animals",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "31",
+   "citation": "Ricciardi & Mottiar 2006",
+   "title": "Does Darwin's naturalization hypothesis explain fish invasions?",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "32",
+   "citation": "Ricotta et al. 2010",
+   "title": "Invasiveness of alien plants in Brussels is related to their phylogenetic similarity to native species",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "abundance"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "abundance",
+     "label": "questioned"
+    },
+    {
+     "ruler": "average relative",
+     "success": "abundance",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "33",
+   "citation": "Schaefer et al. 2011",
+   "title": "Testing Darwin's naturalization hypothesis in the Azores",
+   "group": "plants",
+   "labels": [
+    "questioned",
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "34",
+   "citation": "Strauss et al. 2006",
+   "title": "Exotic taxa less related to native species are more invasive",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "35",
+   "citation": "Strecker & Olden 2014",
+   "title": "Fish species introductions provide novel insights into the patterns and drivers of phylogenetic structure in freshwaters",
+   "group": "animals",
+   "labels": [
+    "undecided"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "undecided"
+    }
+   ]
+  },
+  {
+   "id": "36",
+   "citation": "Thomaz & Michelan 2011",
+   "title": "Associations between a highly invasive species and native macrophytes differ across spatial scales",
+   "group": "plants",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "abundance"
+   ],
+   "tests": [
+    {
+     "ruler": "same family",
+     "success": "abundance",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "37",
+   "citation": "Tingley et al. 2011",
+   "title": "Establishment success of introduced amphibians increases in the presence of congeneric species",
+   "group": "animals",
+   "labels": [
+    "questioned"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "questioned"
+    }
+   ]
+  },
+  {
+   "id": "38",
+   "citation": "Van Wilgen & Richardson 2011",
+   "title": "Is phylogenetic relatedness to native species important for the establishment of reptiles introduced to California and Florida?",
+   "group": "animals",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "39",
+   "citation": "Van Wilgen & Richardson 2012",
+   "title": "The Roles of Climate, Phylogenetic Relatedness, Introduction Effort, and Reproductive Traits in the Establishment of Non-Native Reptiles and Amphibians",
+   "group": "animals",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "closest relative",
+     "success": "status",
+     "label": "supported"
+    },
+    {
+     "ruler": "average relative",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  },
+  {
+   "id": "40",
+   "citation": "Wu et al. 2004",
+   "title": "Plant invasions in Taiwan: Insights from the flora of casual and naturalized alien species",
+   "group": "plants",
+   "labels": [
+    "supported"
+   ],
+   "success": [
+    "status"
+   ],
+   "tests": [
+    {
+     "ruler": "same genus",
+     "success": "status",
+     "label": "supported"
+    }
+   ]
+  }
+ ]
+}
