@@ -7,7 +7,7 @@
 Three places to start:
 - [Why "similar" means two things in study B](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#compare/d2)
 - [How study A measures invasion success](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#compare/A-O)
-- [Where the evidence points, study by study](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#evidence)
+- [The reported estimates, study by study](https://mehrshadalipoor.github.io/ecoaire-darwin-naturalisation/#evidence)
 
 An interactive comparison of how three freshwater fish studies interpret, operationalise and test **Darwin's naturalisation hypothesis (DNH)** from the [Hi Knowledge](https://hi-knowledge.org/invasion-biology/) invasion biology hypothesis network. It uses the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence) and links every entry to the section, figure or table of the paper it comes from.
 
@@ -19,11 +19,11 @@ It also tests whether low-cost AI models can do the same reading. With my defini
 
 | View | What it shows |
 |---|---|
-| **1 · Compare H-O-C-E** | A 4 × 3 matrix (dimensions × studies). Click a cell for details: summary, variables, design, caveats and, where one is given, a short verbatim quote. Every cell names its source. Switches filter dimensions and studies. |
-| **2 · Explain the differences** | Seven differences, each classified as **meaning**, **measurement** or **context** with a stated rule. Click one to highlight the cells it refers to in the matrix. |
-| **3 · Weigh the evidence** | For each study, whether success rises or falls with distance (schematic), the verdict, its source, causal strength and caveats, plus a synthesis. |
-| **4 · Test an AI reader** | How often three low-cost models reproduce the table, with and without definitions of the labels. Click a number to see each answer. |
-| **About & sources** | Definitions, full references, licences and links to the extracted data. |
+| **Compare** | A 4 × 3 table (dimensions × studies) with one line per cell. Click a cell for the quote, links to the exact section, figure or supplement, the summary, variables and caveats. |
+| **Why they differ** | Seven differences, sorted into **meaning**, **measurement** and **context** by a stated rule. Click one for the explanation, then show it in the table. |
+| **Evidence** | The reported estimates and intervals of each study, the original figure, and the expert labels of 57 older tests by the measure they used. |
+| **AI test** | How often three low-cost models reproduce the table, with and without definitions of the labels. Click a number to see each answer. |
+| **Sources** | Full references, licences, figure credits and links to the extracted data. |
 
 Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`. So are single cells (`#compare/B-O`) and differences (`#compare/d2`).
 
@@ -31,7 +31,7 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`.
 
 | | |
 |---|---|
-| ![Compare matrix with an expanded cell](docs/screenshots/2-compare.png) | ![Differences classified as meaning, measurement or context](docs/screenshots/3-differences.png) |
+| ![Compare table with the details of one cell](docs/screenshots/2-compare.png) | ![Differences classified as meaning, measurement or context](docs/screenshots/3-differences.png) |
 | ![Evidence view](docs/screenshots/4-evidence.png) | ![Agent test with and without definitions](docs/screenshots/5-agent.png) |
 
 ## The three publications
@@ -44,7 +44,7 @@ Views are linkable: `#compare`, `#differences`, `#evidence`, `#agent`, `#about`.
 
 ## Link to the Hi Knowledge expert sheet
 
-The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 tests from 40 papers (1996 to 2014): 24 supported, 4 undecided and 29 questioned. 14 papers measured relatedness both to the closest and to the average relative. In 11 the experts gave both tests the same label; in 3 the label changed with the measure (closest supported, average questioned; in one of them the measure of success changed too). Study B shows the same sensitivity to the measure. Four of them include freshwater fish, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
+The [expert-annotated sheet for DNH](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Darwins_naturalisation.xlsx) covers 57 tests from 40 papers (1996 to 2014): 24 supported, 4 undecided and 29 questioned. 14 papers measured relatedness both to the closest and to the average relative. In 11 the experts gave both tests the same label; in 3 the label changed with the measure (closest supported, average questioned; in one of them the measure of success changed too). Study B shows the same sensitivity to the measure. Four of the 40 papers include freshwater fish, and they disagree too: Ricciardi & Atkinson 2004 (supported), Ricciardi & Mottiar 2006 and Allen et al. 2013 (questioned), Strecker & Olden 2014 (undecided). The three studies here are from 2022 to 2026, so they extend the sheet. On its scale I would label A *questioned* and B and C *undecided*; this is my mapping, not an expert label. The sheet has separate columns for "measure of species relationship" and "measure of invasion success", the same two places where the three studies differ most.
 
 ## Extracted material
 
