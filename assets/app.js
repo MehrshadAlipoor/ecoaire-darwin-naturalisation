@@ -223,7 +223,7 @@ function expertsBlock() {
 }
 
 function renderEvidence() {
-  $('evidence').innerHTML = `
+  $('evidenceBody').innerHTML = `
     <div class="ecards">${D.studies.map(s => `
       <article class="ecard">
         <div class="ecardhead"><h3>${esc(s.id)} · ${esc(s.short)}</h3><span class="verdict v-${esc(s.E.verdict)}">${esc(VERDICT[s.E.verdict])}</span></div>
@@ -255,9 +255,9 @@ const readRow = e => {
   const r = e.target.closest('.erow');
   if (r) r.closest('.ecard').querySelector('.readout').textContent = r.dataset.say;
 };
-['click', 'focusin', 'mouseover'].forEach(t => $('evidence').addEventListener(t, readRow));
+['click', 'focusin', 'mouseover'].forEach(t => $('evidenceBody').addEventListener(t, readRow));
 
-$('evidence').addEventListener('click', e => {
+$('evidenceBody').addEventListener('click', e => {
   const f = e.target.closest('[data-fig]');
   if (f) { openFigure(f.dataset.fig); return; }
   const d = e.target.closest('[data-edetail]');
@@ -337,7 +337,7 @@ function firstTest() {
 
 function renderAgent() {
   if (!M || !D || !agree) return;
-  $('agent').innerHTML = `
+  $('agentBody').innerHTML = `
     <div class="takeaway">
       <h3>The rule made the models agree with each other, not with me.</h3>
       <p class="small">With the labels defined, all three gave the same main answer for all 7 differences. On 2 of them I disagree, and a second reader agrees with me on 5 of 7. So agreement between models does not replace a human check. This is a pilot: seven questions, two readers.</p>
@@ -348,7 +348,7 @@ function renderAgent() {
   renderReasons();
 }
 
-$('agent').addEventListener('click', e => {
+$('agentBody').addEventListener('click', e => {
   const a = e.target.closest('[data-arm]');
   if (a) { arm = a.dataset.arm; renderReasons(); return; }
   const w = e.target.closest('[data-why]');
@@ -377,7 +377,7 @@ $('agent').addEventListener('click', e => {
 // ---------- About / Sources ----------
 function renderAbout() {
   const h = D.hypothesis, x = D.expert_sheet;
-  $('about').innerHTML = `
+  $('aboutBody').innerHTML = `
     <div class="card"><h3>Studies</h3><ol>${D.studies.map(s =>
       `<li><b>${esc(s.id)}.</b> ${esc(s.short)}. ${esc(s.title)}. <i>${esc(s.journal)}</i>. <a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">doi:${esc(s.doi)}</a> · <a href="${esc(s.url)}" target="_blank" rel="noopener">full text</a> · ${esc(s.licence)}</li>`).join('')}</ol></div>
     <div class="card"><h3>Figure credits</h3><ul>${D.studies.map(s => `<li><b>${esc(s.id)}.</b> ${esc(s.figure.credit)}</li>`).join('')}</ul></div>
@@ -414,7 +414,7 @@ Promise.all(['data/agent/metrics.json', 'data/agent/agreement.json', 'data/agent
     M = metrics; agree = agreement; why = { definitions, plain, items };
     renderAgent();
   })
-  .catch(err => { $('agent').innerHTML = '<p>The results could not be loaded.</p>'; console.error(err); });
+  .catch(err => { $('agentBody').innerHTML = '<p>The results could not be loaded.</p>'; console.error(err); });
 
 fetch('data/hoce.json')
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
